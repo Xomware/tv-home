@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "eslint . && prettier --check ."
+    "lint": "eslint . && prettier --check .",
+    "tv:samsung": "scripts/tv-samsung.sh"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
