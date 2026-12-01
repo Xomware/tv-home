@@ -1,6 +1,6 @@
 import { GREETING, type Tv } from "../config";
 import { formatDate, formatTime } from "./clock";
-import { CROP, type PetName, petAt, ROTATE_MS } from "./pets";
+import { CROP, type PetContext, type PetName, petAt, ROTATE_MS } from "./pets";
 import { icon, loadWeather, type Weather } from "./weather";
 
 export function topBar(tv: Tv): string {
@@ -43,7 +43,8 @@ export function startWeather(root: HTMLElement, onWeather: (w: Weather) => void)
 let petTimer = 0;
 
 // Shows the pet due now and schedules the next; calling it again (new theme) restarts the rotation.
-export function showPets(root: HTMLElement, order: PetName[], line?: string) {
+// context is read at every turn, so lines follow the weather and the scores as they change.
+export function showPets(root: HTMLElement, order: PetName[], context: () => PetContext) {
   clearTimeout(petTimer);
   const greet = root.querySelector(".greet") as HTMLElement;
   const avatar = root.querySelector(".avatar") as HTMLElement;
@@ -51,14 +52,14 @@ export function showPets(root: HTMLElement, order: PetName[], line?: string) {
   greet.classList.toggle("no-pet", !order.length);
   if (!order.length) return;
   const now = Date.now();
-  const due = petAt(now, order);
+  const due = petAt(now, order, context());
   avatar.setAttribute("aria-label", due.pet[0]?.toUpperCase() + due.pet.slice(1));
   avatar.innerHTML = `<svg class="pet-${due.pet}" viewBox="${CROP[due.pet]}" style="--rim:var(--av-rim)"><use href="#${due.pet}" width="200" height="200"/></svg>`;
-  say.textContent = line ?? due.line;
+  say.textContent = due.line;
   for (const el of [avatar, say]) {
     el.classList.remove("swap");
     void el.offsetWidth; // restart the fade-in animation
     el.classList.add("swap");
   }
-  petTimer = window.setTimeout(() => showPets(root, order, line), ROTATE_MS - (now % ROTATE_MS));
+  petTimer = window.setTimeout(() => showPets(root, order, context), ROTATE_MS - (now % ROTATE_MS));
 }

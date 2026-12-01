@@ -11,7 +11,6 @@ export interface Theme {
   vars: string;
   // Avatar rotation; empty when the pets are already in the scene.
   pets: PetName[];
-  line?: string;
   logos: LogoVariant;
   hero: (ctx: HeroContext) => HeroText | undefined;
 }
@@ -111,8 +110,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars:
       DARK +
       "--base:#060A14;--muted:#A9B6CC;--accent:#8EC1E6;--display:Inter,sans-serif;--scrim:0%;--av-bg:linear-gradient(160deg,#BFD9EE,#6E9EC6);--av-rim:#FFFFFF",
-    pets: ["kaia"],
-    line: "Kaia is watching too",
+    pets: ["kaia", "melo"],
     logos: "500-dark",
     hero: () => undefined,
   },

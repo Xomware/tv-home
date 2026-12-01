@@ -1,7 +1,7 @@
 import { describe as group, expect, it } from "vitest";
 import meteo from "./__fixtures__/open-meteo.json";
 import { formatDate, formatTime } from "./clock";
-import { petAt, ROTATE_MS } from "./pets";
+import { type PetName, petAt, ROTATE_MS } from "./pets";
 import { describe, icon, parseWeather, wallTime } from "./weather";
 
 group("weather", () => {
@@ -39,10 +39,31 @@ group("clock", () => {
 });
 
 group("petAt", () => {
+  const order: PetName[] = ["kabuki", "melo"];
+  const quiet = { ambience: { timeOfDay: "day", weather: "clear", season: "winter", holiday: "none" } } as const;
+
   it("rotates pets every interval, then moves each pet to its next line", () => {
-    const order = ["kabuki", "melo"] as const;
-    expect(petAt(0, [...order])).toEqual({ pet: "kabuki", line: "Kabuki says come on in" });
-    expect(petAt(ROTATE_MS, [...order])).toEqual({ pet: "melo", line: "Melo says come on in" });
-    expect(petAt(2 * ROTATE_MS, [...order])).toEqual({ pet: "kabuki", line: "Kabuki says the couch is warm" });
+    expect(petAt(0, order, quiet)).toEqual({ pet: "kabuki", line: "Kabuki allows you to enter." });
+    expect(petAt(ROTATE_MS, order, quiet)).toEqual({ pet: "melo", line: "Melo brought you his ball." });
+    expect(petAt(2 * ROTATE_MS, order, quiet)).toEqual({ pet: "kabuki", line: "Kabuki is judging your show choice." });
+  });
+
+  it("alternates a situational line with a staple when the moment has one", () => {
+    const rain = { ambience: { ...quiet.ambience, weather: "rain" } } as const;
+    expect(petAt(0, order, rain).line).toBe("Kabuki has filed a complaint about the rain.");
+    expect(petAt(2 * ROTATE_MS, order, rain).line).toBe("Kabuki allows you to enter.");
+    expect(petAt(4 * ROTATE_MS, order, rain).line).toBe("Kabuki has filed a complaint about the rain.");
+  });
+
+  it("gets Melo nervous when Carolina is losing a live game", () => {
+    const lines = [0, 2, 4, 6].map((n) => petAt((2 * n + 1) * ROTATE_MS, order, { live: true, unc: "down" }).line);
+    expect(lines).toContain("Melo is nervous. UNC is down.");
+    expect(lines).toContain("Melo can't watch. Tell him when UNC scores.");
+  });
+
+  it("knows Kaia's night and Christmas habits", () => {
+    const ctx = { ambience: { ...quiet.ambience, timeOfDay: "night", holiday: "christmas" } } as const;
+    const lines = [0, 2].map((n) => petAt(n * ROTATE_MS, ["kaia"], ctx).line);
+    expect(lines).toEqual(["Kaia has 3 AM zoomies on the calendar.", "Kaia vs. the Christmas tree. Kaia is winning."]);
   });
 });
