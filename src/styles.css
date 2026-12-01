@@ -7,6 +7,8 @@
   --glass-line: rgba(255, 255, 255, 0.12);
   --card: rgba(16, 18, 28, 0.5);
   --chip: rgba(255, 255, 255, 0.12);
+  --av-bg: linear-gradient(160deg, #c9bfae, #6e6658);
+  --av-rim: #fff6e4;
 }
 
 * {
