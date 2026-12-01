@@ -1,15 +1,18 @@
 import "./styles.css";
 import "./apps/apps.css";
 import "./scores/scores.css";
+import "./top/top.css";
+import pets from "./art/pets.svg?raw";
 import { appRow } from "./apps/apps";
 import type { AppKey } from "./config";
-import { GREETING, tvFromQuery } from "./config";
+import { tvFromQuery } from "./config";
 import { focusFirst, moveFocus } from "./focus";
 import { remoteKey } from "./keys";
 import { platform } from "./platform/platform";
 import { loadScores } from "./scores/feed";
 import { refreshMs } from "./scores/games";
 import { teamCards, ticker } from "./scores/view";
+import { startClock, startPets, startWeather, topBar } from "./top/top";
 
 const stage = document.querySelector("#stage") as HTMLElement;
 const tv = tvFromQuery(location.search);
@@ -24,8 +27,9 @@ function fit() {
 addEventListener("resize", fit);
 fit();
 
+document.body.insertAdjacentHTML("afterbegin", pets);
 stage.innerHTML =
-  `<header class="top"><div class="greet"><p class="hello">${GREETING}</p><p class="room">${tv.room}</p></div></header>` +
+  topBar(tv) +
   appRow(tv.apps) +
   `<h2 class="section">My Teams</h2>` +
   `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
@@ -49,6 +53,9 @@ async function refreshScores() {
   setTimeout(refreshScores, refreshMs(games));
 }
 refreshScores();
+startClock(stage);
+startWeather(stage);
+startPets(stage, ["kabuki", "melo", "kaia"]);
 
 // A logo ESPN doesn't have falls back to the team's colour chip (see .lo in scores.css).
 stage.addEventListener(
