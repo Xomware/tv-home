@@ -1,5 +1,11 @@
 import "./styles.css";
+import "./apps/apps.css";
+import { appRow } from "./apps/apps";
+import type { AppKey } from "./config";
 import { GREETING, tvFromQuery } from "./config";
+import { focusFirst, moveFocus } from "./focus";
+import { remoteKey } from "./keys";
+import { platform } from "./platform/platform";
 
 const stage = document.querySelector("#stage") as HTMLElement;
 const tv = tvFromQuery(location.search);
@@ -14,4 +20,20 @@ function fit() {
 addEventListener("resize", fit);
 fit();
 
-stage.innerHTML = `<header class="top"><div class="greet"><p class="hello">${GREETING}</p><p class="room">${tv.room}</p></div></header>`;
+stage.innerHTML =
+  `<header class="top"><div class="greet"><p class="hello">${GREETING}</p><p class="room">${tv.room}</p></div></header>` +
+  appRow(tv.apps);
+
+stage.addEventListener("click", (e) => {
+  const app = (e.target as HTMLElement).closest<HTMLElement>("[data-app]")?.dataset.app;
+  if (app) platform.launch(app as AppKey);
+});
+
+addEventListener("keydown", (e) => {
+  const key = remoteKey(e);
+  if (!key) return;
+  e.preventDefault();
+  if (key === "up" || key === "down" || key === "left" || key === "right") moveFocus(stage, key);
+});
+
+focusFirst(stage);
