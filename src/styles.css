@@ -76,3 +76,10 @@ ul {
     animation: none !important;
   }
 }
+
+/* Pet eyelids (tools/art/pets.py): --lid is how far each sits closed at rest. */
+.blink {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(var(--lid, 0));
+}

@@ -700,3 +700,8 @@
     opacity: 0.7;
   }
 }
+
+/* The funnies' weather happens inside the comic panel, not on the newsprint around it. */
+.theme-sunday-funnies .amb {
+  clip-path: inset(196px 96px 204px 96px);
+}

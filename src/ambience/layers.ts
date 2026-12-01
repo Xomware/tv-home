@@ -43,30 +43,33 @@ function snowTile(seed: number, n: number, size: number, blur: number): string {
   );
 }
 
-// Soft clouds across two screen widths, so translating by one width loops.
+// Cumulus across two screen widths, so translating by one width loops. Each puff carries its own
+// top-lit gradient and later (lower) puffs overlap earlier ones, which reads as volume.
 function clouds(seed: number, n: number, y0: number, y1: number, scale: number): string {
   const r = rng(seed);
-  const puffs: string[] = [];
+  const shapes: string[] = [];
   for (let i = 0; i < n; i++) {
-    const cx = (i + r() * 0.6) * (1920 / n);
-    const cy = y0 + r() * (y1 - y0);
-    const w = (160 + r() * 200) * scale;
-    const blobs = Array.from({ length: 7 }, (_, k) => {
-      const t = k / 6 - 0.5;
-      const bx = cx + t * w + (r() - 0.5) * 30;
-      const by = cy - Math.cos(t * Math.PI) * w * 0.16 + (r() - 0.5) * 12;
-      return `<circle cx="${f(bx)}" cy="${f(by)}" r="${f(w * (0.16 + r() * 0.12))}"/>`;
-    }).join("");
-    puffs.push(
-      `<g>${blobs}<ellipse cx="${f(cx)}" cy="${f(cy + w * 0.1)}" rx="${f(w * 0.62)}" ry="${f(w * 0.12)}"/></g>`,
+    const cx = (i + 0.2 + r() * 0.6) * (1920 / n);
+    const base = y0 + r() * (y1 - y0);
+    const w = (220 + r() * 220) * scale;
+    const puffs = Array.from({ length: 16 }, () => {
+      const t = r() - 0.5;
+      const dome = Math.cos(t * Math.PI);
+      const rad = w * (0.07 + 0.09 * dome) * (0.75 + r() * 0.5);
+      return { x: cx + t * w, y: base - rad * 0.55 - dome * w * 0.1 * r(), rad };
+    }).sort((p, q) => p.y - q.y);
+    const body = puffs.map((p) => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(p.rad)}"/>`).join("");
+    shapes.push(
+      `<clipPath id="amb-cc${seed}-${i}"><rect x="${f(cx - w)}" y="0" width="${f(2 * w)}" height="${f(base + 4)}"/></clipPath>` +
+        `<g clip-path="url(#amb-cc${seed}-${i})">${body}</g>`,
     );
   }
-  const body = puffs.join("");
+  const body = shapes.join("");
   return (
-    `<svg viewBox="0 0 3840 420" width="3840" height="420"><defs><linearGradient id="amb-cl" x1="0" y1="0" x2="0" y2="1">` +
-    `<stop offset=".3" style="stop-color:var(--cloud-hi)"/><stop offset="1" style="stop-color:var(--cloud-lo)"/></linearGradient>` +
-    `<filter id="amb-cb${seed}" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="${f(10 * scale)}"/></filter></defs>` +
-    `<g fill="url(#amb-cl)" filter="url(#amb-cb${seed})">${body}<g transform="translate(1920 0)">${body}</g></g></svg>`
+    `<svg viewBox="0 0 3840 420" width="3840" height="420"><defs><linearGradient id="amb-cl${seed}" x1="0" y1="0" x2="0" y2="1">` +
+    `<stop offset=".2" style="stop-color:var(--cloud-hi)"/><stop offset="1" style="stop-color:var(--cloud-lo)"/></linearGradient>` +
+    `<filter id="amb-cb${seed}" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="${f(2.4 * scale)}"/></filter></defs>` +
+    `<g fill="url(#amb-cl${seed})" filter="url(#amb-cb${seed})">${body}<g transform="translate(1920 0)">${body.replace(/amb-cc/g, "amb-cd")}</g></g></svg>`
   );
 }
 
@@ -121,7 +124,7 @@ const WREATH =
 function garland(item: (x: number, y: number, i: number) => string, spacing: number): string {
   const hooks = 8;
   const span = 1920 / hooks;
-  const sag = 22;
+  const sag = 16;
   const yAt = (x: number) => 6 + sag * Math.sin(((x % span) / span) * Math.PI);
   let wire = "M0 6";
   for (let h = 0; h < hooks; h++) wire += `Q${f(h * span + span / 2)} ${f(6 + sag * 2)} ${f((h + 1) * span)} 6`;
@@ -143,7 +146,7 @@ const bulb = (x: number, y: number, i: number) =>
   `<rect x="-3" y="0" width="6" height="5" rx="1" fill="#2A2A2E"/><ellipse cy="12" rx="5" ry="8" style="fill:var(--xb${i % 4})" stroke="var(--xb-line, none)" stroke-width="1.5"/></g>`;
 
 const pennant = (colors: string[]) => (x: number, y: number, i: number) =>
-  `<path d="M${f(x - 20)} ${f(y)}L${f(x + 20)} ${f(y)}L${f(x)} ${f(y + 40)}Z" fill="${colors[i % colors.length]}"/>`;
+  `<path d="M${f(x - 13)} ${f(y)}L${f(x + 13)} ${f(y)}L${f(x)} ${f(y + 22)}Z" fill="${colors[i % colors.length]}"/>`;
 
 const shamrock = (x: number, y: number, i: number) =>
   `<g transform="translate(${f(x)} ${f(y + 18)}) rotate(${(i % 2) * 20 - 10}) scale(.9)" fill="${i % 2 ? "#2F8F4E" : "#3FAE5E"}">` +
@@ -161,16 +164,16 @@ export function ambienceLayers(): string {
   const fire = [1, 2, 3, 4].map((i) => `<i class="fw fw${i}">${FIREWORK}</i>`).join("");
   const bats = [1, 2, 3].map((i) => `<i class="bat bat${i}">${BAT}</i>`).join("");
   const r = rng(29);
-  // The first six float in every theme; Careena shows all fourteen.
-  const hearts = Array.from({ length: 14 }, (_, i) => {
-    const style = `--x:${Math.round(1000 + r() * 860)}px;--y:${Math.round(300 + r() * 260)}px;--s:${f(0.6 + r() * 0.8)};--t:${f(11 + r() * 8)}s;--d:${f(-r() * 18)}s`;
-    return `<i class="heart${i < 6 ? "" : " extra"}" style="${style}">${HEART}</i>`;
+  // The first five float in every theme; Careena shows all twelve.
+  const hearts = Array.from({ length: 12 }, (_, i) => {
+    const style = `--x:${Math.round(1060 + r() * 760)}px;--y:${Math.round(150 + r() * 220)}px;--s:${f(0.45 + r() * 0.45)};--t:${f(11 + r() * 8)}s;--d:${f(-r() * 18)}s`;
+    return `<i class="heart${i < 5 ? "" : " extra"}" style="${style}">${HEART}</i>`;
   }).join("");
   return (
     `<div class="amb" aria-hidden="true">` +
     `<div class="wx-dim"></div>` +
-    `<div class="wx-clouds far">${clouds(7, 5, 70, 240, 1)}</div>` +
-    `<div class="wx-clouds near">${clouds(11, 4, 20, 200, 1.6)}</div>` +
+    `<div class="wx-clouds far">${clouds(7, 5, 170, 300, 1)}</div>` +
+    `<div class="wx-clouds near">${clouds(11, 4, 130, 250, 1.5)}</div>` +
     `<div class="wx-fog"><i></i><i></i></div>` +
     `<div class="wx-rain"><i class="far" style='background-image:${rainTile(3, 70, 22, 1.2, 0.35)}'></i>` +
     `<i class="near" style='background-image:${rainTile(5, 26, 38, 2, 0.5)}'></i></div>` +
@@ -193,7 +196,7 @@ export function ambienceTop(): string {
     `<div class="hol-lights">${garland(bulb, 48)}</div>` +
     `<div class="hol-shamrocks">${garland(shamrock, 60)}</div>` +
     `<div class="hol-leafswag">${garland(mapleLeaf, 34)}</div>` +
-    `<div class="hol-bunting">${garland(pennant(["#B22234", "#F4F1EA", "#2B3F8C"]), 48)}</div>` +
+    `<div class="hol-bunting">${garland(pennant(["#B22234", "#F4F1EA", "#2B3F8C"]), 34)}</div>` +
     `<div class="hol-heartstring">${garland(heartBit, 44)}</div>` +
     `</div>`
   );

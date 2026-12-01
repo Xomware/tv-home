@@ -500,6 +500,30 @@ def pet(name, x, y, h, rim, ratio=1.0, extra=""):
             f'<use href="#{name}" width="{200 * ratio:.0f}" height="200"/></svg>')
 
 
+def ball(x, y, size, rim, cls=""):
+    return (f'<svg class="{cls}" x="{x}" y="{y - size}" width="{size}" height="{size}" viewBox="0 0 40 40" overflow="visible" style="--rim:{rim}">'
+            '<use href="#ball" width="40" height="40"/></svg>')
+
+
+def careena_spot():
+    """Careena's end of the window seat: a folded throw and her pillow, with a dent where she sits."""
+    return ('<g transform="translate(1238 0)">'
+            '<path d="M0 470C40 462 120 460 168 466C176 476 176 494 168 504H4C-4 494 -6 480 0 470Z" fill="#D9A3B2"/>'
+            '<path d="M2 482H170M4 494H168" stroke="#B8708A" stroke-width="3" opacity=".8"/>'
+            '<path d="M30 466V504M70 462V504M110 462V504M150 464V504" stroke="#F4D6DE" stroke-width="2" opacity=".55"/>'
+            '<path d="M0 470C40 462 120 460 168 466" stroke="var(--rim, #FFE6DE)" stroke-width="2" fill="none" opacity=".5"/>'
+            '<path d="M122 456C108 426 134 414 146 430C158 414 186 426 170 456C162 470 150 476 146 478C142 476 130 470 122 456Z" fill="#F1C4CE"/>'
+            '</g>')
+
+
+def tipping_pot(x, y):
+    """A little potted plant on its way off the windowsill."""
+    return (f'<g transform="translate({x} {y}) rotate(-24)">'
+            '<path d="M-12 0H12L9 -20H-9Z" fill="#C8704A"/><rect x="-13" y="-24" width="26" height="6" rx="2" fill="#A85A3A"/>'
+            '<path d="M0 -24C-4 -36 -14 -40 -18 -46M0 -24C2 -38 8 -44 14 -50M0 -24C0 -34 -2 -44 2 -54" stroke="#4E7A3A" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            '</g>')
+
+
 def leaf(x, y, s, rot, fill):
     return (f'<path transform="translate({x} {y}) rotate({rot}) scale({s})" fill="{fill}" '
             'd="M0 0C-40 -30 -60 -90 -30 -150C-10 -180 20 -180 40 -150C70 -100 50 -30 0 0ZM-6 -20C-10 -60 -8 -110 4 -158" />')
@@ -550,9 +574,12 @@ def careena():
         '<path d="M1610 74H1730V520H1604C1622 340 1614 200 1610 74Z" fill="url(#ca-fold)"/>',
         '<path d="M1010 520H1790V640H1010Z" fill="url(#ca-seat)"/>',
         '<rect x="1000" y="500" width="800" height="36" rx="18" fill="url(#ca-cush)"/>',
-        pet("melo-down", 1020, 512, 170, "#FFD9CC", 1.2),
-        pet("kaia-loaf", 1250, 512, 200, "#FFF0E2"),
-        pet("kabuki", 1450, 512, 300, "#FFF0E2"),
+        tipping_pot(1196, 472),
+        pet("kaia-swat", 1184, 480, 176, "#FFF0E2"),
+        pet("melo-down", 1004, 514, 196, "#FFD9CC", 1.2),
+        ball(978, 514, 34, "#FFD9CC", "melo-ball"),
+        careena_spot(),
+        pet("kabuki-loaf", 1396, 516, 250, "#FFF0E2"),
     ]
     return svg("".join(body), defs, stops_css("ca-wall", CA_WALL) + stops_css("ca-out", CA_OUT)
                + tod_css({"shade": ("#3A2A40", "#2A3A2A", "#4A2A30", "#2A1A30", "#0E0A18")}))
@@ -596,16 +623,17 @@ def the_crew():
         f'<g filter="url(#b4)" opacity=".75">{canopy(rnd, 1250, 380, 760, 30, 50, foliage(1), 30, 90)}</g>',
         f'<g filter="url(#b1)">{canopy(rnd, 1300, 410, 800, 24, 50, foliage(2), 30, 80)}</g>',
         '<path d="M900 170Q1410 290 1920 170" stroke="#2A1A12" stroke-width="2" fill="none" opacity=".6"/>',
-        f'<g class="cr-bulbs">{"".join(bulbs)}</g>', f'<g class="amb-lit">{"".join(glows)}</g>',
+        f'<g class="amb-lit">{"".join(glows)}</g>', f'<g class="cr-bulbs">{"".join(bulbs)}</g>',
         '<g mask="url(#cr-rm)"><path d="M0 392H1920V408H0Z" fill="url(#cr-rail)"/><path d="M0 440H1920V452H0Z" fill="url(#cr-rail)"/>',
         "".join(f'<rect x="{x}" y="392" width="{22 if x % 480 == 60 else 7}" height="{top - 392}" fill="#24150C"/>' for x in range(60, 1920, 60)),
         '</g>',
         f'<path d="M0 {top}H1920V760H0Z" fill="url(#cr-deck)"/>', planks,
         f'<path d="M0 {top}H1920" stroke="#F7C98A" stroke-width="2" opacity=".45"/>',
-        '<ellipse cx="1330" cy="548" rx="420" ry="30" fill="#140A04" opacity=".35" filter="url(#b8)"/>',
-        pet("kabuki", 990, 552, 270, "var(--cr-rim)"),
-        pet("melo", 1170, 556, 390, "var(--cr-rim)"),
-        pet("kaia-loaf", 1530, 552, 210, "var(--cr-rim)"),
+        '<ellipse cx="1330" cy="516" rx="420" ry="26" fill="#140A04" opacity=".35" filter="url(#b8)"/>',
+        pet("kabuki-loaf", 944, 516, 220, "var(--cr-rim)"),
+        pet("melo-tilt", 1170, 522, 380, "var(--cr-rim)"),
+        ball(1290, 526, 46, "var(--cr-rim)", "melo-ball"),
+        pet("kaia-zoom", 1600, 528, 160, "var(--cr-rim)", 1.2),
     ]
     css = stops_css("cr-sky", CR_SKY) + stops_css("cr-deck", CR_DECK)
     return svg("".join(body), defs, css + tod_css({
