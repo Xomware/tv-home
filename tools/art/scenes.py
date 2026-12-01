@@ -223,26 +223,37 @@ def charlotte(rnd, base, body_fill, edge, edge_op, crown, lit, far_fill, scale=1
     return "".join(out)
 
 
+def honeycomb(r=54):
+    """Flat-top hex cells whose teal walls thicken toward the corners and thin out to nothing mid-screen."""
+    hh = r * math.sqrt(3) / 2
+    out = []
+    for c in range(int(W / (1.5 * r)) + 2):
+        for row in range(int(H / (2 * hh)) + 2):
+            cx, cy = c * 1.5 * r, row * 2 * hh + (hh if c % 2 else 0)
+            d = min(math.hypot((cx - x) / W, (cy - y) / H * .62) for x in (0, W) for y in (0, H))
+            t = max(0.0, 1 - d / .52)
+            if t < .04:
+                continue
+            wall = 1.6 + 13 * t ** 1.6
+            inner = r - wall
+            pts = lambda rad: "M" + "L".join(f"{cx + rad * math.cos(math.pi / 3 * k):.1f} {cy + rad * math.sin(math.pi / 3 * k):.1f}" for k in range(6)) + "Z"
+            out.append(f'<path d="{pts(r)}{pts(inner)}" opacity="{.25 + .75 * t:.2f}"/>')
+    return f'<g fill="url(#bz-wall)" fill-rule="evenodd">{"".join(out)}</g>'
+
+
 def buzz_city():
-    rnd = random.Random(5)
-    defs = (vgrad("bz-sky", [(0, "#0C0820"), (.4, "#22124A"), (.66, "#3A2373"), (.78, "#1F6F86"), (.86, "#2FB3B8")])
-            + rgrad("bz-teal", "#33D1CF", .55, .15) + rgrad("bz-purp", "#8B5BFF", .45, .1)
-            + vgrad("bz-ground", [(0, "#0E0B1E"), (1, "#07060F")])
-            + '<pattern id="bz-hex" width="84" height="145.5" patternUnits="userSpaceOnUse">'
-              '<path d="M42 0L84 24.25V72.75L42 97L0 72.75V24.25ZM42 97V145.5M0 145.5" fill="none" stroke="#7FE6E4" stroke-width="1.2"/></pattern>'
-            + vgrad("bz-hm", [(0, "#fff", .8), (.55, "#fff", 0)], 1, 0)
-            + '<mask id="bz-mask"><rect width="1920" height="760" fill="url(#bz-hm)"/></mask>')
+    defs = ('<radialGradient id="bz-bg" cx=".62" cy=".42" r=".75"><stop offset="0" stop-color="#3B2385"/>'
+            '<stop offset=".55" stop-color="#25145E"/><stop offset="1" stop-color="#160B3C"/></radialGradient>'
+            + vgrad("bz-wall", [(0, "#5FF0EA"), (.5, "#22B8BC"), (1, "#0E7F8C")])
+            + rgrad("bz-teal", "#33D1CF", .4, .1) + rgrad("bz-purp", "#8B5BFF", .45, .1)
+            + '<pattern id="bz-pin" width="22" height="760" patternUnits="userSpaceOnUse">'
+              '<rect width="2" height="760" fill="#8C74E0"/></pattern>')
     body = [
-        '<rect width="1920" height="760" fill="url(#bz-sky)"/>',
-        '<rect width="1920" height="760" fill="url(#bz-hex)" opacity=".05" mask="url(#bz-mask)"/>',
-        stars(rnd, 40, 280, .5),
-        glow("bz-purp", 1360, 200, 520, 300),
-        glow("bz-teal", 1320, 620, 900, 140),
-        charlotte(rnd, 640, "#120D27", "#3EE0D8", .45, "#5EF0E6", ["#7FE6E4", "#B79BFF", "#FFE2A8"], "#241A4A", .8),
-        '<rect y="636" width="1920" height="124" fill="url(#bz-ground)"/>',
-        '<g filter="url(#b8)" opacity=".6">'
-        + "".join(f'<circle cx="{rnd.randint(800, 1900)}" cy="{rnd.randint(650, 720)}" r="{rnd.randint(4, 9)}" fill="{rnd.choice(["#33D1CF", "#9B7BFF", "#FFD58A"])}"/>' for _ in range(40))
-        + '</g>',
+        '<rect width="1920" height="760" fill="url(#bz-bg)"/>',
+        '<rect width="1920" height="760" fill="url(#bz-pin)" opacity=".16"/>',
+        glow("bz-purp", 1240, 330, 620, 340),
+        glow("bz-teal", 1920, 0, 520, 320), glow("bz-teal", 1920, 760, 520, 260),
+        honeycomb(),
     ]
     return svg("".join(body), defs)
 

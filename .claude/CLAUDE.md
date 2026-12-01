@@ -1,6 +1,6 @@
 # tv-home
 
-> Custom TV home screen for the living-room Samsung and the deck LG.
+> Custom TV home screen for the bedroom Samsung and the deck LG.
 
 ## What This Is
 A single-screen 1920×1080 web app: app tiles, pinned-team scores and league tickers from

@@ -45,7 +45,7 @@
 .hero {
   position: absolute;
   left: 96px;
-  top: 250px;
+  top: 216px;
   width: 940px;
   height: 300px;
   display: flex;
@@ -123,7 +123,7 @@
   position: absolute;
   left: 96px;
   right: 96px;
-  top: 200px;
+  top: 172px;
   height: 288px;
   display: grid;
   grid-template-columns: 1fr auto 300px auto 1fr;
@@ -227,7 +227,7 @@
 .cta {
   position: absolute;
   left: 96px;
-  top: 512px;
+  top: 476px;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -367,6 +367,44 @@
   color: #c8321f;
 }
 
+/* The comic panel runs to y=556, so the funnies' tiles sit lower and a little shorter. */
 .theme-sunday-funnies .apps {
-  top: 596px;
+  top: 572px;
+  --tile-h: 140px;
+}
+
+/* Buzz City: hexagon tiles on the honeycomb, with a teal rim that lights up on focus. */
+
+.theme-buzz-city .tile {
+  --hex: polygon(11.6% 0, 88.4% 0, 100% 50%, 88.4% 100%, 11.6% 100%, 0 50%);
+  filter: drop-shadow(0 10px 16px rgba(6, 3, 20, 0.45));
+}
+
+.theme-buzz-city .tile::before {
+  content: "";
+  position: absolute;
+  inset: -3px -5px;
+  clip-path: var(--hex);
+  background: linear-gradient(180deg, #5ff0ea, #138b97);
+  opacity: 0.35;
+  transition: opacity 0.25s;
+}
+
+.theme-buzz-city .tile-in {
+  clip-path: var(--hex);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.theme-buzz-city .tile:focus {
+  filter: drop-shadow(0 0 14px rgba(63, 211, 208, 0.75)) drop-shadow(0 18px 30px rgba(6, 3, 20, 0.55));
+}
+
+.theme-buzz-city .tile:focus::before {
+  opacity: 1;
+}
+
+/* Jersey pinstripes on the glass. */
+.theme-buzz-city :is(.card, .rail) {
+  background-image: repeating-linear-gradient(90deg, rgba(150, 128, 235, 0.14) 0 2px, transparent 2px 22px);
 }

@@ -13,10 +13,6 @@ export const APPS: Record<AppKey, { name: string; art: string }> = {
   appletv: { name: "Apple TV", art: mark("appletv", "#F5F5F7", "w-apple") },
   netflix: { name: "Netflix", art: mark("netflix", "#E50914", "w-netflix") },
   hulu: { name: "Hulu", art: mark("hulu", "#0B0C0F", "w-hulu") },
-  max: { name: "HBO Max", art: `<span class="hbo">HBO</span>${mark("hbomax", "#F5F5F7", "w-max")}` },
-  prime: { name: "Prime Video", art: mark("primevideo", "#F5F5F7", "w-prime") },
-  youtube: { name: "YouTube", art: `<span class="row">${YT_PLAY}<span class="wt">YouTube</span></span>` },
-  mlb: { name: "MLB", art: mark("mlb", "#F5F5F7", "w-mlb") },
 };
 
 export function appRow(keys: AppKey[]): string {

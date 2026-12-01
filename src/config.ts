@@ -1,4 +1,4 @@
-export type AppKey = "yttv" | "appletv" | "netflix" | "hulu" | "max" | "prime" | "youtube" | "mlb";
+export type AppKey = "yttv" | "netflix" | "hulu" | "appletv";
 
 export type ThemeSlug =
   | "queen-city"
@@ -24,14 +24,14 @@ export const TIME_ZONE = "America/New_York";
 
 export const GREETING = "Welcome to Dom + Careena's";
 
-const APPS: AppKey[] = ["yttv", "appletv", "netflix", "hulu", "max", "prime", "youtube", "mlb"];
+const APPS: AppKey[] = ["yttv", "netflix", "hulu", "appletv"];
 
-const LIVING_ROOM: Tv = { id: "living-room", brand: "samsung", room: "Living Room", apps: APPS, theme: "queen-city" };
+const BEDROOM: Tv = { id: "bedroom", brand: "samsung", room: "Bedroom", apps: APPS, theme: "queen-city" };
 const DECK: Tv = { id: "deck", brand: "lg", room: "Deck", apps: APPS, theme: "queen-city" };
 
-export const TVS: Record<string, Tv> = { [LIVING_ROOM.id]: LIVING_ROOM, [DECK.id]: DECK };
+export const TVS: Record<string, Tv> = { [BEDROOM.id]: BEDROOM, [DECK.id]: DECK };
 
 // Until each TV's package sets its own id, the query string picks it: ?tv=deck.
 export function tvFromQuery(search: string): Tv {
-  return TVS[new URLSearchParams(search).get("tv") ?? ""] ?? LIVING_ROOM;
+  return TVS[new URLSearchParams(search).get("tv") ?? ""] ?? BEDROOM;
 }

@@ -1,13 +1,13 @@
 # tv-home
 
-A custom home screen for our two TVs: the living-room Samsung (Tizen) and the deck LG
+A custom home screen for our two TVs: the bedroom Samsung (Tizen) and the deck LG
 (webOS). App tiles, live scores for our teams, clock and weather, and switchable themes.
 
 It is a 1920×1080 web app. In a browser it scales to fit the window, so it runs on a laptop:
 
 ```bash
 npm install
-npm run dev            # living room
+npm run dev            # bedroom
                        # add ?tv=deck for the deck TV
 ```
 
