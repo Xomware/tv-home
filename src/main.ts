@@ -6,7 +6,7 @@ import "./themes/themes.css";
 import "./ambience/ambience.css";
 import "./ambience/motion.css";
 import pets from "./art/pets.svg?raw";
-import { overrideAmbience, resolveAmbience } from "./ambience/ambience";
+import { type Ambience, overrideAmbience, resolveAmbience } from "./ambience/ambience";
 import { ambienceLayers, ambienceTop } from "./ambience/layers";
 import { appRow } from "./apps/apps";
 import { type AppKey, type ThemeSlug, tvFromQuery } from "./config";
@@ -19,6 +19,7 @@ import { teamCards, ticker } from "./scores/view";
 import { board, scored, takeoverCard } from "./themes/board";
 import { heroHtml } from "./themes/hero";
 import { savedTheme, saveTheme, step, THEMES } from "./themes/themes";
+import type { PetContext } from "./top/pets";
 import { showPets, startClock, startWeather, topBar } from "./top/top";
 import type { Weather } from "./top/weather";
 
@@ -61,6 +62,7 @@ const state = {
   shown: "" as ThemeSlug | "",
   dismissed: "",
   live: "",
+  ambience: undefined as Ambience | undefined,
   // "away-home" score last drawn on the Game Day board, keyed by game id.
   score: {} as Record<string, string>,
 };
@@ -84,17 +86,30 @@ async function applyTheme(slug: ThemeSlug) {
   document.body.style.cssText = t.vars;
   document.body.className = `theme-${slug}${slug === "game-day" ? " takeover" : ""}`;
   fonts.href = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800${t.fonts}&display=swap`;
-  showPets(stage, t.pets, t.line);
+  showPets(stage, t.pets, petContext);
   const [svg, moving] = await Promise.all([scenes[`./art/scenes/${slug}.svg`]?.(), fx[`./art/fx/${slug}.html`]?.()]);
   if (state.shown !== slug) return;
   if (svg) $(".art").innerHTML = svg;
   $(".fx").innerHTML = moving ?? "";
 }
 
+function petContext(): PetContext {
+  const live = state.cards.filter((c) => c.game?.state === "in");
+  const unc = live.find((c) => c.team.abbr === "UNC");
+  const g = unc?.game;
+  let diff = 0;
+  if (unc && g) {
+    const home = g.home.abbr === unc.team.abbr || g.home.id === unc.team.team;
+    diff = (Number(g.home.score) - Number(g.away.score)) * (home ? 1 : -1);
+  }
+  return { ambience: state.ambience, live: live.length > 0, unc: diff < 0 ? "down" : diff > 0 ? "up" : undefined };
+}
+
 // Scene lighting, weather, season and holiday, as data attributes the theme CSS reads.
 function ambience(now: number) {
   const w = state.weather;
   const a = overrideAmbience(resolveAmbience(now, w?.today, w?.code), location.search);
+  state.ambience = a;
   Object.assign(stage.dataset, { tod: a.timeOfDay, wx: a.weather, season: a.season, holiday: a.holiday });
 }
 
