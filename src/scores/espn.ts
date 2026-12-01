@@ -76,7 +76,7 @@ function side(c: EspnCompetitor | undefined): Side {
     abbr: c.team.abbreviation,
     name: c.team.shortDisplayName,
     logo: c.team.logo ?? c.team.logos?.[0]?.href ?? "",
-    color: `#${c.team.color ?? "4A4E5A"}`,
+    color: c.team.color ? `#${c.team.color}` : "",
     score: typeof c.score === "object" ? c.score.displayValue : (c.score ?? ""),
     record:
       c.records?.find((r) => r.type === "total")?.summary ??
