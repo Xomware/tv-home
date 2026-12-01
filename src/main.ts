@@ -3,8 +3,10 @@ import "./apps/apps.css";
 import "./scores/scores.css";
 import "./top/top.css";
 import "./themes/themes.css";
+import "./ambience/ambience.css";
 import pets from "./art/pets.svg?raw";
 import { overrideAmbience, resolveAmbience } from "./ambience/ambience";
+import { ambienceLayers, ambienceTop } from "./ambience/layers";
 import { appRow } from "./apps/apps";
 import { type AppKey, type ThemeSlug, tvFromQuery } from "./config";
 import { focusFirst, moveFocus } from "./focus";
@@ -34,7 +36,8 @@ fit();
 
 document.body.insertAdjacentHTML("afterbegin", pets);
 stage.innerHTML =
-  `<div class="scene" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>` +
+  `<div class="scene" aria-hidden="true"><div class="art"></div>${ambienceLayers()}</div>${ambienceTop()}` +
+  `<div class="grain" aria-hidden="true"></div>` +
   topBar(tv) +
   `<section class="hero" aria-label="Featured"></section><div class="takeover-slot"></div>` +
   appRow(tv.apps) +
@@ -77,7 +80,7 @@ async function applyTheme(slug: ThemeSlug) {
   fonts.href = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800${t.fonts}&display=swap`;
   showPets(stage, t.pets, t.line);
   const svg = await scenes[`./art/scenes/${slug}.svg`]?.();
-  if (state.shown === slug && svg) $(".scene").innerHTML = svg;
+  if (state.shown === slug && svg) $(".art").innerHTML = svg;
 }
 
 // Scene lighting, weather, season and holiday, as data attributes the theme CSS reads.
