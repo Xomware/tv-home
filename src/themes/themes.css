@@ -370,3 +370,39 @@
 .theme-sunday-funnies .apps {
   top: 596px;
 }
+
+/* Buzz City: hexagon tiles on the honeycomb, with a teal rim that lights up on focus. */
+
+.theme-buzz-city .tile {
+  --hex: polygon(17.5% 0, 82.5% 0, 100% 50%, 82.5% 100%, 17.5% 100%, 0 50%);
+  filter: drop-shadow(0 10px 16px rgba(6, 3, 20, 0.45));
+}
+
+.theme-buzz-city .tile::before {
+  content: "";
+  position: absolute;
+  inset: -3px -5px;
+  clip-path: var(--hex);
+  background: linear-gradient(180deg, #5ff0ea, #138b97);
+  opacity: 0.35;
+  transition: opacity 0.25s;
+}
+
+.theme-buzz-city .tile-in {
+  clip-path: var(--hex);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.theme-buzz-city .tile:focus {
+  filter: drop-shadow(0 0 14px rgba(63, 211, 208, 0.75)) drop-shadow(0 18px 30px rgba(6, 3, 20, 0.55));
+}
+
+.theme-buzz-city .tile:focus::before {
+  opacity: 1;
+}
+
+/* Jersey pinstripes on the glass. */
+.theme-buzz-city :is(.card, .rail) {
+  background-image: repeating-linear-gradient(90deg, rgba(150, 128, 235, 0.14) 0 2px, transparent 2px 22px);
+}
