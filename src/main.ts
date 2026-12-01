@@ -4,6 +4,7 @@ import "./scores/scores.css";
 import "./top/top.css";
 import "./themes/themes.css";
 import pets from "./art/pets.svg?raw";
+import { overrideAmbience, resolveAmbience } from "./ambience/ambience";
 import { appRow } from "./apps/apps";
 import { type AppKey, type ThemeSlug, tvFromQuery } from "./config";
 import { focusFirst, moveFocus } from "./focus";
@@ -79,8 +80,16 @@ async function applyTheme(slug: ThemeSlug) {
   if (state.shown === slug && svg) $(".scene").innerHTML = svg;
 }
 
+// Scene lighting, weather, season and holiday, as data attributes the theme CSS reads.
+function ambience(now: number) {
+  const w = state.weather;
+  const a = overrideAmbience(resolveAmbience(now, w?.today, w?.code), location.search);
+  Object.assign(stage.dataset, { tod: a.timeOfDay, wx: a.weather, season: a.season, holiday: a.holiday });
+}
+
 function render() {
   const now = Date.now();
+  ambience(now);
   const live = takeoverCard(state.cards, state.dismissed);
   const slug = live ? "game-day" : state.theme;
   if (slug !== state.shown) applyTheme(slug);
@@ -163,6 +172,7 @@ addEventListener("keydown", (e) => {
 });
 
 render();
+setInterval(() => ambience(Date.now()), 60_000);
 focusFirst(stage);
 refreshScores();
 startClock(stage);
