@@ -19,6 +19,9 @@ export interface Tv {
   theme: ThemeSlug;
 }
 
+// Both TVs are in Charlotte; game times and "today" are computed here, not in the browser's zone.
+export const TIME_ZONE = "America/New_York";
+
 export const GREETING = "Welcome to Dom + Careena's";
 
 const APPS: AppKey[] = ["yttv", "appletv", "netflix", "hulu", "max", "prime", "youtube", "mlb"];
