@@ -1,0 +1,5 @@
+dist
+package-lock.json
+src/**/__fixtures__
+.claude
+*.md
