@@ -119,6 +119,6 @@ export const PINNED: Pinned[] = [
     name: "Baltimore Orioles",
     short: "Orioles",
     accent: "#DF4601",
-    app: "mlb",
+    app: "yttv",
   },
 ];
