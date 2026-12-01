@@ -1,11 +1,15 @@
 import "./styles.css";
 import "./apps/apps.css";
+import "./scores/scores.css";
 import { appRow } from "./apps/apps";
 import type { AppKey } from "./config";
 import { GREETING, tvFromQuery } from "./config";
 import { focusFirst, moveFocus } from "./focus";
 import { remoteKey } from "./keys";
 import { platform } from "./platform/platform";
+import { loadScores } from "./scores/feed";
+import { refreshMs } from "./scores/games";
+import { teamCards, ticker } from "./scores/view";
 
 const stage = document.querySelector("#stage") as HTMLElement;
 const tv = tvFromQuery(location.search);
@@ -22,7 +26,38 @@ fit();
 
 stage.innerHTML =
   `<header class="top"><div class="greet"><p class="hello">${GREETING}</p><p class="room">${tv.room}</p></div></header>` +
-  appRow(tv.apps);
+  appRow(tv.apps) +
+  `<h2 class="section">My Teams</h2>` +
+  `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
+  `<footer class="rail"><div class="ticker" aria-label="League scores"></div></footer>`;
+
+const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
+
+// Re-rendering a row replaces its buttons, so put focus back on the same item by key.
+function swap(el: HTMLElement, html: string) {
+  const key = (document.activeElement as HTMLElement | null)?.dataset.key;
+  el.innerHTML = html;
+  if (key) el.querySelector<HTMLElement>(`[data-key="${key}"]`)?.focus({ preventScroll: true });
+}
+
+async function refreshScores() {
+  const now = Date.now();
+  const { cards, tickers } = await loadScores(now);
+  swap($(".cards"), teamCards(cards, now, "500-dark"));
+  swap($(".ticker"), ticker(tickers, now, "500-dark"));
+  const games = [...cards.flatMap((c) => (c.game ? [c.game] : [])), ...tickers.flatMap((t) => t.games)];
+  setTimeout(refreshScores, refreshMs(games));
+}
+refreshScores();
+
+// A logo ESPN doesn't have falls back to the team's colour chip (see .lo in scores.css).
+stage.addEventListener(
+  "error",
+  (e) => {
+    if (e.target instanceof HTMLImageElement && e.target.parentElement?.classList.contains("lo")) e.target.remove();
+  },
+  true,
+);
 
 stage.addEventListener("click", (e) => {
   const app = (e.target as HTMLElement).closest<HTMLElement>("[data-app]")?.dataset.app;

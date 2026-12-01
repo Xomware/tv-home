@@ -38,3 +38,5 @@ test_commands:
 - No emoji anywhere.
 
 ## Lessons
+- Headless Chrome gets an Akamai 403 from site.api.espn.com, which surfaces as a CORS error.
+  Screenshot harnesses serve curl snapshots through `page.route` instead.

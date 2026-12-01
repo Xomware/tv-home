@@ -1,0 +1,70 @@
+import { TIME_ZONE } from "../config";
+import type { Game } from "./espn";
+import type { League, Pinned } from "./leagues";
+
+const dayKey = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(t);
+const fmt = (t: number, o: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, ...o }).format(t);
+
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
+
+// A final stays up until 6 AM the morning after: shift "now" back six hours and compare days.
+export const fresh = (g: Game, now: number) => g.state !== "post" || dayKey(g.start) >= dayKey(now - 6 * HOUR);
+
+const RANK = { in: 0, pre: 1, post: 2 };
+const byPriority = (a: Game, b: Game) =>
+  RANK[a.state] - RANK[b.state] || (a.state === "post" ? b.start - a.start : a.start - b.start);
+
+export const order = (games: Game[], now: number) => games.filter((g) => fresh(g, now)).sort(byPriority);
+
+export const refreshMs = (games: Game[]) => (games.some((g) => g.state === "in") ? 30_000 : 300_000);
+
+export const inSeason = (g: Game) => g.seasonType === 2 || g.seasonType === 3;
+
+export const involves = (g: Game, team: string) =>
+  [g.home, g.away].some((s) => s.id === team || s.abbr.toLowerCase() === team);
+
+export function daysUntil(t: number, now: number): number {
+  const utc = (k: string) => Date.parse(`${k}T00:00Z`);
+  return Math.round((utc(dayKey(t)) - utc(dayKey(now))) / DAY);
+}
+
+export interface Card {
+  team: Pinned;
+  game?: Game;
+  opener?: number;
+  unavailable?: boolean;
+}
+
+// Live beats upcoming beats the latest final. The final sticks around past the morning cutoff
+// because a pinned card with last week's result is better than an empty one.
+export function pickGame(team: Pinned, candidates: Game[]): Game | undefined {
+  return candidates.filter((g) => inSeason(g) && involves(g, team.team)).sort(byPriority)[0];
+}
+
+const CARD_RANK = (c: Card) => (c.game ? RANK[c.game.state] : 3);
+export const orderCards = (cards: Card[]) => [...cards].sort((a, b) => CARD_RANK(a) - CARD_RANK(b));
+
+const ORDINAL = ["", "1st", "2nd"];
+
+function periodLabel(g: Game, periods: League["periods"]): string {
+  const regulation = periods === "halves" ? 2 : 4;
+  if (g.period > regulation) return g.period === regulation + 1 ? "OT" : `${g.period - regulation}OT`;
+  return periods === "halves" ? (ORDINAL[g.period] ?? "") : `Q${g.period}`;
+}
+
+export function statusText(g: Game, league: League, now: number): string {
+  if (g.state === "in") {
+    // Halftime, end of period, delays and every baseball state already read well from ESPN.
+    if (league.periods === "innings" || g.status !== "STATUS_IN_PROGRESS") return g.detail;
+    return `${periodLabel(g, league.periods)} ${g.clock}`;
+  }
+  if (g.state === "post") return fresh(g, now) ? g.detail : `${fmt(g.start, { weekday: "short" })} ${g.detail}`;
+
+  const days = daysUntil(g.start, now);
+  const time = g.timeValid ? fmt(g.start, { hour: "numeric", minute: "2-digit" }) : "TBD";
+  if (days === 0) return time;
+  if (days < 7) return `${fmt(g.start, { weekday: "short" })} ${time}`;
+  return fmt(g.start, { month: "short", day: "numeric" });
+}
