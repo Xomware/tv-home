@@ -6,8 +6,8 @@ describe("tvFromQuery", () => {
     expect(tvFromQuery("?tv=deck")).toMatchObject({ brand: "lg", room: "Deck" });
   });
 
-  it("falls back to the living room for a missing or unknown id", () => {
-    expect(tvFromQuery("").id).toBe("living-room");
-    expect(tvFromQuery("?tv=garage").id).toBe("living-room");
+  it("falls back to the bedroom for a missing or unknown id", () => {
+    expect(tvFromQuery("").id).toBe("bedroom");
+    expect(tvFromQuery("?tv=garage").id).toBe("bedroom");
   });
 });

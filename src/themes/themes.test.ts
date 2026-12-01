@@ -33,7 +33,7 @@ describe("theme selection", () => {
     };
     saveTheme(storage, "deck", "careena");
     expect(savedTheme(storage, "deck", "queen-city")).toBe("careena");
-    expect(savedTheme(storage, "living-room", "queen-city")).toBe("queen-city");
+    expect(savedTheme(storage, "bedroom", "queen-city")).toBe("queen-city");
     storage.setItem("tv-home:theme:deck", "game-day");
     expect(savedTheme(storage, "deck", "queen-city")).toBe("queen-city");
   });
