@@ -18,8 +18,8 @@ def cat_head(p, coat, belly, eye, stripes, lids=0.0, mouth=None):
         marks = (f'<g clip-path="url(#{p}-hc)" stroke="{stripes}" stroke-width="3.6" stroke-linecap="round" fill="none" opacity=".9">'
                  '<path d="M90 55L92 70M96 53V71M102 55L100 70"/><path d="M64 84L78 87M65 92L77 93M128 84L114 87M127 92L115 93"/></g>')
     return f"""
-  <g class="ear ear-l"><path d="M67 78L72 38L97 57Z" fill="url(#{p}-g)"/><path d="M74 67L76 48L89 58Z" fill="#B97A78" opacity=".5"/></g>
-  <g class="ear ear-r"><path d="M95 57L120 38L127 78Z" fill="url(#{p}-g)"/><path d="M103 58L116 48L120 67Z" fill="#B97A78" opacity=".5"/></g>
+  <g class="ear ear-l" style="transform-origin:82px 70px"><path d="M67 78L72 38L97 57Z" fill="url(#{p}-g)"/><path d="M74 67L76 48L89 58Z" fill="#B97A78" opacity=".5"/></g>
+  <g class="ear ear-r" style="transform-origin:111px 70px"><path d="M95 57L120 38L127 78Z" fill="url(#{p}-g)"/><path d="M103 58L116 48L120 67Z" fill="#B97A78" opacity=".5"/></g>
   <path d="{CAT_HEAD}" fill="url(#{p}-g)"/>
   {marks}
   <ellipse cx="96.5" cy="99" rx="14" ry="9.5" fill="{belly}" opacity=".95"/>
@@ -62,8 +62,8 @@ def cat_sit(p, coat, dark, belly, eye, stripes=None, lids=0.0, mouth=None, swat=
   <defs>{_grad(p + '-g', coat, dark)}{_grad(p + '-h', dark, coat, "0", "1")}
   <clipPath id="{p}-bc"><path d="{body}"/></clipPath><clipPath id="{p}-hc"><path d="{CAT_HEAD}"/></clipPath></defs>
   <ellipse cx="108" cy="197" rx="58" ry="4.5" fill="#05040A" opacity=".35"/>
-  <path d="M150 193C178 195 192 178 184 160C180 150 172 147 165 151" fill="none" stroke="url(#{p}-g)" stroke-width="13" stroke-linecap="round"/>
-  {f'<path d="M150 193C178 195 192 178 184 160C180 150 172 147 165 151" fill="none" stroke="{stripes}" stroke-width="13" stroke-dasharray="5 9" opacity=".8"/>' if stripes else ''}
+  <g class="tail" style="transform-origin:150px 193px"><path d="M150 193C178 195 192 178 184 160C180 150 172 147 165 151" fill="none" stroke="url(#{p}-g)" stroke-width="13" stroke-linecap="round"/>
+  {f'<path d="M150 193C178 195 192 178 184 160C180 150 172 147 165 151" fill="none" stroke="{stripes}" stroke-width="13" stroke-dasharray="5 9" opacity=".8"/>' if stripes else ''}</g>
   <path d="{body}" fill="url(#{p}-g)"/>
   <path d="M108 196C100 170 112 146 134 146C154 148 164 172 158 196Z" fill="url(#{p}-h)" opacity=".55"/>
   {marks}
@@ -94,7 +94,7 @@ def cat_loaf(p, coat, dark, belly, eye, stripes=None, lids=0.0, mouth=None):
   <ellipse cx="110" cy="197" rx="70" ry="4.5" fill="#05040A" opacity=".35"/>
   <path d="{body}" fill="url(#{p}-g)"/>
   {marks}
-  <path d="M174 190C164 200 132 200 112 196" fill="none" stroke="url(#{p}-g)" stroke-width="12" stroke-linecap="round"/>
+  <g class="tail" style="transform-origin:174px 190px"><path d="M174 190C164 200 132 200 112 196" fill="none" stroke="url(#{p}-g)" stroke-width="12" stroke-linecap="round"/></g>
   <path d="M60 156C90 140 140 138 170 160" stroke="var(--rim)" filter="url(#rimsoft)" stroke-width="2.5" opacity=".55" fill="none"/>
   <ellipse cx="70" cy="194" rx="10" ry="4.5" fill="{belly}"/><ellipse cx="90" cy="195" rx="10" ry="4.5" fill="{belly}"/>
   <g transform="translate(-22 66) scale(.88)">{cat_head(p, coat, belly, eye, stripes, lids, mouth)}</g>
@@ -129,7 +129,7 @@ def dog_sit(p, tilt=0):
     return f"""<symbol id="{p}" viewBox="0 0 200 200">
   <defs>{DOG_DEFS(p)}</defs>
   <ellipse cx="122" cy="197" rx="66" ry="4.5" fill="#05040A" opacity=".35"/>
-  <path d="M152 190C172 192 186 186 196 172C194 180 192 182 196 184C188 194 174 198 154 198Z" fill="url(#{p}-f)"/>
+  <path class="wag" style="transform-origin:154px 194px" d="M152 190C172 192 186 186 196 172C194 180 192 182 196 184C188 194 174 198 154 198Z" fill="url(#{p}-f)"/>
   <path d="M82 196C80 168 78 140 84 118C88 100 100 86 116 82C140 82 160 106 168 140C174 164 172 186 164 196Z" fill="url(#{p}-g)"/>
   <path d="M122 196C116 166 132 140 154 144C172 150 178 176 170 196Z" fill="#0F1014" opacity=".55"/>
   <path d="M88 106C74 122 70 144 76 166C80 160 82 168 86 162C90 170 93 160 97 166C99 158 102 162 104 156C106 138 104 120 100 104Z" fill="#3A3D48" opacity=".85"/>
@@ -137,7 +137,7 @@ def dog_sit(p, tilt=0):
   <path d="M86 150L84 192C84 197 97 197 99 194L100 150Z" fill="url(#{p}-g)"/><path d="M104 150L104 192C104 197 117 197 119 194L118 150Z" fill="url(#{p}-g)"/>
   <path d="M100 166C98 172 100 178 98 184M118 166C116 172 118 178 116 184" stroke="#3A3E48" stroke-width="1.6" fill="none" opacity=".6"/>
   <path d="M116 82C140 82 160 106 168 140C174 164 172 186 164 196" stroke="var(--rim)" filter="url(#rimsoft)" stroke-width="2.6" opacity=".7" fill="none"/>
-  <g class="head" transform="translate(110 92) rotate({tilt}) scale(1.14) translate(-110 -92)">{dog_parts(p)}</g>
+  <g class="head" style="transform-origin:112px 96px"><g transform="translate(110 92) rotate({tilt}) scale(1.14) translate(-110 -92)">{dog_parts(p)}</g></g>
 </symbol>"""
 
 
@@ -145,13 +145,13 @@ def dog_down(p):
     return f"""<symbol id="{p}" viewBox="0 0 240 200">
   <defs>{DOG_DEFS(p)}</defs>
   <ellipse cx="128" cy="197" rx="104" ry="5" fill="#05040A" opacity=".35"/>
-  <path d="M200 186C216 186 230 180 238 170C236 180 234 182 238 186C230 196 214 199 198 198Z" fill="url(#{p}-f)"/>
+  <path class="wag" style="transform-origin:200px 192px" d="M200 186C216 186 230 180 238 170C236 180 234 182 238 186C230 196 214 199 198 198Z" fill="url(#{p}-f)"/>
   <path d="M66 196C62 164 84 138 124 136C170 134 204 156 208 196Z" fill="url(#{p}-g)"/>
   <path d="M150 196C146 170 166 152 188 160C204 168 210 184 206 196Z" fill="#0F1014" opacity=".5"/>
   <path d="M28 186C40 180 70 180 92 184L92 197H30C24 196 22 190 28 186Z" fill="url(#{p}-g)"/>
   <path d="M34 168C48 164 74 166 92 172L92 186H36C28 184 28 172 34 168Z" fill="url(#{p}-f)" opacity=".9"/>
   <path d="M84 140C110 132 160 132 200 160" stroke="var(--rim)" filter="url(#rimsoft)" stroke-width="2.6" opacity=".7" fill="none"/>
-  <g transform="translate(-28 68) translate(110 92) scale(1.14) translate(-110 -92)">{dog_parts(p)}</g>
+  <g class="head" style="transform-origin:84px 160px"><g transform="translate(-28 68) translate(110 92) scale(1.14) translate(-110 -92)">{dog_parts(p)}</g></g>
 </symbol>"""
 
 
@@ -178,7 +178,7 @@ def cat_zoom(p, coat, dark, belly, eye, stripes=None):
   <defs>{_grad(p + '-g', coat, dark)}<clipPath id="{p}-hc"><path d="{CAT_HEAD}"/></clipPath></defs>
   <ellipse cx="120" cy="197" rx="70" ry="4" fill="#05040A" opacity=".3"/>
   <g stroke="var(--rim)" stroke-width="3" stroke-linecap="round" opacity=".35"><path d="M8 120H44M2 140H36M14 160H40"/></g>
-  <path d="M60 132C40 120 30 98 36 76" fill="none" stroke="url(#{p}-g)" stroke-width="13" stroke-linecap="round"/>
+  <g class="tail" style="transform-origin:60px 132px"><path d="M60 132C40 120 30 98 36 76" fill="none" stroke="url(#{p}-g)" stroke-width="13" stroke-linecap="round"/></g>
   <path d="M74 150L34 178" stroke="url(#{p}-g)" stroke-width="15" stroke-linecap="round"/>
   <path d="M86 156L58 190" stroke="{dark}" stroke-width="14" stroke-linecap="round"/>
   <path d="M60 146C60 124 88 112 124 112C156 112 182 120 190 138C194 154 178 166 146 168C116 170 84 168 70 164C62 160 60 154 60 146Z" fill="url(#{p}-g)"/>

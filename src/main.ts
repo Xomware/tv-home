@@ -4,6 +4,7 @@ import "./scores/scores.css";
 import "./top/top.css";
 import "./themes/themes.css";
 import "./ambience/ambience.css";
+import "./ambience/motion.css";
 import pets from "./art/pets.svg?raw";
 import { overrideAmbience, resolveAmbience } from "./ambience/ambience";
 import { ambienceLayers, ambienceTop } from "./ambience/layers";
@@ -15,7 +16,7 @@ import { platform } from "./platform/platform";
 import { loadScores, type Ticker } from "./scores/feed";
 import { type Card, refreshMs } from "./scores/games";
 import { teamCards, ticker } from "./scores/view";
-import { board, takeoverCard } from "./themes/board";
+import { board, scored, takeoverCard } from "./themes/board";
 import { heroHtml } from "./themes/hero";
 import { savedTheme, saveTheme, step, THEMES } from "./themes/themes";
 import { showPets, startClock, startWeather, topBar } from "./top/top";
@@ -36,7 +37,8 @@ fit();
 
 document.body.insertAdjacentHTML("afterbegin", pets);
 stage.innerHTML =
-  `<div class="scene" aria-hidden="true"><div class="art"></div>${ambienceLayers()}</div>${ambienceTop()}` +
+  `<div class="scene" aria-hidden="true"><div class="art"></div><div class="fx"></div>${ambienceLayers()}</div>` +
+  ambienceTop() +
   `<div class="grain" aria-hidden="true"></div>` +
   topBar(tv) +
   `<section class="hero" aria-label="Featured"></section><div class="takeover-slot"></div>` +
@@ -45,7 +47,8 @@ stage.innerHTML =
   `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
   `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
   `<div class="keys" aria-label="Colour buttons switch theme"><i style="background:#E5484D"></i><i style="background:#30A46C"></i>` +
-  `<i style="background:#F5C542"></i><i style="background:#3E7BFA"></i><span class="keys-label">Themes</span></div></footer>`;
+  `<i style="background:#F5C542"></i><i style="background:#3E7BFA"></i><span class="keys-label">Themes</span></div></footer>` +
+  `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
 
@@ -58,6 +61,8 @@ const state = {
   shown: "" as ThemeSlug | "",
   dismissed: "",
   live: "",
+  // "away-home" score last drawn on the Game Day board, keyed by game id.
+  score: {} as Record<string, string>,
 };
 
 // Re-rendering a row replaces its buttons, so put focus back on the same item by key.
@@ -68,6 +73,7 @@ function swap(el: HTMLElement, html: string) {
 }
 
 const scenes = import.meta.glob<string>("./art/scenes/*.svg", { query: "?raw", import: "default" });
+const fx = import.meta.glob<string>("./art/fx/*.html", { query: "?raw", import: "default" });
 const fonts = document.createElement("link");
 fonts.rel = "stylesheet";
 document.head.append(fonts);
@@ -79,8 +85,10 @@ async function applyTheme(slug: ThemeSlug) {
   document.body.className = `theme-${slug}${slug === "game-day" ? " takeover" : ""}`;
   fonts.href = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800${t.fonts}&display=swap`;
   showPets(stage, t.pets, t.line);
-  const svg = await scenes[`./art/scenes/${slug}.svg`]?.();
-  if (state.shown === slug && svg) $(".art").innerHTML = svg;
+  const [svg, moving] = await Promise.all([scenes[`./art/scenes/${slug}.svg`]?.(), fx[`./art/fx/${slug}.html`]?.()]);
+  if (state.shown !== slug) return;
+  if (svg) $(".art").innerHTML = svg;
+  $(".fx").innerHTML = moving ?? "";
 }
 
 // Scene lighting, weather, season and holiday, as data attributes the theme CSS reads.
@@ -99,7 +107,10 @@ function render() {
   const t = THEMES[slug];
 
   $(".hero").innerHTML = live ? "" : heroHtml(t.hero({ cards: state.cards, weather: state.weather, now }));
-  swap($(".takeover-slot"), live ? board(live) : "");
+  const g = live?.game;
+  const flash = g ? scored(state.score[g.id], g) : [];
+  if (g) state.score[g.id] = `${g.away.score}-${g.home.score}`;
+  swap($(".takeover-slot"), live ? board(live, flash) : "");
   if (state.loaded) {
     swap($(".cards"), teamCards(state.cards, now, t.logos));
     swap($(".ticker"), ticker(state.tickers, now, t.logos));
