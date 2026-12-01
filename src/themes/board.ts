@@ -19,7 +19,23 @@ function side(s: Side, color: string): string {
   );
 }
 
-export function board(card: Card): string {
+export type HomeAway = "away" | "home";
+
+// Which side just scored, comparing this refresh's score with the last one seen for the same game.
+export function scored(prev: string | undefined, g: { away: Side; home: Side }): HomeAway[] {
+  if (prev === undefined) return [];
+  const [a, h] = prev.split("-");
+  return [...(a !== g.away.score ? ["away" as const] : []), ...(h !== g.home.score ? ["home" as const] : [])];
+}
+
+// Crowd-noise meter bars: decorative, each on its own rhythm.
+const NOISE = Array.from(
+  { length: 28 },
+  (_, i) =>
+    `<i style="--t:${(0.35 + ((i * 37) % 11) / 20).toFixed(2)}s;--d:${(-((i * 53) % 13) / 10).toFixed(1)}s"></i>`,
+).join("");
+
+export function board(card: Card, flash: HomeAway[] = []): string {
   const g = card.game;
   if (!g) return "";
   const { period, clock } = boardClock(g, LEAGUES[card.team.league]);
@@ -33,13 +49,13 @@ export function board(card: Card): string {
     `<section class="board" aria-label="Live: ${esc(`${g.away.name} ${g.away.score}, ${g.home.name} ${g.home.score}`)}">` +
     `<div class="bars"><span style="background:${esc(color(g.away))}"></span><span style="background:${esc(color(g.home))}"></span></div>` +
     side(g.away, color(g.away)) +
-    `<p class="pts${a > h ? " lead" : ""}">${esc(g.away.score)}</p>` +
+    `<p class="pts${a > h ? " lead" : ""}${flash.includes("away") ? " flash" : ""}">${esc(g.away.score)}</p>` +
     `<div class="mid"><span class="chip live"><i class="dot"></i>Live</span><p class="per">${esc(period)}</p>` +
     (clock ? `<p class="clk">${esc(clock)}</p>` : "") +
     (g.network ? `<p class="net">${esc(g.network)}</p>` : "") +
-    `</div><p class="pts${h > a ? " lead" : ""}">${esc(g.home.score)}</p>` +
+    `</div><p class="pts${h > a ? " lead" : ""}${flash.includes("home") ? " flash" : ""}">${esc(g.home.score)}</p>` +
     side(g.home, color(g.home)) +
-    `</section>` +
+    `<div class="noise" aria-hidden="true">${NOISE}</div></section>` +
     `<div class="cta" data-row><button type="button" class="btn primary" data-focus data-key="watch" data-app="${card.team.app}">` +
     `Watch on ${app}</button><span class="note">Back or blue to dismiss</span></div>`
   );

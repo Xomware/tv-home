@@ -1,0 +1,677 @@
+/* Ambient motion. Transform and opacity only, so the compositor does the work; the few
+   animations inside small pet SVGs repaint just that pet. styles.css turns all of it off for
+   prefers-reduced-motion, so every resting state below is also a finished picture. */
+
+.fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fx i {
+  display: block;
+  position: absolute;
+}
+
+.fx i > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pets: per-pet timing rides on variables the <use> instances inherit. */
+
+.pet-kabuki {
+  --blink-name: pet-slowblink;
+  --blink-t: 9s;
+  --ears: ears-back;
+  --tail-t: 6s;
+}
+
+.pet-melo {
+  --blink-t: 4.6s;
+}
+
+.pet-kaia {
+  --blink-t: 7.5s;
+  --tail-name: tail-poof;
+  --tail-t: 13s;
+}
+
+.blink {
+  animation: var(--blink-name, pet-blink) var(--blink-t, 6s) ease-in-out var(--blink-d, 0s) infinite;
+}
+
+@keyframes pet-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(var(--lid, 0));
+  }
+  95.5% {
+    transform: scaleY(1);
+  }
+}
+
+/* Kabuki's slow blink: eyes close, hold, and open slowly. Cat for "I tolerate you". */
+@keyframes pet-slowblink {
+  0%,
+  78%,
+  100% {
+    transform: scaleY(var(--lid, 0));
+  }
+  84%,
+  90% {
+    transform: scaleY(1);
+  }
+}
+
+.ear {
+  animation: var(--ears, none) 17s ease-in-out infinite;
+}
+
+.ear-l {
+  --ear-dir: -1;
+}
+
+.ear-r {
+  --ear-dir: 1;
+}
+
+@keyframes ears-back {
+  0%,
+  60%,
+  78%,
+  100% {
+    transform: none;
+  }
+  63%,
+  75% {
+    transform: rotate(calc(var(--ear-dir) * 24deg)) scaleY(0.86);
+  }
+}
+
+.tail {
+  animation: var(--tail-name, tail-swish) var(--tail-t, 4.5s) ease-in-out infinite;
+}
+
+@keyframes tail-swish {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* Kaia's tail swishes, then now and then puffs up like a bottle brush. */
+@keyframes tail-poof {
+  0%,
+  20%,
+  40%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  10%,
+  30% {
+    transform: rotate(8deg);
+  }
+  62% {
+    transform: rotate(-2deg) scale(1);
+  }
+  65%,
+  78% {
+    transform: rotate(-8deg) scale(1.3);
+  }
+  84% {
+    transform: rotate(-5deg) scale(1);
+  }
+}
+
+/* Melo wags in bursts, and every so often tilts his head up at you. */
+.wag {
+  animation: wag 6s ease-in-out infinite;
+}
+
+@keyframes wag {
+  0%,
+  34%,
+  100% {
+    transform: none;
+  }
+  4%,
+  12%,
+  20%,
+  28% {
+    transform: rotate(14deg);
+  }
+  8%,
+  16%,
+  24% {
+    transform: rotate(-8deg);
+  }
+}
+
+.head {
+  animation: hopeful 23s ease-in-out infinite;
+}
+
+@keyframes hopeful {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  89%,
+  97% {
+    transform: rotate(-9deg);
+  }
+}
+
+/* Kaia yowls: a little sound-wave squiggle, no audio. */
+.yowl {
+  animation: yowl 19s ease-out infinite;
+}
+
+@keyframes yowl {
+  0%,
+  70%,
+  82%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  72% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+    transform: translateX(8px);
+  }
+}
+
+/* Melo picks his ball up, then drops it and looks up (the head tilt above lands just after). */
+.fx-ball {
+  animation: ball-drop 23s infinite;
+}
+
+@keyframes ball-drop {
+  0%,
+  70%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  72%,
+  80% {
+    opacity: 0;
+    transform: none;
+  }
+  80.1% {
+    opacity: 1;
+    transform: translateY(calc(-1 * var(--drop)));
+    animation-timing-function: ease-in;
+  }
+  83% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  84.5% {
+    transform: translateY(calc(-0.18 * var(--drop)));
+    animation-timing-function: ease-in;
+  }
+  86% {
+    transform: none;
+  }
+}
+
+/* Kabuki: grumpy, then a sudden pounce, then grumpy again as if nothing happened. */
+.fx-pet.pet-kabuki {
+  animation: pounce 47s ease-out infinite;
+}
+
+@keyframes pounce {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  94% {
+    transform: translate(4px, 4px) scaleY(0.94);
+  }
+  95.2% {
+    transform: translate(-30px, -26px) rotate(-6deg);
+  }
+  96.4% {
+    transform: translate(-46px, 0);
+  }
+  98.5% {
+    transform: translate(-46px, 0);
+  }
+}
+
+/* The greeting avatar breathes and tips its head. */
+.avatar svg {
+  transform-origin: 50% 90%;
+  animation: avatar-idle 7s ease-in-out infinite;
+}
+
+@keyframes avatar-idle {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+}
+
+/* Kaia's zoomies: a sprint across the bottom of the screen every four minutes, first one a
+   minute in. Rare on purpose, so it stays funny. */
+.zoomies {
+  position: absolute;
+  left: -260px;
+  top: 952px;
+  width: 200px;
+  height: 167px;
+  pointer-events: none;
+  z-index: 5;
+  animation: zoomies 240s linear -180s infinite;
+}
+
+.zoomies svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-game-day .zoomies {
+  display: none;
+}
+
+@keyframes zoomies {
+  0%,
+  98.4% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(2440px);
+  }
+}
+
+/* Tobacco Road: lamps flicker; leaves fall in autumn. */
+.fx-flicker {
+  opacity: var(--lights);
+  animation: flicker 3.4s linear infinite;
+}
+
+@keyframes flicker {
+  0%,
+  9%,
+  13%,
+  41%,
+  45%,
+  100% {
+    opacity: var(--lights);
+  }
+  10% {
+    opacity: calc(var(--lights) * 0.7);
+  }
+  11.5% {
+    opacity: calc(var(--lights) * 0.9);
+  }
+  43% {
+    opacity: calc(var(--lights) * 0.8);
+  }
+}
+
+.fx-fall {
+  display: none;
+}
+
+.screen[data-season="fall"] .fx-fall {
+  display: block;
+}
+
+.fx-leaf {
+  animation: leaf-fall var(--t) linear var(--d) infinite;
+}
+
+@keyframes leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, -40px) rotate(0);
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(calc(var(--dx) * 0.5), 150px) rotate(200deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), 330px) rotate(380deg);
+  }
+}
+
+/* Purple Reign: light shimmers on the harbor; ravens cross the moon at night. */
+.fx-glint {
+  opacity: 0.15;
+  animation: glint var(--t) ease-in-out var(--d) infinite;
+}
+
+@keyframes glint {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: none;
+  }
+  50% {
+    opacity: calc(0.25 + 0.5 * var(--lights));
+    transform: translateX(18px) scaleX(1.2);
+  }
+}
+
+.fx-night {
+  display: none;
+}
+
+.screen:is([data-tod="dusk"], [data-tod="night"]):not([data-wx="overcast"], [data-wx="rain"], [data-wx="storm"])
+  .fx-night {
+  display: block;
+}
+
+.fx-raven {
+  opacity: 0;
+  animation: raven 34s linear infinite;
+}
+
+.fx-raven.r2 {
+  animation-delay: -1.4s;
+}
+
+@keyframes raven {
+  0%,
+  78% {
+    opacity: 0;
+    transform: translate(80px, 0);
+  }
+  80% {
+    opacity: 0.95;
+  }
+  96% {
+    opacity: 0.95;
+    transform: translate(-560px, -36px);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(-620px, -40px);
+  }
+}
+
+/* Buzz City: the honeycomb lights up in a slow wave, and a sheen sweeps across it. */
+.fx-band {
+  opacity: 0;
+  animation: band-pulse 9s ease-in-out calc(var(--i) * 0.5s) infinite;
+}
+
+@keyframes band-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  25% {
+    opacity: calc(0.3 + 0.3 * var(--lights));
+  }
+}
+
+.fx-sweep {
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 760px;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(160, 255, 250, 0.08) 42%,
+    rgba(220, 255, 252, 0.16) 50%,
+    rgba(160, 255, 250, 0.08) 58%,
+    transparent 80%
+  );
+  transform: translateX(-620px);
+  animation: sweep 14s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-620px);
+  }
+  45%,
+  100% {
+    transform: translateX(2000px);
+  }
+}
+
+/* Camden Yards: the towers power on at dusk; the crowd glows under them. */
+.screen:is([data-tod="dusk"], [data-tod="night"]) .cy-tower {
+  animation: power-on 3s linear both;
+}
+
+.screen:is([data-tod="dusk"], [data-tod="night"]) .cy-tower + .cy-tower {
+  animation-delay: 0.7s;
+}
+
+@keyframes power-on {
+  0%,
+  8%,
+  16% {
+    opacity: 0;
+  }
+  10%,
+  14% {
+    opacity: 0.6;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  45%,
+  100% {
+    opacity: var(--lights);
+  }
+}
+
+.fx-dark {
+  display: none;
+}
+
+.screen:is([data-tod="dusk"], [data-tod="night"]) .fx-dark {
+  display: block;
+}
+
+.fx-crowd {
+  opacity: 0.4;
+  animation: crowd 5.5s ease-in-out infinite;
+}
+
+@keyframes crowd {
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* Queen City: a few windows switch on and off; thin cloud drifts past. */
+.fx-twinkle {
+  background: #f3d9a6;
+  animation: twinkle var(--t) steps(1) var(--d) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  45% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.9;
+  }
+}
+
+.fx-wisp {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cloud-hi) 22%, transparent), transparent);
+  transform: translateX(900px);
+  animation: wisp 150s linear infinite;
+}
+
+.fx-wisp.w2 {
+  animation-duration: 210s;
+  animation-delay: -110s;
+}
+
+@keyframes wisp {
+  from {
+    transform: translateX(1920px);
+  }
+  to {
+    transform: translateX(-900px);
+  }
+}
+
+/* Sunday Funnies: the bird flaps across the panel; the halftone sun pulses. */
+.fx-panel {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(196px 96px 204px 96px);
+}
+
+.fx-bird {
+  animation: bird 20s linear infinite;
+}
+
+.fx-bird .wing {
+  transform-box: fill-box;
+  transform-origin: 30% 100%;
+  animation: flap 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes bird {
+  0% {
+    transform: translate(-620px, 60px);
+  }
+  55% {
+    transform: translate(540px, -50px);
+  }
+  55.1%,
+  100% {
+    transform: translate(-620px, 60px);
+  }
+}
+
+@keyframes flap {
+  to {
+    transform: scaleY(0.25) rotate(-12deg);
+  }
+}
+
+.fx-halftone {
+  animation: halftone 4.2s ease-in-out infinite;
+}
+
+@keyframes halftone {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* The Crew: string lights twinkle. */
+.fx-bulb {
+  opacity: var(--lights);
+  animation: bulb var(--t) ease-in-out var(--d) infinite;
+}
+
+@keyframes bulb {
+  0%,
+  100% {
+    opacity: var(--lights);
+  }
+  50% {
+    opacity: calc(var(--lights) * 0.45);
+  }
+}
+
+/* Game Day: live dot, score flash, crowd-noise meter. */
+.chip.live .dot {
+  animation: live-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes live-dot {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.pts.flash {
+  animation: score-flash 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes score-flash {
+  0% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.14);
+    color: var(--accent);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.noise {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 32px;
+  opacity: 0.35;
+}
+
+.noise i {
+  flex: 1;
+  height: 100%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  transform-origin: 50% 100%;
+  transform: scaleY(0.2);
+  animation: noise var(--t) ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes noise {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Focus lands with a small spring. */
+.tile,
+.card,
+.btn {
+  transition-timing-function: cubic-bezier(0.34, 1.5, 0.64, 1);
+  transition-duration: 0.42s;
+}

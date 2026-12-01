@@ -7,7 +7,7 @@ import { parseNextEvent } from "../scores/espn";
 import { buildCard } from "../scores/feed";
 import { PINNED } from "../scores/leagues";
 import { parseWeather } from "../top/weather";
-import { takeoverCard } from "./board";
+import { scored, takeoverCard } from "./board";
 import { teamHero, teamsSummary, weatherHero } from "./hero";
 import { CYCLE, savedTheme, saveTheme, step } from "./themes";
 
@@ -89,5 +89,22 @@ describe("heroes", () => {
 
   it("sums up the pinned teams in a line", () => {
     expect(teamsSummary({ cards, now: NOW })).toEqual(["Tar Heels play tonight", "Ravens lost"]);
+  });
+});
+
+describe("Game Day score flash", () => {
+  const g = (away: string, home: string) => ({
+    away: { ...cards[0]!.game!.away, score: away },
+    home: { ...cards[0]!.game!.home, score: home },
+  });
+
+  it("flashes only the side whose score changed since the last refresh", () => {
+    expect(scored("58-61", g("60", "61"))).toEqual(["away"]);
+    expect(scored("58-61", g("58", "63"))).toEqual(["home"]);
+    expect(scored("58-61", g("58", "61"))).toEqual([]);
+  });
+
+  it("does not flash the first time a game is drawn", () => {
+    expect(scored(undefined, g("58", "61"))).toEqual([]);
   });
 });

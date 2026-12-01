@@ -18,8 +18,9 @@ TODS = ("dawn", "day", "golden", "dusk", "night")
 
 
 def tod_css(table):
-    """table: {var: (dawn, day, golden, dusk, night)} -> rules setting each var on .art per time of day."""
-    return "".join(f'[data-tod="{t}"] .art{{{";".join(f"--{k}:{v[i]}" for k, v in table.items())}}}'
+    """table: {var: (dawn, day, golden, dusk, night)} -> rules setting each var on .scene per time of day.
+    .scene holds both the art and the fx layer, so animated pets and glows see the same palette."""
+    return "".join(f'[data-tod="{t}"] .scene{{{";".join(f"--{k}:{v[i]}" for k, v in table.items())}}}'
                    for i, t in enumerate(TODS))
 
 
@@ -494,17 +495,6 @@ def game_day():
 
 # ---------------------------------------------------------------- Careena
 
-def pet(name, x, y, h, rim, ratio=1.0, extra=""):
-    w = h * ratio
-    return (f'<svg x="{x}" y="{y - h}" width="{w}" height="{h}" viewBox="0 0 {200 * ratio:.0f} 200" overflow="visible" style="--rim:{rim}{extra}">'
-            f'<use href="#{name}" width="{200 * ratio:.0f}" height="200"/></svg>')
-
-
-def ball(x, y, size, rim, cls=""):
-    return (f'<svg class="{cls}" x="{x}" y="{y - size}" width="{size}" height="{size}" viewBox="0 0 40 40" overflow="visible" style="--rim:{rim}">'
-            '<use href="#ball" width="40" height="40"/></svg>')
-
-
 def careena_spot():
     """Careena's end of the window seat: a folded throw and her pillow, with a dent where she sits."""
     return ('<g transform="translate(1238 0)">'
@@ -575,11 +565,7 @@ def careena():
         '<path d="M1010 520H1790V640H1010Z" fill="url(#ca-seat)"/>',
         '<rect x="1000" y="500" width="800" height="36" rx="18" fill="url(#ca-cush)"/>',
         tipping_pot(1196, 472),
-        pet("kaia-swat", 1184, 480, 176, "#FFF0E2"),
-        pet("melo-down", 1004, 514, 196, "#FFD9CC", 1.2),
-        ball(978, 514, 34, "#FFD9CC", "melo-ball"),
         careena_spot(),
-        pet("kabuki-loaf", 1396, 516, 250, "#FFF0E2"),
     ]
     return svg("".join(body), defs, stops_css("ca-wall", CA_WALL) + stops_css("ca-out", CA_OUT)
                + tod_css({"shade": ("#3A2A40", "#2A3A2A", "#4A2A30", "#2A1A30", "#0E0A18")}))
@@ -630,10 +616,7 @@ def the_crew():
         f'<path d="M0 {top}H1920V760H0Z" fill="url(#cr-deck)"/>', planks,
         f'<path d="M0 {top}H1920" stroke="#F7C98A" stroke-width="2" opacity=".45"/>',
         '<ellipse cx="1330" cy="516" rx="420" ry="26" fill="#140A04" opacity=".35" filter="url(#b8)"/>',
-        pet("kabuki-loaf", 944, 516, 220, "var(--cr-rim)"),
-        pet("melo-tilt", 1170, 522, 380, "var(--cr-rim)"),
-        ball(1290, 526, 46, "var(--cr-rim)", "melo-ball"),
-        pet("kaia-zoom", 1600, 528, 160, "var(--cr-rim)", 1.2),
+
     ]
     css = stops_css("cr-sky", CR_SKY) + stops_css("cr-deck", CR_DECK)
     return svg("".join(body), defs, css + tod_css({
@@ -655,13 +638,6 @@ def sunday_funnies():
             + '<clipPath id="sf-panel"><rect x="96" y="196" width="1728" height="360"/></clipPath>')
     cloud = lambda x, y, s: (f'<path transform="translate({x} {y}) scale({s})" fill="#F6F0E0" stroke="{INK}" stroke-width="3" stroke-linejoin="round" '
                              'd="M0 0C-10 -26 20 -40 40 -28C50 -52 92 -54 104 -30C126 -44 156 -30 150 -6C170 0 166 20 150 22H6C-14 22 -20 6 0 0Z"/>')
-    bird = (f'<g transform="translate(1430 340) rotate(-12) scale(1.25)" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'
-            '<path d="M-6 -8C-8 -30 4 -40 18 -38C12 -26 10 -16 8 -6Z" fill="#E9B814"/>'
-            '<path d="M-16 2L-32 -6L-29 4L-34 10Z" fill="#F7CB1F"/>'
-            '<ellipse cx="0" cy="2" rx="18" ry="12" fill="#F7CB1F"/><circle cx="16" cy="-6" r="10" fill="#F7CB1F"/>'
-            '<path d="M25 -8L33 -5L25 -2" fill="#E8862A"/><circle cx="18" cy="-8" r="1.6" fill="' + INK + '" stroke="none"/>'
-            '<path d="M-2 -4C2 -28 16 -40 30 -36C22 -24 16 -12 12 -2Z" fill="#F7CB1F"/></g>'
-            f'<path d="M1382 358C1350 370 1318 364 1296 350" stroke="{INK}" stroke-width="2.5" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>')
     tree = (f'<g stroke="{INK}" stroke-width="3" stroke-linejoin="round"><path d="M1560 452V392" stroke-width="8" stroke-linecap="round"/>'
             f'<path class="amb-leaf" style="fill:var(--leaf1)" d="M1560 300C1592 298 1612 320 1608 346C1624 362 1614 392 1590 394C1580 408 1540 408 1530 394C1506 392 1496 362 1512 346C1508 320 1528 298 1560 300Z"/></g>')
     house = (f'<g transform="translate(1330 450)" fill="{INK}">'
@@ -686,7 +662,6 @@ def sunday_funnies():
         f'<path d="M640 550C760 470 980 420 1180 410C1420 400 1600 450 1840 520V560H640Z" fill="{INK}"/>',
         tree,
         house,
-        bird,
         '</g></g>',
         f'<rect x="96" y="196" width="1728" height="360" fill="none" stroke="{INK}" stroke-width="6"/>',
     ]

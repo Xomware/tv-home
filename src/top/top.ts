@@ -53,7 +53,7 @@ export function showPets(root: HTMLElement, order: PetName[], line?: string) {
   const now = Date.now();
   const due = petAt(now, order);
   avatar.setAttribute("aria-label", due.pet[0]?.toUpperCase() + due.pet.slice(1));
-  avatar.innerHTML = `<svg viewBox="${CROP[due.pet]}" style="--rim:var(--av-rim)"><use href="#${due.pet}" width="200" height="200"/></svg>`;
+  avatar.innerHTML = `<svg class="pet-${due.pet}" viewBox="${CROP[due.pet]}" style="--rim:var(--av-rim)"><use href="#${due.pet}" width="200" height="200"/></svg>`;
   say.textContent = line ?? due.line;
   for (const el of [avatar, say]) {
     el.classList.remove("swap");
