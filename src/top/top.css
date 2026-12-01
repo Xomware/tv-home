@@ -51,7 +51,9 @@
   backdrop-filter: none;
 }
 
-.say:empty {
+.say:empty,
+.no-pet .avatar,
+.no-pet .say {
   display: none;
 }
 

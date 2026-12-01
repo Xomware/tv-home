@@ -1,7 +1,7 @@
 import { GREETING, type Tv } from "../config";
 import { formatDate, formatTime } from "./clock";
 import { CROP, type PetName, petAt, ROTATE_MS } from "./pets";
-import { icon, loadWeather } from "./weather";
+import { icon, loadWeather, type Weather } from "./weather";
 
 export function topBar(tv: Tv): string {
   return (
@@ -22,13 +22,14 @@ export function startClock(root: HTMLElement) {
   tick();
 }
 
-export function startWeather(root: HTMLElement) {
+export function startWeather(root: HTMLElement, onWeather: (w: Weather) => void) {
   const cluster = root.querySelector(".status .cluster") as HTMLElement;
   const refresh = async () => {
     try {
       const w = await loadWeather();
       cluster.innerHTML = `${icon(w)}<b>${w.temp}&deg;</b><span>Charlotte</span>`;
       cluster.hidden = false;
+      onWeather(w);
     } catch (err) {
       // Keep the last reading on screen; with none yet the cluster just stays hidden.
       console.warn(err);
@@ -39,23 +40,25 @@ export function startWeather(root: HTMLElement) {
   refresh();
 }
 
-export function startPets(root: HTMLElement, order: PetName[]) {
+let petTimer = 0;
+
+// Shows the pet due now and schedules the next; calling it again (new theme) restarts the rotation.
+export function showPets(root: HTMLElement, order: PetName[], line?: string) {
+  clearTimeout(petTimer);
+  const greet = root.querySelector(".greet") as HTMLElement;
   const avatar = root.querySelector(".avatar") as HTMLElement;
   const say = root.querySelector(".say") as HTMLElement;
-  const show = () => {
-    const now = Date.now();
-    const { pet, line } = petAt(now, order);
-    avatar.setAttribute("aria-label", pet[0]?.toUpperCase() + pet.slice(1));
-    avatar.innerHTML =
-      `<svg viewBox="${CROP[pet]}" style="--rim:var(--av-rim)">` +
-      `<use href="#${pet}" width="200" height="200"/></svg>`;
-    say.textContent = line;
-    for (const el of [avatar, say]) {
-      el.classList.remove("swap");
-      void el.offsetWidth; // restart the fade-in animation
-      el.classList.add("swap");
-    }
-    setTimeout(show, ROTATE_MS - (now % ROTATE_MS));
-  };
-  show();
+  greet.classList.toggle("no-pet", !order.length);
+  if (!order.length) return;
+  const now = Date.now();
+  const due = petAt(now, order);
+  avatar.setAttribute("aria-label", due.pet[0]?.toUpperCase() + due.pet.slice(1));
+  avatar.innerHTML = `<svg viewBox="${CROP[due.pet]}" style="--rim:var(--av-rim)"><use href="#${due.pet}" width="200" height="200"/></svg>`;
+  say.textContent = line ?? due.line;
+  for (const el of [avatar, say]) {
+    el.classList.remove("swap");
+    void el.offsetWidth; // restart the fade-in animation
+    el.classList.add("swap");
+  }
+  petTimer = window.setTimeout(() => showPets(root, order, line), ROTATE_MS - (now % ROTATE_MS));
 }

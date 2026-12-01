@@ -2,17 +2,21 @@ import "./styles.css";
 import "./apps/apps.css";
 import "./scores/scores.css";
 import "./top/top.css";
+import "./themes/themes.css";
 import pets from "./art/pets.svg?raw";
 import { appRow } from "./apps/apps";
-import type { AppKey } from "./config";
-import { tvFromQuery } from "./config";
+import { type AppKey, type ThemeSlug, tvFromQuery } from "./config";
 import { focusFirst, moveFocus } from "./focus";
 import { remoteKey } from "./keys";
 import { platform } from "./platform/platform";
-import { loadScores } from "./scores/feed";
-import { refreshMs } from "./scores/games";
+import { loadScores, type Ticker } from "./scores/feed";
+import { type Card, refreshMs } from "./scores/games";
 import { teamCards, ticker } from "./scores/view";
-import { startClock, startPets, startWeather, topBar } from "./top/top";
+import { board, takeoverCard } from "./themes/board";
+import { heroHtml } from "./themes/hero";
+import { savedTheme, saveTheme, step, THEMES } from "./themes/themes";
+import { showPets, startClock, startWeather, topBar } from "./top/top";
+import type { Weather } from "./top/weather";
 
 const stage = document.querySelector("#stage") as HTMLElement;
 const tv = tvFromQuery(location.search);
@@ -29,13 +33,28 @@ fit();
 
 document.body.insertAdjacentHTML("afterbegin", pets);
 stage.innerHTML =
+  `<div class="scene" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>` +
   topBar(tv) +
+  `<section class="hero" aria-label="Featured"></section><div class="takeover-slot"></div>` +
   appRow(tv.apps) +
   `<h2 class="section">My Teams</h2>` +
   `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
-  `<footer class="rail"><div class="ticker" aria-label="League scores"></div></footer>`;
+  `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
+  `<div class="keys" aria-label="Colour buttons switch theme"><i style="background:#E5484D"></i><i style="background:#30A46C"></i>` +
+  `<i style="background:#F5C542"></i><i style="background:#3E7BFA"></i><span class="keys-label">Themes</span></div></footer>`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
+
+const state = {
+  cards: [] as Card[],
+  tickers: [] as Ticker[],
+  loaded: false,
+  weather: undefined as Weather | undefined,
+  theme: savedTheme(localStorage, tv.id, tv.theme),
+  shown: "" as ThemeSlug | "",
+  dismissed: "",
+  live: "",
+};
 
 // Re-rendering a row replaces its buttons, so put focus back on the same item by key.
 function swap(el: HTMLElement, html: string) {
@@ -44,18 +63,61 @@ function swap(el: HTMLElement, html: string) {
   if (key) el.querySelector<HTMLElement>(`[data-key="${key}"]`)?.focus({ preventScroll: true });
 }
 
-async function refreshScores() {
+const scenes = import.meta.glob<string>("./art/scenes/*.svg", { query: "?raw", import: "default" });
+const fonts = document.createElement("link");
+fonts.rel = "stylesheet";
+document.head.append(fonts);
+
+async function applyTheme(slug: ThemeSlug) {
+  const t = THEMES[slug];
+  state.shown = slug;
+  document.body.style.cssText = t.vars;
+  document.body.className = `theme-${slug}${slug === "game-day" ? " takeover" : ""}`;
+  fonts.href = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800${t.fonts}&display=swap`;
+  showPets(stage, t.pets, t.line);
+  const svg = await scenes[`./art/scenes/${slug}.svg`]?.();
+  if (state.shown === slug && svg) $(".scene").innerHTML = svg;
+}
+
+function render() {
   const now = Date.now();
-  const { cards, tickers } = await loadScores(now);
-  swap($(".cards"), teamCards(cards, now, "500-dark"));
-  swap($(".ticker"), ticker(tickers, now, "500-dark"));
+  const live = takeoverCard(state.cards, state.dismissed);
+  const slug = live ? "game-day" : state.theme;
+  if (slug !== state.shown) applyTheme(slug);
+  const t = THEMES[slug];
+
+  $(".hero").innerHTML = live ? "" : heroHtml(t.hero({ cards: state.cards, weather: state.weather, now }));
+  swap($(".takeover-slot"), live ? board(live) : "");
+  if (state.loaded) {
+    swap($(".cards"), teamCards(state.cards, now, t.logos));
+    swap($(".ticker"), ticker(state.tickers, now, t.logos));
+  }
+
+  // Focus jumps to "Watch" once per game, when the takeover starts, not on every refresh.
+  const liveId = live?.game?.id ?? "";
+  if (liveId && liveId !== state.live) $(".cta [data-focus]").focus({ preventScroll: true });
+  if (!liveId && state.live && !stage.contains(document.activeElement)) focusFirst(stage);
+  state.live = liveId;
+}
+
+async function refreshScores() {
+  const { cards, tickers } = await loadScores(Date.now());
+  Object.assign(state, { cards, tickers, loaded: true });
+  render();
   const games = [...cards.flatMap((c) => (c.game ? [c.game] : [])), ...tickers.flatMap((t) => t.games)];
   setTimeout(refreshScores, refreshMs(games));
 }
-refreshScores();
-startClock(stage);
-startWeather(stage);
-startPets(stage, ["kabuki", "melo", "kaia"]);
+
+let labelTimer = 0;
+function setTheme(slug: ThemeSlug) {
+  state.theme = slug;
+  saveTheme(localStorage, tv.id, slug);
+  const label = $(".keys-label");
+  label.textContent = THEMES[slug].name;
+  clearTimeout(labelTimer);
+  labelTimer = window.setTimeout(() => (label.textContent = "Themes"), 3000);
+  render();
+}
 
 // A logo ESPN doesn't have falls back to the team's colour chip (see .lo in scores.css).
 stage.addEventListener(
@@ -75,7 +137,36 @@ addEventListener("keydown", (e) => {
   const key = remoteKey(e);
   if (!key) return;
   e.preventDefault();
-  if (key === "up" || key === "down" || key === "left" || key === "right") moveFocus(stage, key);
+  const live = takeoverCard(state.cards, state.dismissed);
+  switch (key) {
+    case "up":
+    case "down":
+    case "left":
+    case "right":
+      return moveFocus(stage, key);
+    case "red":
+      return setTheme(step(state.theme, -1));
+    case "green":
+      return setTheme(step(state.theme, 1));
+    case "yellow":
+      return setTheme(tv.theme);
+    case "back":
+    case "blue":
+      // Back and blue dismiss a takeover; blue brings a dismissed one back. Back otherwise does
+      // nothing, since this is the home screen.
+      if (live?.game) state.dismissed = live.game.id;
+      else if (key === "blue") state.dismissed = "";
+      else return;
+      if (live) $(".tile").focus({ preventScroll: true });
+      return render();
+  }
 });
 
+render();
 focusFirst(stage);
+refreshScores();
+startClock(stage);
+startWeather(stage, (w) => {
+  state.weather = w;
+  render();
+});

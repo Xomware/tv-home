@@ -54,6 +54,18 @@ function periodLabel(g: Game, periods: League["periods"]): string {
   return periods === "halves" ? (ORDINAL[g.period] ?? "") : `Q${g.period}`;
 }
 
+const LONG = ["", "1st", "2nd", "3rd", "4th"];
+
+// The Game Day board splits the status into a period line and a big clock.
+export function boardClock(g: Game, league: League): { period: string; clock: string } {
+  if (g.state !== "in" || league.periods === "innings" || g.status !== "STATUS_IN_PROGRESS") {
+    return { period: g.detail, clock: "" };
+  }
+  const label = periodLabel(g, league.periods);
+  const period = label.endsWith("OT") ? label : `${LONG[g.period]} ${league.periods === "halves" ? "Half" : "Quarter"}`;
+  return { period, clock: g.clock };
+}
+
 export function statusText(g: Game, league: League, now: number): string {
   if (g.state === "in") {
     // Halftime, end of period, delays and every baseball state already read well from ESPN.

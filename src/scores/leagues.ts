@@ -68,14 +68,57 @@ export interface Pinned {
   // ESPN team id for college, lowercase abbreviation for the pros; both work in the teams/ URL.
   team: string;
   abbr: string;
+  // Hero eyebrow, and the short name for one-line summaries ("Ravens won").
+  name: string;
+  short: string;
   accent: string;
   app: AppKey;
 }
 
 export const PINNED: Pinned[] = [
-  { league: "cfb", team: "153", abbr: "UNC", accent: "#7BAFD4", app: "yttv" },
-  { league: "cbb", team: "153", abbr: "UNC", accent: "#7BAFD4", app: "yttv" },
-  { league: "nba", team: "cha", abbr: "CHA", accent: "#00A3AD", app: "yttv" },
-  { league: "nfl", team: "bal", abbr: "BAL", accent: "#6A4FC9", app: "yttv" },
-  { league: "mlb", team: "bal", abbr: "BAL", accent: "#DF4601", app: "mlb" },
+  {
+    league: "cfb",
+    team: "153",
+    abbr: "UNC",
+    name: "Carolina Football",
+    short: "Tar Heels",
+    accent: "#7BAFD4",
+    app: "yttv",
+  },
+  {
+    league: "cbb",
+    team: "153",
+    abbr: "UNC",
+    name: "Carolina Basketball",
+    short: "Tar Heels",
+    accent: "#7BAFD4",
+    app: "yttv",
+  },
+  {
+    league: "nba",
+    team: "cha",
+    abbr: "CHA",
+    name: "Charlotte Hornets",
+    short: "Hornets",
+    accent: "#00A3AD",
+    app: "yttv",
+  },
+  {
+    league: "nfl",
+    team: "bal",
+    abbr: "BAL",
+    name: "Baltimore Ravens",
+    short: "Ravens",
+    accent: "#6A4FC9",
+    app: "yttv",
+  },
+  {
+    league: "mlb",
+    team: "bal",
+    abbr: "BAL",
+    name: "Baltimore Orioles",
+    short: "Orioles",
+    accent: "#DF4601",
+    app: "mlb",
+  },
 ];

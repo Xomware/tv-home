@@ -11,7 +11,7 @@ import nflBoard from "./__fixtures__/nfl-scoreboard.json";
 import nflTeam from "./__fixtures__/nfl-team-bal.json";
 import { parseNextEvent, parseOpener, parseScoreboard } from "./espn";
 import { buildCard, buildTickers } from "./feed";
-import { daysUntil, order, orderCards, refreshMs, statusText } from "./games";
+import { boardClock, daysUntil, order, orderCards, refreshMs, statusText } from "./games";
 import { LEAGUES, PINNED } from "./leagues";
 
 // Fixtures were captured Tue Dec 1 2026 around 3:20 PM Eastern.
@@ -151,5 +151,16 @@ describe("statusText", () => {
     expect(statusText({ ...live, period: 2, clock: "4:12" }, LEAGUES.cbb, NOW)).toBe("2nd 4:12");
     expect(statusText({ ...live, period: 3 }, LEAGUES.cbb, NOW)).toBe("OT 2:31");
     expect(statusText({ ...live, status: "STATUS_HALFTIME", detail: "Halftime" }, LEAGUES.nba, NOW)).toBe("Halftime");
+  });
+
+  it("splits the Game Day board into a period line and a big clock", () => {
+    const live = { ...nba, state: "in" as const, status: "STATUS_IN_PROGRESS", period: 2, clock: "4:12" };
+    expect(boardClock(live, LEAGUES.cbb)).toEqual({ period: "2nd Half", clock: "4:12" });
+    expect(boardClock({ ...live, period: 4 }, LEAGUES.nfl)).toEqual({ period: "4th Quarter", clock: "4:12" });
+    expect(boardClock({ ...live, period: 5 }, LEAGUES.nba)).toEqual({ period: "OT", clock: "4:12" });
+    expect(boardClock({ ...live, status: "STATUS_HALFTIME", detail: "Halftime" }, LEAGUES.cbb)).toEqual({
+      period: "Halftime",
+      clock: "",
+    });
   });
 });
