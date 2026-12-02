@@ -132,3 +132,17 @@ export function savedTheme(store: Pick<Storage, "getItem">, tvId: string, fallba
 export function saveTheme(store: Pick<Storage, "setItem">, tvId: string, slug: ThemeSlug) {
   store.setItem(storageKey(tvId), slug);
 }
+
+// The digit for each theme in the 0 picker is its place in CYCLE, from 1.
+export const themeForDigit = (d: number): ThemeSlug | undefined => (d >= 1 ? CYCLE[d - 1] : undefined);
+
+export function picker(current: ThemeSlug): string {
+  const rows = CYCLE.map((slug, i) => {
+    const on = slug === current ? " on" : "";
+    return (
+      `<li class="pick${on}" style="${THEMES[slug].vars}"><kbd>${i + 1}</kbd>` +
+      `<span class="pick-name">${THEMES[slug].name}</span></li>`
+    );
+  });
+  return `<div class="picker" role="dialog" aria-label="Themes"><h2>Themes</h2><ol>${rows.join("")}</ol><p>Press a number, or 0 to close</p></div>`;
+}

@@ -9,7 +9,7 @@ import { PINNED } from "../scores/leagues";
 import { parseWeather } from "../top/weather";
 import { scored, takeoverCard } from "./board";
 import { teamHero, weatherHero } from "./hero";
-import { CYCLE, savedTheme, saveTheme, step } from "./themes";
+import { CYCLE, savedTheme, saveTheme, step, themeForDigit } from "./themes";
 
 const NOW = Date.parse("2026-12-01T20:20:00Z");
 const [, uncHoops, , ravens, orioles] = PINNED;
@@ -102,5 +102,17 @@ describe("Game Day score flash", () => {
 
   it("does not flash the first time a game is drawn", () => {
     expect(scored(undefined, g("58", "61"))).toEqual([]);
+  });
+});
+
+describe("theme picker digits", () => {
+  it("numbers the themes from 1 in cycle order", () => {
+    expect(themeForDigit(1)).toBe(CYCLE[0]);
+    expect(themeForDigit(CYCLE.length)).toBe(CYCLE.at(-1));
+  });
+
+  it("leaves 0 and out-of-range digits unmapped", () => {
+    expect(themeForDigit(0)).toBeUndefined();
+    expect(themeForDigit(CYCLE.length + 1)).toBeUndefined();
   });
 });
