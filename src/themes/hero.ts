@@ -1,13 +1,17 @@
 import { TIME_ZONE } from "../config";
 import { esc } from "../html";
 import type { Game, Side } from "../scores/espn";
+import type { Entry, Extras } from "../scores/extras";
 import { type Card, daysUntil, orderCards, statusText } from "../scores/games";
 import { LEAGUES } from "../scores/leagues";
+import { logo, type LogoVariant } from "../scores/view";
 import { describe, skyIcon, type Weather } from "../top/weather";
 
 export interface HeroContext {
   cards: Card[];
   weather?: Weather;
+  extras?: Extras;
+  logos: LogoVariant;
   now: number;
 }
 
@@ -76,15 +80,98 @@ function worthShowing(c: Card, now: number): boolean {
   return g.state === "in" || daysUntil(g.start, now) >= -1;
 }
 
-// The theme's own teams lead (all of them when it names none), then the forecast, then the other teams.
+const ORD = ["th", "st", "nd", "rd"];
+const ordinal = (n: number) => `${n}${(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? "th" : ORD[n % 10]}`;
+
+// The top `n` rows, with the highlighted team swapped in last when it sits below them.
+function topRows(rows: Entry[], id: string, n: number): Entry[] {
+  const own = rows.find((r) => r.id === id);
+  if (!own || own.place <= n) return rows.slice(0, n);
+  return [...rows.slice(0, n - 1), own];
+}
+
+function entryStrip(rows: Entry[], id: string, v: LogoVariant): string {
+  const cells = rows.map(
+    (r) =>
+      `<li${r.id === id ? ' class="me"' : ""}><b>${r.place}</b>${logo(r.logo, r.abbr, r.color, 48, v)}` +
+      `<span>${esc(r.abbr)}</span><i>${esc(r.record)}</i></li>`,
+  );
+  return `<ol class="ranks">${cells.join("")}</ol>`;
+}
+
+export function pollHeroes(ctx: HeroContext): HeroText[] {
+  return (ctx.extras?.polls ?? []).map(({ team, ranks }) => {
+    const own = ranks.find((r) => r.id === team.team);
+    return {
+      eyebrow: `AP Top 25 ${LEAGUES[team.league].path.split("/")[0]}`,
+      title: own ? `${team.abbr} is No. ${own.place}` : `${team.abbr} unranked`,
+      meta: [],
+      strip: entryStrip(topRows(ranks, team.team, 10), team.team, ctx.logos),
+    };
+  });
+}
+
+export function standingHeroes(ctx: HeroContext): HeroText[] {
+  return (ctx.extras?.standings ?? []).flatMap(({ team, group }) => {
+    const own = group.rows.find((r) => r.abbr.toLowerCase() === team.team || r.id === team.team);
+    if (!own) return [];
+    return [
+      {
+        eyebrow: team.name,
+        title: `${ordinal(own.place)} in the ${group.name}`,
+        meta: [],
+        strip: entryStrip(topRows(group.rows, own.id, 6), own.id, ctx.logos),
+      },
+    ];
+  });
+}
+
+const DAY_MS = 86_400_000;
+
+function age(t: number, now: number): string {
+  const min = Math.max(1, Math.round((now - t) / 60_000));
+  if (min < 60) return `${min}m ago`;
+  if (min < 1440) return `${Math.floor(min / 60)}h ago`;
+  return `${Math.floor(min / 1440)}d ago`;
+}
+
+// Two lines of the 64px title hold about 50 characters in the widest theme face.
+export function clip(s: string, max = 50): string {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
+}
+
+// One slot for news; each full turn of the rotation shows the next team's latest story.
+export function storyHero(ctx: HeroContext, turn: number): HeroText | undefined {
+  const fresh = (ctx.extras?.stories ?? []).filter((s) => ctx.now - s.story.published < 3 * DAY_MS);
+  const pick = fresh[turn % fresh.length];
+  if (!pick) return undefined;
+  return { eyebrow: pick.team.name, title: clip(pick.story.title), meta: [age(pick.story.published, ctx.now)] };
+}
+
+const defined = <T>(x: T | undefined): x is T => x !== undefined;
+
+const interleave = <T>(a: T[], b: T[]): T[] =>
+  Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]])
+    .flat()
+    .filter(defined);
+
+// The theme's own teams lead (all of them when it names none), then the forecast, then the other
+// teams alternating with news, polls and standings.
 export function heroPanels(ctx: HeroContext, lead: string[]): HeroText[] {
   const all = ctx.cards.map(keyOf);
   const first = teamHero(ctx, lead.length ? lead : all);
   const rest = orderCards(ctx.cards)
     .filter((c) => worthShowing(c, ctx.now) && !lead.includes(keyOf(c)))
     .map((c) => teamHero(ctx, [keyOf(c)]));
-  const panels = [first, forecastHero(ctx), ...rest].filter((p): p is HeroText => p !== undefined);
-  return panels.filter((p, i) => panels.findIndex((q) => q.title === p.title) === i);
+  const teams = [first, ...rest].filter(defined);
+  const [head, ...others] = teams.filter((p, i) => teams.findIndex((q) => q.title === p.title) === i);
+  const base = [head, forecastHero(ctx)].filter(defined);
+  const extras = [...pollHeroes(ctx), ...standingHeroes(ctx)];
+  // panelAt shows the story slot once per full turn, so the turn count picks the team.
+  const turn = Math.floor(ctx.now / (PANEL_MS * (base.length + others.length + extras.length + 1)));
+  return [...base, ...interleave(others, [storyHero(ctx, turn), ...extras].filter(defined))];
 }
 
 export const PANEL_MS = 20_000;
@@ -95,7 +182,8 @@ export function heroHtml(h: HeroText | undefined): string {
   if (!h) return "";
   const meta = h.meta.map(esc).join("<i></i>");
   // Long matchup titles ("Arkansas at North Carolina") drop a size so they stay clear of the scene art.
-  const long = h.title.length > 22 ? " long" : "";
+  // A strip leaves room for one title line only, so those drop sooner.
+  const long = h.title.length > (h.strip ? 16 : 22) ? " long" : "";
   return (
     `<p class="eyebrow">${esc(h.eyebrow)}</p><h1 class="title${long}">${esc(h.title)}</h1>` +
     (meta ? `<p class="meta">${meta}</p>` : "") +

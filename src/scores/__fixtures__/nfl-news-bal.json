@@ -1,0 +1,29 @@
+{
+ "articles": [
+  {
+   "type": "HeadlineNews",
+   "headline": "Ngata suffered medical emergency at home prior to his death",
+   "published": "2026-12-01T21:54:24Z"
+  },
+  {
+   "type": "Story",
+   "headline": "How active NFL players continue to redefine all-time sack list",
+   "published": "2026-12-01T21:11:45Z"
+  },
+  {
+   "type": "Media",
+   "headline": "Domonique Foxworth pays tribute to former teammate Haloti Ngata",
+   "published": "2026-12-01T14:10:45Z"
+  },
+  {
+   "type": "Story",
+   "headline": "NFL Power Rankings: Stacking all 32 teams for Week 13, plus early draft nuggets",
+   "published": "2026-12-01T18:51:26Z"
+  },
+  {
+   "type": "Story",
+   "headline": "The opposite of clutch: Ravens' blown double-digit leads reach historic levels",
+   "published": "2026-12-01T14:15:05Z"
+  }
+ ]
+}

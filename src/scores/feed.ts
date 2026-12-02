@@ -2,7 +2,7 @@ import { parseNextEvent, parseOpener, parseScoreboard, type Game } from "./espn"
 import { type Card, DAY, dayKey, daysUntil, involves, order, orderCards, pickGame } from "./games";
 import { DAILY, LEAGUES, PINNED, TICKERS, type LeagueKey } from "./leagues";
 
-const BASE = "https://site.api.espn.com/apis/site/v2/sports";
+export const SITE = "https://site.api.espn.com/apis/site/v2/sports";
 
 export type Boards = Partial<Record<LeagueKey, Game[]>>;
 
@@ -64,15 +64,15 @@ export function buildCard(team: (typeof PINNED)[number], boards: Boards, next: G
   return { team, game: pickGame(team, candidates) };
 }
 
-async function get(path: string): Promise<unknown> {
-  const res = await fetch(`${BASE}/${path}`);
-  if (!res.ok) throw new Error(`ESPN ${res.status} for ${path}`);
+export async function get(url: string): Promise<unknown> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`ESPN ${res.status} for ${url}`);
   return res.json();
 }
 
 // One league or team failing shouldn't blank the rest, so each request settles on its own
 // and a failure (null) only drops that piece until the next refresh.
-async function settled<T>(work: Promise<T>): Promise<T | null> {
+export async function settled<T>(work: Promise<T>): Promise<T | null> {
   try {
     return await work;
   } catch (err) {
@@ -89,7 +89,7 @@ async function opener(team: (typeof PINNED)[number], now: number): Promise<numbe
   const day = new Date(now).toDateString();
   const hit = openers.get(key);
   if (hit?.day === day) return hit.at;
-  const json = await settled(get(`${LEAGUES[team.league].path}/teams/${team.team}/schedule?seasontype=2`));
+  const json = await settled(get(`${SITE}/${LEAGUES[team.league].path}/teams/${team.team}/schedule?seasontype=2`));
   if (json === null) return undefined;
   const at = parseOpener(json, now);
   openers.set(key, { day, at });
@@ -105,7 +105,9 @@ async function loadWeek(now: number): Promise<Boards> {
   const dates = weekDates(now);
   const lists = await Promise.all(
     DAILY.map((l) =>
-      Promise.all(dates.map((d) => settled(get(`${LEAGUES[l].path}/scoreboard?dates=${d}`).then(parseScoreboard)))),
+      Promise.all(
+        dates.map((d) => settled(get(`${SITE}/${LEAGUES[l].path}/scoreboard?dates=${d}`).then(parseScoreboard))),
+      ),
     ),
   );
   week = { at: now, boards: Object.fromEntries(DAILY.map((l, i) => [l, lists[i]?.flatMap((g) => g ?? [])])) };
@@ -117,11 +119,15 @@ export async function loadScores(now: number): Promise<Scores> {
     Promise.all(
       TICKERS.map((l) =>
         settled(
-          get(`${LEAGUES[l].path}/scoreboard${LEAGUES[l].board ? `?${LEAGUES[l].board}` : ""}`).then(parseScoreboard),
+          get(`${SITE}/${LEAGUES[l].path}/scoreboard${LEAGUES[l].board ? `?${LEAGUES[l].board}` : ""}`).then(
+            parseScoreboard,
+          ),
         ),
       ),
     ),
-    Promise.all(PINNED.map((p) => settled(get(`${LEAGUES[p.league].path}/teams/${p.team}`).then(parseNextEvent)))),
+    Promise.all(
+      PINNED.map((p) => settled(get(`${SITE}/${LEAGUES[p.league].path}/teams/${p.team}`).then(parseNextEvent))),
+    ),
     loadWeek(now),
   ]);
   const boards: Boards = Object.fromEntries(TICKERS.map((l, i) => [l, boardList[i] ?? undefined]));

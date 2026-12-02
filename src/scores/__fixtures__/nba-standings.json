@@ -1,0 +1,783 @@
+{
+ "name": "National Basketball Association",
+ "abbreviation": "NBA",
+ "shortName": "NBA",
+ "children": [
+  {
+   "name": "Eastern Conference",
+   "abbreviation": "East",
+   "standings": {
+    "season": 2027,
+    "seasonType": 2,
+    "entries": [
+     {
+      "team": {
+       "id": "15",
+       "abbreviation": "MIL",
+       "shortDisplayName": "Bucks",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "15"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "4-18"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "17",
+       "abbreviation": "BKN",
+       "shortDisplayName": "Nets",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "14"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "5-15"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "30",
+       "abbreviation": "CHA",
+       "shortDisplayName": "Hornets",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "13"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "5-14"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "11",
+       "abbreviation": "IND",
+       "shortDisplayName": "Pacers",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "11"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "7-14"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "27",
+       "abbreviation": "WSH",
+       "shortDisplayName": "Wizards",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "12"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "7-14"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "4",
+       "abbreviation": "CHI",
+       "shortDisplayName": "Bulls",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "10"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "7-12"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "5",
+       "abbreviation": "CLE",
+       "shortDisplayName": "Cavaliers",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "8"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "9-12"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "28",
+       "abbreviation": "TOR",
+       "shortDisplayName": "Raptors",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "9"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "8-11"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "19",
+       "abbreviation": "ORL",
+       "shortDisplayName": "Magic",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "7"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "9-10"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "18",
+       "abbreviation": "NY",
+       "shortDisplayName": "Knicks",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "6"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "12-8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "14",
+       "abbreviation": "MIA",
+       "shortDisplayName": "Heat",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "4"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "12-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "2",
+       "abbreviation": "BOS",
+       "shortDisplayName": "Celtics",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "5"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "13-8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "shortDisplayName": "Pistons",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "3"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "13-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "1",
+       "abbreviation": "ATL",
+       "shortDisplayName": "Hawks",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "2"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "13-6"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "shortDisplayName": "76ers",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "1"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "17-5"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Western Conference",
+   "abbreviation": "West",
+   "standings": {
+    "season": 2027,
+    "seasonType": 2,
+    "entries": [
+     {
+      "team": {
+       "id": "23",
+       "abbreviation": "SAC",
+       "shortDisplayName": "Kings",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "15"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "2-18"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "26",
+       "abbreviation": "UTAH",
+       "shortDisplayName": "Jazz",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "14"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "4-17"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "12",
+       "abbreviation": "LAC",
+       "shortDisplayName": "Clippers",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "13"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "4-15"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "3",
+       "abbreviation": "NO",
+       "shortDisplayName": "Pelicans",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "12"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "7-15"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "21",
+       "abbreviation": "PHX",
+       "shortDisplayName": "Suns",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "11"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "9-10"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "25",
+       "abbreviation": "OKC",
+       "shortDisplayName": "Thunder",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "10"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "11-10"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "9",
+       "abbreviation": "GS",
+       "shortDisplayName": "Warriors",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "9"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "11-9"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "7",
+       "abbreviation": "DEN",
+       "shortDisplayName": "Nuggets",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "8"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "11-8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "6",
+       "abbreviation": "DAL",
+       "shortDisplayName": "Mavericks",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "7"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "12-8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "shortDisplayName": "Trail Blazers",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "5"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "14-6"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "29",
+       "abbreviation": "MEM",
+       "shortDisplayName": "Grizzlies",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "6"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "15-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "16",
+       "abbreviation": "MIN",
+       "shortDisplayName": "Timberwolves",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "4"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "15-6"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "10",
+       "abbreviation": "HOU",
+       "shortDisplayName": "Rockets",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "2"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "16-5"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "13",
+       "abbreviation": "LAL",
+       "shortDisplayName": "Lakers",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "3"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "16-5"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "shortDisplayName": "Spurs",
+       "color": null,
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "1"
+       },
+       {
+        "name": "overall",
+        "type": "total",
+        "displayValue": "17-5"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "season": {
+  "year": 2027,
+  "startDate": "2026-09-30T07:00Z",
+  "endDate": "2027-06-26T06:59Z",
+  "displayName": "2026-27"
+ }
+}

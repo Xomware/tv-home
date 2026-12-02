@@ -1,0 +1,843 @@
+{
+ "name": "Major League Baseball",
+ "abbreviation": "MLB",
+ "shortName": "MLB",
+ "children": [
+  {
+   "name": "American League",
+   "abbreviation": "AL",
+   "shortName": "AL",
+   "children": [
+    {
+     "name": "American League East",
+     "abbreviation": "ALE",
+     "shortName": "AL East",
+     "standings": {
+      "season": 2026,
+      "seasonType": 2,
+      "entries": [
+       {
+        "team": {
+         "id": "10",
+         "abbreviation": "NYY",
+         "shortDisplayName": "Yankees",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/nyy.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "4"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "93-68"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "2",
+         "abbreviation": "BOS",
+         "shortDisplayName": "Red Sox",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/bos.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "5"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "87-75"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "1",
+         "abbreviation": "BAL",
+         "shortDisplayName": "Orioles",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/bal.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "8"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "79-82"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "14",
+         "abbreviation": "TOR",
+         "shortDisplayName": "Blue Jays",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/tor.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "9"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "79-83"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "30",
+         "abbreviation": "TB",
+         "shortDisplayName": "Rays",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/tb.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "1"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "98-64"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "American League Central",
+     "abbreviation": "ALC",
+     "shortName": "AL Cent",
+     "standings": {
+      "season": 2026,
+      "seasonType": 2,
+      "entries": [
+       {
+        "team": {
+         "id": "4",
+         "abbreviation": "CHW",
+         "shortDisplayName": "White Sox",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/chw.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "6"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "84-78"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "5",
+         "abbreviation": "CLE",
+         "shortDisplayName": "Guardians",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/cle.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "2"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "85-77"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "9",
+         "abbreviation": "MIN",
+         "shortDisplayName": "Twins",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/min.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "10"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "77-85"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "6",
+         "abbreviation": "DET",
+         "shortDisplayName": "Tigers",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/det.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "11"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "76-86"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "7",
+         "abbreviation": "KC",
+         "shortDisplayName": "Royals",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/kc.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "13"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "69-93"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "American League West",
+     "abbreviation": "ALW",
+     "shortName": "AL West",
+     "standings": {
+      "season": 2026,
+      "seasonType": 2,
+      "entries": [
+       {
+        "team": {
+         "id": "18",
+         "abbreviation": "HOU",
+         "shortDisplayName": "Astros",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/hou.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "3"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "81-81"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "13",
+         "abbreviation": "TEX",
+         "shortDisplayName": "Rangers",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/tex.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "7"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "80-82"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "12",
+         "abbreviation": "SEA",
+         "shortDisplayName": "Mariners",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/sea.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "12"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "76-86"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "11",
+         "abbreviation": "ATH",
+         "shortDisplayName": "Athletics",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/ath.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "14"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "64-98"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "3",
+         "abbreviation": "LAA",
+         "shortDisplayName": "Angels",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/laa.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "15"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "62-100"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "National League",
+   "abbreviation": "NL",
+   "shortName": "NL",
+   "children": [
+    {
+     "name": "National League East",
+     "abbreviation": "NLE",
+     "shortName": "NL East",
+     "standings": {
+      "season": 2026,
+      "seasonType": 2,
+      "entries": [
+       {
+        "team": {
+         "id": "22",
+         "abbreviation": "PHI",
+         "shortDisplayName": "Phillies",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/phi.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "6"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "88-74"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "15",
+         "abbreviation": "ATL",
+         "shortDisplayName": "Braves",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/atl.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "3"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "94-68"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "28",
+         "abbreviation": "MIA",
+         "shortDisplayName": "Marlins",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/mia.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "9"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "80-82"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "20",
+         "abbreviation": "WSH",
+         "shortDisplayName": "Nationals",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/wsh.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "11"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "77-85"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "21",
+         "abbreviation": "NYM",
+         "shortDisplayName": "Mets",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/nym.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "13"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "74-88"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "National League Central",
+     "abbreviation": "NLC",
+     "shortName": "NL Cent",
+     "standings": {
+      "season": 2026,
+      "seasonType": 2,
+      "entries": [
+       {
+        "team": {
+         "id": "16",
+         "abbreviation": "CHC",
+         "shortDisplayName": "Cubs",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/chc.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "5"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "89-73"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "23",
+         "abbreviation": "PIT",
+         "shortDisplayName": "Pirates",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/pit.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "8"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "82-80"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "24",
+         "abbreviation": "STL",
+         "shortDisplayName": "Cardinals",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/stl.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "10"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "77-85"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "17",
+         "abbreviation": "CIN",
+         "shortDisplayName": "Reds",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/cin.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "12"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "75-87"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "8",
+         "abbreviation": "MIL",
+         "shortDisplayName": "Brewers",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/mil.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "1"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "103-59"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "National League West",
+     "abbreviation": "NLW",
+     "shortName": "NL West",
+     "standings": {
+      "season": 2026,
+      "seasonType": 2,
+      "entries": [
+       {
+        "team": {
+         "id": "25",
+         "abbreviation": "SD",
+         "shortDisplayName": "Padres",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/sd.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "4"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "91-71"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "19",
+         "abbreviation": "LAD",
+         "shortDisplayName": "Dodgers",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/lad.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "2"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "100-62"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "29",
+         "abbreviation": "ARI",
+         "shortDisplayName": "Diamondbacks",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/ari.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "7"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "86-76"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "26",
+         "abbreviation": "SF",
+         "shortDisplayName": "Giants",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/sf.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "14"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "65-97"
+         }
+        ]
+       },
+       {
+        "team": {
+         "id": "27",
+         "abbreviation": "COL",
+         "shortDisplayName": "Rockies",
+         "color": null,
+         "logos": [
+          {
+           "href": "https://a.espncdn.com/i/teamlogos/mlb/500/col.png"
+          }
+         ]
+        },
+        "stats": [
+         {
+          "name": "playoffSeed",
+          "type": "playoffseed",
+          "displayValue": "15"
+         },
+         {
+          "name": "overall",
+          "type": "total",
+          "displayValue": "58-104"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "season": {
+  "year": 2027,
+  "startDate": "2027-02-18T08:00Z",
+  "endDate": "2027-12-11T07:59Z",
+  "displayName": "2027"
+ }
+}
