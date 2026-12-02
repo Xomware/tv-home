@@ -1,5 +1,5 @@
-import { nextWeekQuery, parseNextEvent, parseOpener, parseScoreboard, type Game } from "./espn";
-import { type Card, DAY, dayKey, daysUntil, involves, order, orderCards, pickGame } from "./games";
+import { nextWeekQuery, parseLastResult, parseNextEvent, parseOpener, parseScoreboard, type Game } from "./espn";
+import { type Card, DAY, dayKey, daysUntil, involves, order, orderCards, pickGames } from "./games";
 import { DAILY, LEAGUES, PINNED, TICKERS, WEEKLY, type LeagueKey } from "./leagues";
 
 export const SITE = "https://site.api.espn.com/apis/site/v2/sports";
@@ -59,9 +59,17 @@ export function buildTickers(boards: Boards, now: number): Ticker[] {
   });
 }
 
-export function buildCard(team: (typeof PINNED)[number], boards: Boards, next: Game | undefined): Card {
-  const candidates = [...(boards[team.league] ?? []), ...(next ? [next] : [])];
-  return { team, game: pickGame(team, candidates) };
+// extra: the team's nextEvent and last result, for games the league board doesn't carry. A board copy
+// of the same game wins, since it updates every refresh.
+export function buildCard(
+  team: (typeof PINNED)[number],
+  boards: Boards,
+  extra: (Game | undefined)[],
+  now: number,
+): Card {
+  const board = boards[team.league] ?? [];
+  const more = extra.filter((g): g is Game => g !== undefined && !board.some((b) => b.id === g.id));
+  return { team, ...pickGames(team, [...board, ...more], now) };
 }
 
 export async function get(url: string): Promise<unknown> {
@@ -81,19 +89,20 @@ export async function settled<T>(work: Promise<T>): Promise<T | null> {
   }
 }
 
-// The opener barely moves and the MLB schedule is a big response, so fetch it once a day.
-const openers = new Map<string, { day: string; at?: number }>();
+// The schedule gives the opener and the last result. Both barely move and the MLB schedule is a big
+// response, so fetch it once a day; tonight's final comes from the live board until then.
+const schedules = new Map<string, { day: string; opener?: number; last?: Game }>();
 
-async function opener(team: (typeof PINNED)[number], now: number): Promise<number | undefined> {
+async function schedule(team: (typeof PINNED)[number], now: number): Promise<{ opener?: number; last?: Game }> {
   const key = `${team.league}/${team.team}`;
   const day = new Date(now).toDateString();
-  const hit = openers.get(key);
-  if (hit?.day === day) return hit.at;
+  const hit = schedules.get(key);
+  if (hit?.day === day) return hit;
   const json = await settled(get(`${SITE}/${LEAGUES[team.league].path}/teams/${team.team}/schedule?seasontype=2`));
-  if (json === null) return undefined;
-  const at = parseOpener(json, now);
-  openers.set(key, { day, at });
-  return at;
+  if (json === null) return {};
+  const out = { day, opener: parseOpener(json, now), last: parseLastResult(json) };
+  schedules.set(key, out);
+  return out;
 }
 
 // ESPN answers a dates= range with a 400, so the week is one request per day. Without groups=,
@@ -148,10 +157,11 @@ export async function loadScores(now: number): Promise<Scores> {
   const cards = await Promise.all(
     PINNED.map(async (team, i) => {
       const next = nexts[i];
-      const card = buildCard(team, boards, next ?? undefined);
+      const { opener, last } = await schedule(team, now);
+      const card = buildCard(team, boards, [next ?? undefined, last], now);
       if (card.game) return card;
       if (next === null) return { ...card, unavailable: true };
-      return { ...card, opener: await opener(team, now) };
+      return { ...card, opener };
     }),
   );
   // Cards stay on the live boards: next week's game would otherwise bump last night's final.

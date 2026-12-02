@@ -296,3 +296,38 @@
   color: var(--muted);
   white-space: nowrap;
 }
+
+/* A card with a result and a next game shows each for 8s, crossfading. Both faces share one cell.
+   --t is the clock's place in the cycle, so a re-render doesn't restart it. */
+.faces {
+  display: grid;
+}
+
+.face {
+  grid-area: 1 / 1;
+  animation: face 16s ease-in-out var(--t, 0s) infinite;
+}
+
+.face + .face {
+  animation-delay: calc(var(--t, 0s) - 8s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face + .face {
+    display: none;
+  }
+}
+
+@keyframes face {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
