@@ -3,7 +3,7 @@ import { esc } from "../html";
 import type { Game, Side } from "../scores/espn";
 import { type Card, daysUntil, orderCards, statusText } from "../scores/games";
 import { LEAGUES } from "../scores/leagues";
-import { describe, wallTime, type Weather } from "../top/weather";
+import { describe, skyIcon, type Weather } from "../top/weather";
 
 export interface HeroContext {
   cards: Card[];
@@ -15,6 +15,8 @@ export interface HeroText {
   eyebrow: string;
   title: string;
   meta: string[];
+  // Pre-built markup under the title, such as the forecast row.
+  strip?: string;
 }
 
 const fmt = (t: number, o: Intl.DateTimeFormatOptions) =>
@@ -52,19 +54,42 @@ export function teamHero(ctx: HeroContext, keys: string[]): HeroText | undefined
   };
 }
 
-export function weatherHero({ weather: w, now }: HeroContext): HeroText | undefined {
-  if (!w) return undefined;
-  const local = fmt(now, { hour: "2-digit", hourCycle: "h23", minute: "2-digit" });
-  // Before today's sunrise "tonight" still means today's low; after dark it means tomorrow's.
-  const night = w.isDay ? undefined : local < (w.today.sunrise.split("T")[1] ?? "") ? w.today : w.tomorrow;
-  return {
-    eyebrow: night ? "Tonight in Charlotte" : "Today in Charlotte",
-    title: `${describe(w.code).text} and ${w.temp}°`,
-    meta: night
-      ? [`Low of ${night.low}°`, `Sunrise ${wallTime(night.sunrise)}`]
-      : [`High of ${w.today.high}°`, `Sunset ${wallTime(w.today.sunset)}`],
-  };
+const dayName = (date: string) => fmt(Date.parse(`${date}T12:00:00Z`), { weekday: "short" });
+
+export function forecastHero({ weather: w }: HeroContext): HeroText | undefined {
+  if (!w?.week.length) return undefined;
+  const wet = w.week.find((d) => describe(d.code).sky !== "clear" && describe(d.code).sky !== "cloud");
+  const title = wet ? `${describe(wet.code).text} ${dayName(wet.date)}` : "Dry all week";
+  const days = w.week.map(
+    (d) => `<li><b>${dayName(d.date)}</b>${skyIcon(d.code)}<span>${d.high}&deg;<i>${d.low}&deg;</i></span></li>`,
+  );
+  return { eyebrow: "Charlotte this week", title, meta: [], strip: `<ol class="week">${days.join("")}</ol>` };
 }
+
+const keyOf = (c: Card) => `${c.team.league}-${c.team.team}`;
+
+// A pinned team earns a turn when it's playing now, plays within the week, or finished since this morning.
+function worthShowing(c: Card, now: number): boolean {
+  const g = c.game;
+  if (!g) return false;
+  if (g.state === "pre") return daysUntil(g.start, now) < 7;
+  return g.state === "in" || daysUntil(g.start, now) >= -1;
+}
+
+// The theme's own teams lead (all of them when it names none), then the forecast, then the other teams.
+export function heroPanels(ctx: HeroContext, lead: string[]): HeroText[] {
+  const all = ctx.cards.map(keyOf);
+  const first = teamHero(ctx, lead.length ? lead : all);
+  const rest = orderCards(ctx.cards)
+    .filter((c) => worthShowing(c, ctx.now) && !lead.includes(keyOf(c)))
+    .map((c) => teamHero(ctx, [keyOf(c)]));
+  const panels = [first, forecastHero(ctx), ...rest].filter((p): p is HeroText => p !== undefined);
+  return panels.filter((p, i) => panels.findIndex((q) => q.title === p.title) === i);
+}
+
+export const PANEL_MS = 20_000;
+
+export const panelAt = (panels: HeroText[], now: number) => panels[Math.floor(now / PANEL_MS) % panels.length];
 
 export function heroHtml(h: HeroText | undefined): string {
   if (!h) return "";
@@ -73,6 +98,7 @@ export function heroHtml(h: HeroText | undefined): string {
   const long = h.title.length > 22 ? " long" : "";
   return (
     `<p class="eyebrow">${esc(h.eyebrow)}</p><h1 class="title${long}">${esc(h.title)}</h1>` +
-    (meta ? `<p class="meta">${meta}</p>` : "")
+    (meta ? `<p class="meta">${meta}</p>` : "") +
+    (h.strip ?? "")
   );
 }

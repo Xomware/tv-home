@@ -17,7 +17,7 @@ import { loadScores, type Ticker } from "./scores/feed";
 import { type Card, refreshMs } from "./scores/games";
 import { teamCards, ticker } from "./scores/view";
 import { board, scored, takeoverCard } from "./themes/board";
-import { heroHtml } from "./themes/hero";
+import { heroHtml, heroPanels, PANEL_MS, panelAt } from "./themes/hero";
 import { picker, savedTheme, saveTheme, step, themeForDigit, THEMES } from "./themes/themes";
 import type { PetContext } from "./top/pets";
 import { showPets, startClock, startWeather, topBar } from "./top/top";
@@ -113,6 +113,14 @@ function ambience(now: number) {
   Object.assign(stage.dataset, { tod: a.timeOfDay, wx: a.weather, season: a.season, holiday: a.holiday });
 }
 
+// Only touch the hero when its content changes, so the fade-in plays on a new panel and not on every score refresh.
+let heroShown = "";
+function showHero(html: string) {
+  if (html === heroShown) return;
+  heroShown = html;
+  $(".hero").innerHTML = html;
+}
+
 function render() {
   const now = Date.now();
   ambience(now);
@@ -121,7 +129,7 @@ function render() {
   if (slug !== state.shown) applyTheme(slug);
   const t = THEMES[slug];
 
-  $(".hero").innerHTML = live ? "" : heroHtml(t.hero({ cards: state.cards, weather: state.weather, now }));
+  showHero(live ? "" : heroHtml(panelAt(heroPanels({ cards: state.cards, weather: state.weather, now }, t.lead), now)));
   const g = live?.game;
   const flash = g ? scored(state.score[g.id], g) : [];
   if (g) state.score[g.id] = `${g.away.score}-${g.home.score}`;
@@ -238,6 +246,7 @@ addEventListener("keydown", (e) => {
 
 render();
 setInterval(() => ambience(Date.now()), 60_000);
+setInterval(render, PANEL_MS);
 focusFirst(stage);
 refreshScores();
 startClock(stage);

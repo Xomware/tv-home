@@ -7,9 +7,17 @@ import { describe, icon, parseWeather, wallTime } from "./weather";
 group("weather", () => {
   const w = parseWeather(meteo);
 
-  it("reads current conditions and two days of highs, lows and sun times", () => {
+  it("reads current conditions, highs, lows and sun times, and the five days after today", () => {
     expect(w).toMatchObject({ temp: 57, code: 0, isDay: true, today: { high: 57, low: 36 } });
-    expect(w.tomorrow).toEqual({ high: 59, low: 35, sunrise: "2026-12-02T07:14", sunset: "2026-12-02T17:11" });
+    expect(w.tomorrow).toEqual({
+      date: "2026-12-02",
+      code: 2,
+      high: 59,
+      low: 35,
+      sunrise: "2026-12-02T07:14",
+      sunset: "2026-12-02T17:11",
+    });
+    expect(w.week.map((d) => d.date)).toEqual(["2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"]);
   });
 
   it("names WMO codes", () => {

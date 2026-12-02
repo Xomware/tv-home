@@ -1,9 +1,11 @@
 const URL_ =
   "https://api.open-meteo.com/v1/forecast?latitude=35.14&longitude=-80.88" +
-  "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset" +
-  "&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=2";
+  "&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset" +
+  "&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=6";
 
 export interface Day {
+  date: string;
+  code: number;
   high: number;
   low: number;
   sunrise: string;
@@ -16,16 +18,27 @@ export interface Weather {
   isDay: boolean;
   today: Day;
   tomorrow: Day;
+  // The five days after today.
+  week: Day[];
 }
 
 interface OpenMeteo {
   current: { temperature_2m: number; weather_code: number; is_day: number };
-  daily: { temperature_2m_max: number[]; temperature_2m_min: number[]; sunrise: string[]; sunset: string[] };
+  daily: {
+    time: string[];
+    weather_code: number[];
+    temperature_2m_max: number[];
+    temperature_2m_min: number[];
+    sunrise: string[];
+    sunset: string[];
+  };
 }
 
 export function parseWeather(json: unknown): Weather {
   const { current, daily } = json as OpenMeteo;
   const day = (i: number): Day => ({
+    date: daily.time[i] ?? "",
+    code: daily.weather_code[i] ?? 0,
     high: Math.round(daily.temperature_2m_max[i] ?? NaN),
     low: Math.round(daily.temperature_2m_min[i] ?? NaN),
     sunrise: daily.sunrise[i] ?? "",
@@ -37,6 +50,7 @@ export function parseWeather(json: unknown): Weather {
     isDay: current.is_day === 1,
     today: day(0),
     tomorrow: day(1),
+    week: daily.time.slice(1, 6).map((_, i) => day(i + 1)),
   };
 }
 
@@ -87,8 +101,10 @@ const ICONS: Record<Sky | "moon", string> = {
     '<path fill="currentColor" d="M17 20h-4l-2 6h3l-1.5 5 6-8h-3.5z"/>',
 };
 
-export function icon(w: Weather): string {
-  const { sky } = describe(w.code);
-  const key = sky === "clear" && !w.isDay ? "moon" : sky;
+export function skyIcon(code: number, isDay = true): string {
+  const { sky } = describe(code);
+  const key = sky === "clear" && !isDay ? "moon" : sky;
   return `<svg class="wx" viewBox="0 0 32 32" aria-hidden="true">${ICONS[key]}</svg>`;
 }
+
+export const icon = (w: Weather) => skyIcon(w.code, w.isDay);
