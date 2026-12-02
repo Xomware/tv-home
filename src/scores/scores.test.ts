@@ -18,6 +18,7 @@ import { nextWeekQuery, parseNextEvent, parseOpener, parseScoreboard } from "./e
 import { buildCard, buildTickers, tickerGames, weekDates, withWeek } from "./feed";
 import { boardClock, daysUntil, order, orderCards, refreshMs, statusText } from "./games";
 import { LEAGUES, PINNED } from "./leagues";
+import { quietTeams, teamCards } from "./view";
 
 // Fixtures were captured Tue Dec 1 2026 around 3:20 PM Eastern.
 const NOW = Date.parse("2026-12-01T20:20:00Z");
@@ -192,6 +193,21 @@ describe("pinned cards", () => {
       buildCard(uncHoops, boards, parseNextEvent(cbbTeam)),
     ];
     expect(orderCards(cards).map((c) => c.team)).toEqual([uncHoops, ravens, uncFootball]);
+  });
+
+  it("cards only the teams with a game and folds the rest into one line", () => {
+    const cards = [
+      buildCard(uncFootball, boards, undefined),
+      buildCard(ravens, boards, parseNextEvent(nflTeam)),
+      { ...buildCard(orioles, boards, parseNextEvent(mlbTeam)), opener: Date.parse("2027-03-25T20:10Z") },
+      { ...buildCard(hornets, {}, undefined), unavailable: true },
+    ];
+    expect(teamCards(cards, NOW, "500-dark").match(/class="card"/g)).toHaveLength(1);
+    expect(quietTeams(cards, NOW)).toEqual([
+      "NCAAF · No games scheduled",
+      "MLB · 114 days to Opening Day",
+      "NBA · Scores unavailable",
+    ]);
   });
 });
 
