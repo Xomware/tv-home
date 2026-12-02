@@ -68,6 +68,9 @@ export const LEAGUES: Record<LeagueKey, League> = {
 
 export const TICKERS: LeagueKey[] = ["nfl", "nba", "mlb", "cfb", "cbb"];
 
+// These default scoreboards hold only today; the football ones already hold the whole week.
+export const DAILY: LeagueKey[] = ["nba", "mlb", "cbb"];
+
 export interface Pinned {
   league: LeagueKey;
   // ESPN team id for college, lowercase abbreviation for the pros; both work in the teams/ URL.

@@ -267,8 +267,9 @@
   }
 }
 
-/* Kaia's zoomies: a sprint across the bottom of the screen every four minutes, first one a
-   minute in. Rare on purpose, so it stays funny. */
+/* Pet cameos along the bottom of the screen, one every minute or so on a shared three-minute
+   loop: Kaia sprints across, Melo chases his ball back the other way, Kabuki peeks in from the
+   right, judges, and leaves. Rare enough to stay funny. */
 .zoomies {
   position: absolute;
   left: -260px;
@@ -277,7 +278,7 @@
   height: 167px;
   pointer-events: none;
   z-index: 5;
-  animation: zoomies 240s linear -180s infinite;
+  animation: zoomies 180s linear -150s infinite;
 }
 
 .zoomies svg {
@@ -286,8 +287,103 @@
   height: 100%;
 }
 
-.theme-game-day .zoomies {
+.fetch-ball,
+.fetch-melo,
+.peek {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+}
+
+:is(.fetch-ball, .fetch-melo, .peek) svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fetch-ball {
+  left: 1960px;
+  top: 1030px;
+  width: 44px;
+  height: 44px;
+  animation: fetch-ball 180s linear -90s infinite;
+}
+
+.fetch-melo {
+  left: 1960px;
+  top: 920px;
+  width: 170px;
+  height: 170px;
+  animation: fetch-melo 180s linear -90s infinite;
+}
+
+.peek {
+  left: 1920px;
+  top: 880px;
+  width: 190px;
+  height: 190px;
+  animation: peek 180s ease-in-out -30s infinite;
+}
+
+.theme-game-day :is(.zoomies, .fetch-ball, .fetch-melo, .peek) {
   display: none;
+}
+
+/* 1% of the loop is 1.8s. The ball crosses in ~6.5s; Melo trots after it a second later, bobbing. */
+@keyframes fetch-ball {
+  0%,
+  95.8% {
+    transform: none;
+  }
+  99.4%,
+  100% {
+    transform: translateX(-2100px) rotate(-1440deg);
+  }
+}
+
+@keyframes fetch-melo {
+  0%,
+  96.4% {
+    transform: none;
+  }
+  96.91% {
+    transform: translate(-314px, -12px);
+  }
+  97.43% {
+    transform: translate(-629px, 0px);
+  }
+  97.94% {
+    transform: translate(-943px, -12px);
+  }
+  98.46% {
+    transform: translate(-1257px, 0px);
+  }
+  98.97% {
+    transform: translate(-1571px, -12px);
+  }
+  99.49% {
+    transform: translate(-1886px, 0px);
+  }
+  100% {
+    transform: translateX(-2200px);
+  }
+}
+
+@keyframes peek {
+  0%,
+  95% {
+    transform: none;
+  }
+  96.5%,
+  98.5% {
+    transform: translateX(-150px);
+  }
+  97.5% {
+    transform: translateX(-150px) rotate(-6deg);
+  }
+  100% {
+    transform: none;
+  }
 }
 
 @keyframes zoomies {
