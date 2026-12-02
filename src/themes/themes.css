@@ -27,12 +27,42 @@
   transition: filter 2s;
 }
 
-.screen[data-tod="night"] .plate {
-  filter: brightness(0.85);
+/* The night plate fades in at dusk and out at dawn. Over either plate, a tint follows the sun:
+   warm at dawn and golden hour, blue at dusk, dimmer at night. Single-photo themes get the tint only. */
+.plate.night {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 6s;
 }
 
-.screen[data-tod="day"] .plate {
-  filter: brightness(1.12);
+.screen:is([data-tod="dusk"], [data-tod="night"]) .plate.night {
+  opacity: 1;
+}
+
+.scene.photo .backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  mix-blend-mode: soft-light;
+  transition: background 6s;
+}
+
+.screen[data-tod="dawn"] .scene.photo .backdrop::after {
+  background: rgba(255, 150, 110, 0.65);
+}
+
+.screen[data-tod="golden"] .scene.photo .backdrop::after {
+  background: rgba(255, 150, 40, 0.75);
+}
+
+.screen[data-tod="dusk"] .scene.photo .backdrop::after {
+  background: rgba(70, 80, 200, 0.45);
+}
+
+.screen[data-tod="night"] .plate {
+  filter: brightness(0.85);
 }
 
 .art > svg {
