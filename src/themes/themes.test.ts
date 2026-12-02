@@ -8,7 +8,7 @@ import { buildCard } from "../scores/feed";
 import { PINNED } from "../scores/leagues";
 import { parseWeather } from "../top/weather";
 import { scored, takeoverCard } from "./board";
-import { teamHero, weatherHero } from "./hero";
+import { forecastHero, heroPanels, panelAt, PANEL_MS, teamHero } from "./hero";
 import { CYCLE, savedTheme, saveTheme, step, themeForDigit } from "./themes";
 
 const NOW = Date.parse("2026-12-01T20:20:00Z");
@@ -72,19 +72,22 @@ describe("heroes", () => {
     expect(teamHero({ cards, now: NOW }, ["mlb-bal"])).toMatchObject({ title: "114 days to Opening Day" });
   });
 
-  it("describes today or tonight from the forecast", () => {
-    const weather = parseWeather(meteo);
-    expect(weatherHero({ cards, weather, now: NOW })).toEqual({
-      eyebrow: "Today in Charlotte",
-      title: "Clear and 57°",
-      meta: ["High of 57°", "Sunset 5:11 PM"],
-    });
-    expect(
-      weatherHero({ cards, weather: { ...weather, isDay: false }, now: Date.parse("2026-12-02T01:00:00Z") }),
-    ).toMatchObject({
-      eyebrow: "Tonight in Charlotte",
-      meta: ["Low of 35°", "Sunrise 7:14 AM"],
-    });
+  it("names the first wet day and lays out five days", () => {
+    const h = forecastHero({ cards, weather: parseWeather(meteo), now: NOW });
+    expect(h).toMatchObject({ eyebrow: "Charlotte this week", title: "Rain Thu" });
+    expect(h?.strip?.match(/<li>/g)).toHaveLength(5);
+  });
+
+  it("leads with the theme's team, then the forecast, then other teams worth a look", () => {
+    const panels = heroPanels({ cards, weather: parseWeather(meteo), now: NOW }, ["nfl-bal"]);
+    expect(panels.map((p) => p.title)).toEqual(["Texans 26, Ravens 23", "Rain Thu", "Arkansas at North Carolina"]);
+  });
+
+  it("steps to the next panel every PANEL_MS", () => {
+    const panels = heroPanels({ cards, weather: parseWeather(meteo), now: NOW }, []);
+    const at = PANEL_MS * 1000;
+    expect(panelAt(panels, at + PANEL_MS)).not.toBe(panelAt(panels, at));
+    expect(panelAt(panels, at + PANEL_MS * panels.length)).toBe(panelAt(panels, at));
   });
 });
 
