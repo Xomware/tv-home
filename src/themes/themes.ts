@@ -1,7 +1,7 @@
-import { TIME_ZONE, type ThemeSlug } from "../config";
+import type { ThemeSlug } from "../config";
 import type { LogoVariant } from "../scores/view";
 import type { PetName } from "../top/pets";
-import { type HeroContext, type HeroText, teamHero, teamsSummary, weatherHero } from "./hero";
+import { type HeroContext, type HeroText, teamHero, weatherHero } from "./hero";
 import { wallTime } from "../top/weather";
 
 export interface Theme {
@@ -17,8 +17,6 @@ export interface Theme {
 
 const DARK =
   "--ink:#F3F1EC;--glass:rgba(16,18,28,.42);--glass-line:rgba(255,255,255,.12);--card:rgba(16,18,28,.5);--chip:rgba(255,255,255,.12);";
-
-const weekday = (now: number) => new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, weekday: "long" }).format(now);
 
 // Ported from the approved mockups (xom-research/tv-launcher/mockups/gen.py).
 export const THEMES: Record<ThemeSlug, Theme> = {
@@ -96,14 +94,6 @@ export const THEMES: Record<ThemeSlug, Theme> = {
       meta: ["Golden hour on the deck", ...(weather ? [`Sunset ${wallTime(weather.today.sunset)}`] : [])],
     }),
   },
-  "sunday-funnies": {
-    name: "Sunday Funnies",
-    fonts: "&family=Kalam:wght@700",
-    vars: "--base:#F2EBDA;--ink:#1D1B18;--muted:#5A534A;--accent:#C8321F;--glass:#FBF7EC;--glass-line:#1D1B18;--card:#FBF7EC;--chip:#EDE4CF;--display:Kalam,cursive;--display-w:700;--display-ls:0;--av-bg:#F7D774;--av-rim:#FFFFFF;--scrim:0%",
-    pets: ["melo", "kaia", "kabuki"],
-    logos: "500",
-    hero: (ctx) => ({ eyebrow: "The funny pages", title: `A lazy ${weekday(ctx.now)}`, meta: teamsSummary(ctx) }),
-  },
   "game-day": {
     name: "Game Day",
     fonts: "",
@@ -125,7 +115,6 @@ export const CYCLE: ThemeSlug[] = [
   "camden-yards",
   "careena",
   "the-crew",
-  "sunday-funnies",
 ];
 
 export function step(slug: ThemeSlug, dir: 1 | -1): ThemeSlug {

@@ -8,7 +8,7 @@ import { buildCard } from "../scores/feed";
 import { PINNED } from "../scores/leagues";
 import { parseWeather } from "../top/weather";
 import { scored, takeoverCard } from "./board";
-import { teamHero, teamsSummary, weatherHero } from "./hero";
+import { teamHero, weatherHero } from "./hero";
 import { CYCLE, savedTheme, saveTheme, step } from "./themes";
 
 const NOW = Date.parse("2026-12-01T20:20:00Z");
@@ -85,10 +85,6 @@ describe("heroes", () => {
       eyebrow: "Tonight in Charlotte",
       meta: ["Low of 35°", "Sunrise 7:14 AM"],
     });
-  });
-
-  it("sums up the pinned teams in a line", () => {
-    expect(teamsSummary({ cards, now: NOW })).toEqual(["Tar Heels play tonight", "Ravens lost"]);
   });
 });
 

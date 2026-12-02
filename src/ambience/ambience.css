@@ -117,11 +117,6 @@
   --grass: #6a6a46;
 }
 
-/* The funnies' sun is a drawing, not the low sun of the other scenes: it stays up all day. */
-.theme-sunday-funnies .screen:is([data-tod="day"], [data-tod="golden"]) {
-  --sun: 1;
-}
-
 /* Overlays (layers.ts). Hidden layers are display: none, so they cost nothing. */
 
 .amb {
@@ -669,29 +664,6 @@
   --bulb3: #3e7bfa;
 }
 
-.theme-sunday-funnies .screen {
-  --xb0: #e0412e;
-  --xb1: #30a46c;
-  --xb2: #f7c21f;
-  --xb3: #3e7bfa;
-  --xb-line: #1d1b18;
-  --wreath: block;
-  --wreath-x: 1312px;
-  --wreath-y: 420px;
-  --wreath-s: 0.3;
-  --jack-x: 1398px;
-  --jack-y: 432px;
-  --jack-s: 0.62;
-}
-
-.theme-sunday-funnies .amb-top svg {
-  --wire: #1d1b18;
-}
-
-.theme-sunday-funnies .hol-lights .glow {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fw {
     opacity: 0.85;
@@ -699,9 +671,4 @@
   .heart {
     opacity: 0.7;
   }
-}
-
-/* The funnies' weather happens inside the comic panel, not on the newsprint around it. */
-.theme-sunday-funnies .amb {
-  clip-path: inset(196px 96px 204px 96px);
 }

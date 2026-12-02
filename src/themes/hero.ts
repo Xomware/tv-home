@@ -66,24 +66,6 @@ export function weatherHero({ weather: w, now }: HeroContext): HeroText | undefi
   };
 }
 
-// "Ravens lost", "Hornets play Wed": one phrase per pinned team with a game, for the funnies.
-export function teamsSummary({ cards, now }: HeroContext): string[] {
-  return orderCards(cards)
-    .flatMap((c) => {
-      const g = c.game;
-      if (!g) return [];
-      if (g.state === "in") return [`${c.team.short} are on now`];
-      if (g.state === "pre") {
-        const day = daysUntil(g.start, now) === 0 ? "tonight" : fmt(g.start, { weekday: "long" });
-        return [`${c.team.short} play ${day}`];
-      }
-      const mine = [g.home, g.away].find((s) => s.abbr === c.team.abbr || s.id === c.team.team);
-      const won = mine && leader(g)[0] === mine;
-      return [`${c.team.short} ${won ? "won" : "lost"}`];
-    })
-    .slice(0, 2);
-}
-
 export function heroHtml(h: HeroText | undefined): string {
   if (!h) return "";
   const meta = h.meta.map(esc).join("<i></i>");
