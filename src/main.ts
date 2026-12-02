@@ -18,7 +18,7 @@ import { type Card, refreshMs } from "./scores/games";
 import { teamCards, ticker } from "./scores/view";
 import { board, scored, takeoverCard } from "./themes/board";
 import { heroHtml } from "./themes/hero";
-import { savedTheme, saveTheme, step, THEMES } from "./themes/themes";
+import { picker, savedTheme, saveTheme, step, themeForDigit, THEMES } from "./themes/themes";
 import type { PetContext } from "./top/pets";
 import { showPets, startClock, startWeather, topBar } from "./top/top";
 import type { Weather } from "./top/weather";
@@ -47,8 +47,8 @@ stage.innerHTML =
   `<h2 class="section">My Teams</h2>` +
   `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
   `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
-  `<div class="keys" aria-label="Colour buttons switch theme"><i style="background:#E5484D"></i><i style="background:#30A46C"></i>` +
-  `<i style="background:#F5C542"></i><i style="background:#3E7BFA"></i><span class="keys-label">Themes</span></div></footer>` +
+  `<div class="keys"><kbd>0</kbd><span class="keys-label">Themes</span></div></footer>` +
+  `<div class="picker-slot"></div>` +
   `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
@@ -171,11 +171,34 @@ stage.addEventListener("click", (e) => {
   if (app) platform.launch(app as AppKey);
 });
 
+// Each row is set in its own theme's face, so the picker loads every theme's fonts on first open.
+const pickerFonts = document.createElement("link");
+pickerFonts.rel = "stylesheet";
+
+let picking = false;
+function showPicker(open: boolean) {
+  picking = open;
+  if (open && !pickerFonts.isConnected) {
+    const families = Object.values(THEMES)
+      .map((t) => t.fonts)
+      .join("");
+    pickerFonts.href = `https://fonts.googleapis.com/css2?${families.slice(1)}&display=swap`;
+    document.head.append(pickerFonts);
+  }
+  $(".picker-slot").innerHTML = open ? picker(state.theme) : "";
+}
+
 addEventListener("keydown", (e) => {
   const key = remoteKey(e);
   if (!key) return;
   e.preventDefault();
   const live = takeoverCard(state.cards, state.dismissed);
+  if (/^\d$/.test(key)) {
+    const slug = themeForDigit(Number(key));
+    if (slug) setTheme(slug);
+    return showPicker(!slug && !picking);
+  }
+  if (picking) return showPicker(false);
   switch (key) {
     case "up":
     case "down":

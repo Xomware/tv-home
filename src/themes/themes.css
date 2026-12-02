@@ -123,10 +123,72 @@
   white-space: nowrap;
 }
 
-.keys i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 2px solid currentColor;
+  font:
+    700 24px/1 Barlow,
+    sans-serif;
+}
+
+/* Theme picker: 0 opens it, a digit picks. Each row previews its theme's colours and face. */
+.picker {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  background: rgba(4, 4, 10, 0.78);
+}
+
+.picker h2 {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.picker ol {
+  display: grid;
+  grid-template-columns: repeat(4, 400px);
+  gap: 20px;
+  list-style: none;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 104px;
+  padding: 0 24px;
+  border-radius: 18px;
+  background: var(--base);
+  color: var(--accent);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.pick.on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent);
+}
+
+.pick-name {
+  font-family: var(--display);
+  font-weight: var(--display-w, 600);
+  font-style: var(--display-style, normal);
+  text-transform: var(--display-tt, none);
+  font-size: 36px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.picker p {
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* Game Day takeover */

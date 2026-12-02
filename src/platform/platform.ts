@@ -24,8 +24,14 @@ const TIZEN_IDS: Record<AppKey, string> = {
 };
 
 function tizenPlatform(tizen: TizenApi): Platform {
-  // Colour buttons only reach the page once registered; arrows, OK and Back always do.
-  tizen.tvinputdevice.registerKeyBatch(["ColorF0Red", "ColorF1Green", "ColorF2Yellow", "ColorF3Blue"]);
+  // Colour and number keys only reach the page once registered; arrows, OK and Back always do.
+  tizen.tvinputdevice.registerKeyBatch([
+    "ColorF0Red",
+    "ColorF1Green",
+    "ColorF2Yellow",
+    "ColorF3Blue",
+    ...Array.from({ length: 10 }, (_, i) => String(i)),
+  ]);
   return {
     launch(app) {
       tizen.application.launch(TIZEN_IDS[app], undefined, (e) => console.error(`launch ${app}: ${e.message}`));
