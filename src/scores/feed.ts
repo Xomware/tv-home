@@ -63,7 +63,13 @@ async function opener(team: (typeof PINNED)[number], now: number): Promise<numbe
 
 export async function loadScores(now: number): Promise<Scores> {
   const [boardList, nexts] = await Promise.all([
-    Promise.all(TICKERS.map((l) => settled(get(`${LEAGUES[l].path}/scoreboard`).then(parseScoreboard)))),
+    Promise.all(
+      TICKERS.map((l) =>
+        settled(
+          get(`${LEAGUES[l].path}/scoreboard${LEAGUES[l].board ? `?${LEAGUES[l].board}` : ""}`).then(parseScoreboard),
+        ),
+      ),
+    ),
     Promise.all(PINNED.map((p) => settled(get(`${LEAGUES[p.league].path}/teams/${p.team}`).then(parseNextEvent)))),
   ]);
   const boards: Boards = Object.fromEntries(TICKERS.map((l, i) => [l, boardList[i] ?? undefined]));
