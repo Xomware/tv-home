@@ -9,8 +9,9 @@ import pets from "./art/pets.svg?raw";
 import { type Ambience, overrideAmbience, resolveAmbience } from "./ambience/ambience";
 import { ambienceLayers, ambienceTop } from "./ambience/layers";
 import { APPS, appRow } from "./apps/apps";
+import { allAppsGrid } from "./apps/installed";
 import { type AppKey, type ThemeSlug, tvFromQuery } from "./config";
-import { focusFirst, moveFocus } from "./focus";
+import { type Dir, focusFirst, moveFocus } from "./focus";
 import { remoteKey } from "./keys";
 import { platform } from "./platform/platform";
 import { loadScores, type Ticker } from "./scores/feed";
@@ -48,7 +49,7 @@ stage.innerHTML =
   `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
   `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
   `<div class="keys"><kbd>0</kbd><span class="keys-label">Themes</span></div></footer>` +
-  `<div class="picker-slot"></div><p class="toast" role="status"></p>` +
+  `<div class="picker-slot"></div><div class="all-apps-slot"></div><p class="toast" role="status"></p>` +
   `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
@@ -62,6 +63,7 @@ const state = {
   shown: "" as ThemeSlug | "",
   dismissed: "",
   live: "",
+  allApps: false,
   ambience: undefined as Ambience | undefined,
   // "away-home" score last drawn on the Game Day board, keyed by game id.
   score: {} as Record<string, string>,
@@ -141,7 +143,7 @@ function render() {
 
   // Focus jumps to "Watch" once per game, when the takeover starts, not on every refresh.
   const liveId = live?.game?.id ?? "";
-  if (liveId && liveId !== state.live) $(".cta [data-focus]").focus({ preventScroll: true });
+  if (liveId && liveId !== state.live && !state.allApps) $(".cta [data-focus]").focus({ preventScroll: true });
   if (!liveId && state.live && !stage.contains(document.activeElement)) focusFirst(stage);
   state.live = liveId;
 }
@@ -169,7 +171,11 @@ function setTheme(slug: ThemeSlug) {
 stage.addEventListener(
   "error",
   (e) => {
-    if (e.target instanceof HTMLImageElement && e.target.parentElement?.classList.contains("lo")) e.target.remove();
+    if (!(e.target instanceof HTMLImageElement)) return;
+    const box = e.target.parentElement;
+    // An app icon that won't load leaves a name-only tile.
+    if (box?.classList.contains("app-icon")) box.remove();
+    else if (box?.classList.contains("lo")) e.target.remove();
   },
   true,
 );
@@ -186,7 +192,15 @@ function toast(text: string) {
 document.addEventListener("visibilitychange", () => document.hidden && toast(""));
 
 stage.addEventListener("click", (e) => {
-  const app = (e.target as HTMLElement).closest<HTMLElement>("[data-app]")?.dataset.app as AppKey | undefined;
+  const el = e.target as HTMLElement;
+  if (el.closest("[data-all-apps]")) return showAllApps(true);
+  const pick = el.closest<HTMLElement>("[data-launch]")?.dataset;
+  if (pick?.launch) {
+    showAllApps(false);
+    toast(`Opening ${pick.name}`);
+    return platform.launchId(pick.launch);
+  }
+  const app = el.closest<HTMLElement>("[data-app]")?.dataset.app as AppKey | undefined;
   if (!app) return;
   toast(`Opening ${APPS[app].name}`);
   platform.launch(app);
@@ -209,10 +223,39 @@ function showPicker(open: boolean) {
   $(".picker-slot").innerHTML = open ? picker(state.theme) : "";
 }
 
+function showAllApps(open: boolean) {
+  state.allApps = open;
+  const slot = $(".all-apps-slot");
+  slot.innerHTML = open ? allAppsGrid(undefined) : "";
+  if (!open) return $("[data-all-apps]").focus({ preventScroll: true });
+  platform
+    .listApps()
+    .then((apps) => {
+      if (!state.allApps) return;
+      slot.innerHTML = allAppsGrid(apps);
+      focusFirst(slot);
+    })
+    .catch((err: Error) => {
+      showAllApps(false);
+      toast(`Could not list apps: ${err.message}`);
+    });
+}
+
+// Focus moves with preventScroll, so scroll the grid by hand once it outgrows the screen.
+function moveInAllApps(dir: Dir) {
+  moveFocus($(".all-apps-slot"), dir);
+  (document.activeElement as HTMLElement | null)?.scrollIntoView({ block: "nearest" });
+}
+
 addEventListener("keydown", (e) => {
   const key = remoteKey(e);
   if (!key) return;
   e.preventDefault();
+  if (state.allApps) {
+    if (key === "back") showAllApps(false);
+    if (key === "up" || key === "down" || key === "left" || key === "right") moveInAllApps(key);
+    return;
+  }
   const live = takeoverCard(state.cards, state.dismissed);
   if (/^\d$/.test(key)) {
     const slug = themeForDigit(Number(key));
