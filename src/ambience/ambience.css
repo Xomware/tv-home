@@ -126,12 +126,14 @@
   pointer-events: none;
 }
 
+/* Holiday garlands hang in the scene under the scrim, lifted so the bulbs stay in the top margin above the header. */
 .amb-top {
   position: absolute;
   left: 0;
-  top: 0;
+  top: -12px;
   width: 1920px;
   height: 72px;
+  opacity: 0.7;
   pointer-events: none;
 }
 

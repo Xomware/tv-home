@@ -1,8 +1,8 @@
-/* Four app tiles and the narrower All Apps tile fill the 1728px content width. */
+/* Four app tiles and the narrower All Apps tile fill the 1728px content width, y 560-724. */
 .apps {
   position: absolute;
   left: 96px;
-  top: 548px;
+  top: 560px;
   display: flex;
   gap: 32px;
 }
@@ -11,7 +11,7 @@
   position: relative;
   display: block;
   width: 344px;
-  height: var(--tile-h, 164px);
+  height: 164px;
   border: 0;
   background: none;
   color: inherit;
@@ -24,24 +24,21 @@
 .tile-in {
   position: absolute;
   inset: 0;
-  border-radius: 22px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  box-shadow:
-    0 10px 24px rgba(3, 3, 8, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  gap: 16px;
   transition: box-shadow 0.25s;
 }
 
+/* The tvOS-style glare that sweeps in on focus. */
 .tile-in::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.26) 0, rgba(255, 255, 255, 0.07) 34%, transparent 52%);
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.18) 0, rgba(255, 255, 255, 0.05) 34%, transparent 52%);
   opacity: 0;
   transform: translateX(-30%);
   transition:
@@ -59,15 +56,12 @@
 }
 
 .tile:focus {
-  transform: translateY(-4px) scale(1.08);
+  transform: scale(1.06);
   z-index: 2;
 }
 
 .tile:focus .tile-in {
-  box-shadow:
-    0 28px 56px rgba(3, 3, 8, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: var(--ring);
 }
 
 .tile:focus .tile-in::after {
@@ -75,37 +69,29 @@
   transform: none;
 }
 
-.tile:active {
-  transform: translateY(-2px) scale(1.04);
-}
-
 .mk {
   display: block;
 }
-.t-yttv .tile-in {
-  background: linear-gradient(180deg, #fbfaf7, #eceae5);
-}
+.t-yttv .tile-in,
+.t-netflix .tile-in,
 .t-appletv .tile-in {
-  background: linear-gradient(180deg, #2b2b30, #0c0c0e);
-}
-.t-netflix .tile-in {
-  background: radial-gradient(120% 90% at 50% 0, #262626, #0a0a0a);
+  background: #0f0f0f;
 }
 .t-hulu .tile-in {
-  background: linear-gradient(160deg, #2cf08e, #14c96f);
+  background: #1ce783;
+}
+.t-yttv .tile-in {
+  gap: 12px;
 }
 .play {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
 }
 .wt {
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #f5f5f7;
-}
-.wt.dark {
-  color: #141414;
 }
 .w-apple {
   width: 136px;
@@ -125,14 +111,14 @@
   left: 50%;
   bottom: 120px;
   z-index: 9;
-  padding: 18px 36px;
-  border-radius: 999px;
-  background: rgba(8, 8, 14, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 30px;
+  padding: 16px 32px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--base) 88%, var(--ink));
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  font-size: 28px;
   font-weight: 600;
   opacity: 0;
-  transform: translate(-50%, 12px);
+  transform: translate(-50%, 16px);
   transition:
     opacity 0.2s,
     transform 0.2s;
@@ -147,17 +133,17 @@
   width: 224px;
 }
 .t-all .tile-in {
-  gap: 12px;
-  color: #f5f5f7;
-  background: linear-gradient(180deg, rgba(60, 62, 74, 0.92), rgba(22, 23, 30, 0.92));
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
 }
 .grid {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
 }
 .all-label {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* All Apps overlay: OK on the All Apps tile opens it, Back closes it. */
@@ -167,32 +153,32 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  padding: 72px 96px 56px;
-  background: rgba(6, 6, 12, 0.97);
+  padding: 64px 96px;
+  background: var(--base);
 }
 .all-apps h2 {
   font-size: 48px;
   font-weight: 700;
   margin-bottom: 24px;
 }
-/* Room around the rows so a focused, scaled tile isn't clipped by the scroll box. */
+/* Room around the rows so a focused, scaled tile and its ring aren't clipped by the scroll box. */
 .all-grid {
   flex: 1;
   overflow: hidden auto;
-  margin: 0 -24px;
-  padding: 24px;
-  scroll-padding: 24px;
+  margin: 0 -32px;
+  padding: 32px;
+  scroll-padding: 32px;
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 .all-row {
   display: flex;
-  gap: 28px;
+  gap: 32px;
   list-style: none;
 }
 .app {
-  width: 264px;
+  width: 256px;
   height: 216px;
   display: flex;
   flex-direction: column;
@@ -200,19 +186,19 @@
   justify-content: center;
   gap: 16px;
   padding: 0 16px;
-  border-radius: 22px;
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f5f5f7;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   outline: none;
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .app:focus {
-  transform: scale(1.08);
-  border-color: #f5f5f7;
-  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
+  background: var(--surface-hi);
+  box-shadow: var(--ring);
 }
 .app-icon {
   width: 112px;
@@ -235,7 +221,7 @@
 .all-note,
 .all-hint {
   font-size: 28px;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
 }
 .all-hint {
   margin-top: 16px;

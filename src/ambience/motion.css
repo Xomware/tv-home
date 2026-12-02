@@ -251,25 +251,10 @@
   }
 }
 
-/* The greeting avatar breathes and tips its head. */
-.avatar svg {
-  transform-origin: 50% 90%;
-  animation: avatar-idle 7s ease-in-out infinite;
-}
-
-@keyframes avatar-idle {
-  0%,
-  100% {
-    transform: none;
-  }
-  50% {
-    transform: translateY(-2px) rotate(-3deg);
-  }
-}
-
 /* Pet cameos along the bottom of the screen, one every minute or so on a shared three-minute
    loop: Kaia sprints across, Melo chases his ball back the other way, Kabuki peeks in from the
-   right, judges, and leaves. Rare enough to stay funny. */
+   right, judges, and leaves. Rare enough to stay funny. They run along the bottom edge, under the ticker
+   line, with their lower halves cut off by the screen. */
 .zoomies {
   position: absolute;
   left: -260px;
@@ -303,25 +288,25 @@
 
 .fetch-ball {
   left: 1960px;
-  top: 1030px;
-  width: 44px;
-  height: 44px;
+  top: 1036px;
+  width: 36px;
+  height: 36px;
   animation: fetch-ball 180s linear -90s infinite;
 }
 
 .fetch-melo {
   left: 1960px;
-  top: 920px;
-  width: 170px;
-  height: 170px;
+  top: 998px;
+  width: 140px;
+  height: 140px;
   animation: fetch-melo 180s linear -90s infinite;
 }
 
 .peek {
   left: 1920px;
-  top: 880px;
-  width: 190px;
-  height: 190px;
+  top: 990px;
+  width: 130px;
+  height: 130px;
   animation: peek 180s ease-in-out -30s infinite;
 }
 
@@ -376,10 +361,10 @@
   }
   96.5%,
   98.5% {
-    transform: translateX(-150px);
+    transform: translateX(-110px);
   }
   97.5% {
-    transform: translateX(-150px) rotate(-6deg);
+    transform: translateX(-110px) rotate(-6deg);
   }
   100% {
     transform: none;
