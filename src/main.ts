@@ -3,6 +3,7 @@ import "./apps/apps.css";
 import "./scores/scores.css";
 import "./top/top.css";
 import "./themes/themes.css";
+import "./themes/identity.css";
 import "./ambience/ambience.css";
 import "./ambience/motion.css";
 import pets from "./art/pets.svg?raw";
