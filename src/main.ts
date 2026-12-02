@@ -50,10 +50,9 @@ stage.innerHTML =
   `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
   `<div class="keys" hidden><kbd>0</kbd><span class="keys-label">Themes</span></div></footer>` +
   `<div class="picker-slot"></div><div class="all-apps-slot"></div><p class="toast" role="status"></p>` +
-  `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>` +
-  `<i class="fetch-ball" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ball" width="40" height="40"/></svg></i>` +
-  `<i class="fetch-melo" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#melo-tilt" width="200" height="200"/></svg></i>` +
-  `<i class="peek" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#kabuki" width="200" height="200"/></svg></i>`;
+  `<img class="popup popup-melo pet-photo" src="pets/melo-happy.webp" alt="">` +
+  `<img class="popup popup-kaia pet-photo" src="pets/kaia-yell.webp" alt="">` +
+  `<img class="popup popup-kabuki pet-photo" src="pets/kabuki-chair.webp" alt="">`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
 
@@ -94,8 +93,9 @@ async function applyTheme(slug: ThemeSlug) {
   fonts.href = `https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800${t.fonts}&display=swap`;
   const [svg, moving] = await Promise.all([scenes[`./art/scenes/${slug}.svg`]?.(), fx[`./art/fx/${slug}.html`]?.()]);
   if (state.shown !== slug) return;
-  if (svg) $(".art").innerHTML = svg;
-  $(".fx").innerHTML = moving ?? "";
+  $(".scene").classList.toggle("photo", t.photo);
+  $(".art").innerHTML = t.photo ? `<img class="plate" src="scenes/${slug}.jpg" alt="">` : (svg ?? "");
+  $(".fx").innerHTML = t.photo ? "" : (moving ?? "");
 }
 
 function petContext(): PetContext {
@@ -212,6 +212,8 @@ stage.addEventListener(
     const box = e.target.parentElement;
     // An app icon that won't load leaves a name-only tile.
     if (box?.classList.contains("app-icon")) box.remove();
+    // Pet photos stay out of the public repo, so a build without them just drops the image.
+    else if (e.target.classList.contains("pet-photo")) e.target.remove();
     else if (box?.classList.contains("lo")) e.target.remove();
   },
   true,

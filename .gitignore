@@ -3,3 +3,5 @@ dist
 *.log
 .DS_Store
 build/
+# Pet photos are personal; tv-samsung.sh builds with whatever is on this machine.
+public/pets/

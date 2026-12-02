@@ -14,6 +14,27 @@
   height: 760px;
 }
 
+.scene.photo .backdrop {
+  top: 0;
+  height: 1080px;
+}
+
+.plate {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  transition: filter 2s;
+}
+
+.screen[data-tod="night"] .plate {
+  filter: brightness(0.85);
+}
+
+.screen[data-tod="day"] .plate {
+  filter: brightness(1.12);
+}
+
 .art > svg {
   display: block;
   width: 1920px;

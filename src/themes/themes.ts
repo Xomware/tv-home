@@ -13,6 +13,8 @@ export interface Theme {
   logos: LogoVariant;
   // Pinned teams (league-team) whose game leads the headline rotation; empty means whichever is most current.
   lead: string[];
+  // A photo in public/scenes/<slug>.jpg replaces the drawn plate and its effects.
+  photo: boolean;
 }
 
 // Ported from the approved mockups (xom-research/tv-launcher/mockups/gen.py). The bottom half of the
@@ -24,6 +26,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--scene-y:-40px;--base:#17140F;--muted:#C2B9A8;--accent:#E3C795;--display:'Big Shoulders Display',sans-serif;--display-w:800;--display-ls:0;--display-tt:uppercase",
     pets: ["kabuki", "melo", "kaia"],
     logos: "500-dark",
+    photo: true,
     lead: [],
   },
   "tobacco-road": {
@@ -32,6 +35,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--scene-y:-10px;--base:#0B1B33;--muted:#AFC3D6;--accent:#8EC1E6;--display:Graduate,serif;--display-w:400;--display-ls:.01em;--display-tt:uppercase",
     pets: ["melo", "kaia", "kabuki"],
     logos: "500-dark",
+    photo: true,
     lead: ["cbb-153", "cfb-153"],
   },
   "purple-reign": {
@@ -40,6 +44,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--scene-y:0px;--base:#1A0F33;--muted:#BCB1DA;--accent:#D4AF4F;--display:Teko,sans-serif;--display-w:600;--display-ls:.01em;--display-tt:uppercase",
     pets: ["kaia", "melo", "kabuki"],
     logos: "500-dark",
+    photo: true,
     lead: ["nfl-bal"],
   },
   "buzz-city": {
@@ -48,6 +53,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--scene-y:0px;--base:#05252B;--muted:#A9CDD0;--accent:#3FD3D0;--display:'Chakra Petch',sans-serif;--display-style:italic;--display-w:700;--display-ls:-.01em;--display-tt:uppercase",
     pets: ["kabuki", "kaia", "melo"],
     logos: "500-dark",
+    photo: false,
     lead: ["nba-cha"],
   },
   "camden-yards": {
@@ -56,6 +62,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--scene-y:-90px;--base:#0C1E15;--muted:#C9D6C4;--accent:#F2853A;--display:Yellowtail,cursive;--display-w:400;--display-ls:0;--display-tt:none",
     pets: ["melo", "kabuki", "kaia"],
     logos: "500-dark",
+    photo: true,
     lead: ["mlb-bal"],
   },
   careena: {
@@ -64,6 +71,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--base:#2B1222;--muted:#E6C3CC;--accent:#F4A7B9;--display:Shrikhand,cursive;--display-w:400;--display-ls:0;--display-tt:none",
     pets: ["melo", "kaia", "kabuki"],
     logos: "500-dark",
+    photo: false,
     lead: [],
   },
   "the-crew": {
@@ -72,6 +80,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--base:#1F130A;--muted:#E2C6A6;--accent:#F6B65E;--display:'Bricolage Grotesque',sans-serif;--display-w:800;--display-ls:-.02em;--display-tt:none",
     pets: ["kaia", "kabuki", "melo"],
     logos: "500-dark",
+    photo: false,
     lead: [],
   },
   "game-day": {
@@ -80,6 +89,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
     vars: "--base:#060A14;--muted:#A9B6CC;--accent:#8EC1E6;--display:'Barlow Condensed',sans-serif;--display-w:700;--display-ls:0;--display-tt:uppercase",
     pets: [],
     logos: "500-dark",
+    photo: false,
     lead: [],
   },
 };
