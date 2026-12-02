@@ -1,15 +1,7 @@
 export type AppKey = "yttv" | "netflix" | "hulu" | "appletv";
 
 export type ThemeSlug =
-  | "queen-city"
-  | "tobacco-road"
-  | "purple-reign"
-  | "buzz-city"
-  | "camden-yards"
-  | "careena"
-  | "sunday-funnies"
-  | "the-crew"
-  | "game-day";
+  "queen-city" | "tobacco-road" | "purple-reign" | "buzz-city" | "camden-yards" | "careena" | "the-crew" | "game-day";
 
 export interface Tv {
   id: string;
