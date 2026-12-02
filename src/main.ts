@@ -8,7 +8,7 @@ import "./ambience/motion.css";
 import pets from "./art/pets.svg?raw";
 import { type Ambience, overrideAmbience, resolveAmbience } from "./ambience/ambience";
 import { ambienceLayers, ambienceTop } from "./ambience/layers";
-import { appRow } from "./apps/apps";
+import { APPS, appRow } from "./apps/apps";
 import { type AppKey, type ThemeSlug, tvFromQuery } from "./config";
 import { focusFirst, moveFocus } from "./focus";
 import { remoteKey } from "./keys";
@@ -48,7 +48,7 @@ stage.innerHTML =
   `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
   `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
   `<div class="keys"><kbd>0</kbd><span class="keys-label">Themes</span></div></footer>` +
-  `<div class="picker-slot"></div>` +
+  `<div class="picker-slot"></div><p class="toast" role="status"></p>` +
   `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
@@ -166,9 +166,22 @@ stage.addEventListener(
   true,
 );
 
+// Streaming apps take a few seconds to cold start, so say something the moment OK lands.
+let toastTimer = 0;
+function toast(text: string) {
+  const el = $(".toast");
+  el.textContent = text;
+  el.classList.toggle("on", Boolean(text));
+  clearTimeout(toastTimer);
+  if (text) toastTimer = window.setTimeout(() => toast(""), 8000);
+}
+document.addEventListener("visibilitychange", () => document.hidden && toast(""));
+
 stage.addEventListener("click", (e) => {
-  const app = (e.target as HTMLElement).closest<HTMLElement>("[data-app]")?.dataset.app;
-  if (app) platform.launch(app as AppKey);
+  const app = (e.target as HTMLElement).closest<HTMLElement>("[data-app]")?.dataset.app as AppKey | undefined;
+  if (!app) return;
+  toast(`Opening ${APPS[app].name}`);
+  platform.launch(app);
 });
 
 // Each row is set in its own theme's face, so the picker loads every theme's fonts on first open.
