@@ -1,16 +1,20 @@
 import { describe, expect, it } from "vitest";
+import cbbDay5 from "./__fixtures__/cbb-day-20261205.json";
 import cbbTeam from "./__fixtures__/cbb-team-153.json";
 import cfbBoard from "./__fixtures__/cfb-scoreboard.json";
 import cfbSchedule from "./__fixtures__/cfb-schedule-153.json";
 import cfbTeam from "./__fixtures__/cfb-team-153.json";
 import mlbSchedule from "./__fixtures__/mlb-schedule-bal.json";
+import mlbBoard from "./__fixtures__/mlb-scoreboard.json";
 import mlbTeam from "./__fixtures__/mlb-team-bal.json";
+import nbaDay2 from "./__fixtures__/nba-day-20261202.json";
+import nbaDay7 from "./__fixtures__/nba-day-20261207.json";
 import nbaBoard from "./__fixtures__/nba-scoreboard.json";
 import nbaTeam from "./__fixtures__/nba-team-cha.json";
 import nflBoard from "./__fixtures__/nfl-scoreboard.json";
 import nflTeam from "./__fixtures__/nfl-team-bal.json";
 import { parseNextEvent, parseOpener, parseScoreboard } from "./espn";
-import { buildCard, buildTickers } from "./feed";
+import { buildCard, buildTickers, tickerGames, weekDates, withWeek } from "./feed";
 import { boardClock, daysUntil, order, orderCards, refreshMs, statusText } from "./games";
 import { LEAGUES, PINNED } from "./leagues";
 
@@ -97,6 +101,55 @@ describe("tickers", () => {
     );
     expect(tickers.map((t) => t.league)).toEqual(["nba", "cfb"]);
     expect(tickers[1]?.games.map((g) => g.away.abbr)).toEqual(["TTU", "WAKE", "TEX", "IU"]);
+  });
+
+  it("asks for each day of the week in Eastern time", () => {
+    expect(weekDates(NOW)).toEqual([
+      "20261201",
+      "20261202",
+      "20261203",
+      "20261204",
+      "20261205",
+      "20261206",
+      "20261207",
+    ]);
+    // 11:30 PM Eastern is already Dec 2 in UTC.
+    expect(weekDates(Date.parse("2026-12-02T04:30:00Z"))[0]).toBe("20261201");
+    expect(weekDates(Date.parse("2026-12-28T15:00:00Z")).slice(3, 5)).toEqual(["20261231", "20270101"]);
+  });
+
+  it("merges the week behind the live board and only keeps week games that haven't started", () => {
+    const [a, b, c] = parseScoreboard(nbaBoard);
+    const stale = { ...a!, detail: "stale" };
+    const started = { ...c!, start: NOW - 1 };
+    const later = parseScoreboard(nbaDay2)[0]!;
+    expect(withWeek([a!, b!], [stale, started, { ...later, state: "in" as const }, later], NOW)).toEqual([a, b, later]);
+  });
+
+  it("shows all of today then up to six games from the rest of the week, pinned teams first", () => {
+    const today = parseScoreboard(nbaBoard);
+    const week = [...parseScoreboard(nbaDay2), ...parseScoreboard(nbaDay7)];
+    const games = tickerGames("nba", withWeek(today, week, NOW), NOW);
+    expect(games.slice(0, today.length)).toEqual(order(today, NOW));
+    expect(games.slice(today.length).map((g) => `${g.away.abbr}@${g.home.abbr}`)).toEqual([
+      "MEM@DET",
+      "DEN@PHI",
+      "CHA@BOS",
+      "ORL@DAL",
+      "NY@MIL",
+      "CHA@TOR",
+    ]);
+  });
+
+  it("keeps a league with nothing today, picking the best-ranked college games", () => {
+    const [cbb] = buildTickers({ cbb: parseScoreboard(cbbDay5) }, NOW);
+    expect(cbb?.games.map((g) => g.away.abbr)).toEqual(["ARIZ", "LOU", "HOF", "DRKE", "TXST", "GONZ"]);
+    expect(statusText(cbb!.games[0]!, LEAGUES.cbb, NOW)).toBe("Sat 12:00 PM");
+  });
+
+  it("hides a league whose next games are more than a week out", () => {
+    expect(parseScoreboard(mlbBoard).length).toBeGreaterThan(0);
+    expect(buildTickers({ mlb: parseScoreboard(mlbBoard) }, NOW)).toEqual([]);
   });
 });
 
