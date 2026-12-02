@@ -11,6 +11,9 @@ export interface League {
   opener: string;
   // Folder under a.espncdn.com/i/teamlogos/.
   logos: string;
+  // College scoreboards default to a handful of featured games and skip unranked UNC.
+  // groups=80 is all of FBS, groups=50 all of Division I.
+  board?: string;
 }
 
 export const LEAGUES: Record<LeagueKey, League> = {
@@ -49,6 +52,7 @@ export const LEAGUES: Record<LeagueKey, League> = {
     periods: "quarters",
     top25: true,
     opener: "kickoff",
+    board: "groups=80&limit=400",
   },
   cbb: {
     path: "basketball/mens-college-basketball",
@@ -58,6 +62,7 @@ export const LEAGUES: Record<LeagueKey, League> = {
     periods: "halves",
     top25: true,
     opener: "tip-off",
+    board: "groups=50&limit=400",
   },
 };
 
