@@ -67,12 +67,24 @@
 }
 
 .title {
-  font-family: var(--display);
   font-size: 80px;
-  font-weight: var(--display-w, 600);
   line-height: 1.02;
-  letter-spacing: var(--display-ls, -0.02em);
   text-wrap: balance;
+}
+
+/* Each theme's display face carries the greeting, the hero and the section heading. */
+.title,
+.hello,
+.section {
+  font-family: var(--display);
+  font-weight: var(--display-w, 600);
+  font-style: var(--display-style, normal);
+  letter-spacing: var(--display-ls, -0.02em);
+}
+
+.title,
+.section {
+  text-transform: var(--display-tt, none);
 }
 
 .title.long {
@@ -287,10 +299,6 @@
 }
 
 /* Per-theme touches */
-
-.theme-careena .title {
-  font-style: italic;
-}
 
 /* Buzz City: hexagon tiles on the honeycomb, with a teal rim that lights up on focus. */
 

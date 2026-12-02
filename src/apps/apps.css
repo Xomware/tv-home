@@ -49,18 +49,13 @@
     transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* The tile art already names the app; the label is for screen readers only. */
 .tile-name {
   position: absolute;
-  left: -40px;
-  right: -40px;
-  top: calc(100% + 10px);
-  text-align: center;
-  font-size: 24px;
-  font-weight: 600;
-  transform: scale(0.926);
-  transform-origin: 50% 0;
-  opacity: 0;
-  transition: opacity 0.2s;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .tile:focus {
@@ -78,10 +73,6 @@
 .tile:focus .tile-in::after {
   opacity: 1;
   transform: none;
-}
-
-.tile:focus .tile-name {
-  opacity: 1;
 }
 
 .tile:active {

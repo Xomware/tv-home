@@ -85,7 +85,7 @@ async function applyTheme(slug: ThemeSlug) {
   state.shown = slug;
   document.body.style.cssText = t.vars;
   document.body.className = `theme-${slug}${slug === "game-day" ? " takeover" : ""}`;
-  fonts.href = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800${t.fonts}&display=swap`;
+  fonts.href = `https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800${t.fonts}&display=swap`;
   showPets(stage, t.pets, petContext);
   const [svg, moving] = await Promise.all([scenes[`./art/scenes/${slug}.svg`]?.(), fx[`./art/fx/${slug}.html`]?.()]);
   if (state.shown !== slug) return;
