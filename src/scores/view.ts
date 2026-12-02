@@ -7,7 +7,7 @@ import { LEAGUES } from "./leagues";
 // ESPN serves light-ground logos under 500/ and dark-ground ones under 500-dark/.
 export type LogoVariant = "500" | "500-dark";
 
-function logo(url: string, abbr: string, color: string, size: number, variant: LogoVariant): string {
+export function logo(url: string, abbr: string, color: string, size: number, variant: LogoVariant): string {
   const src = url.replace("/500/scoreboard/", "/500/").replace("/500/", `/${variant}/`);
   return (
     `<span class="lo" style="--s:${size}px;--tc:${esc(color || "#4A4E5A")}"><b>${esc(abbr)}</b>` +

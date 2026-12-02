@@ -1,0 +1,1165 @@
+{
+ "rankings": [
+  {
+   "name": "Playoff Committee Rankings",
+   "type": "cfp",
+   "date": "2026-12-01T08:00Z",
+   "season": {
+    "year": 2026,
+    "startDate": "2026-02-01T08:00Z",
+    "endDate": "2027-01-28T07:59Z"
+   },
+   "ranks": [
+    {
+     "current": 1,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "61",
+      "abbreviation": "UGA",
+      "shortDisplayName": null,
+      "color": "ba0c2f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 2,
+     "recordSummary": "12-0",
+     "team": {
+      "id": "254",
+      "abbreviation": "UTAH",
+      "shortDisplayName": null,
+      "color": "be0000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 3,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "251",
+      "abbreviation": "TEX",
+      "shortDisplayName": null,
+      "color": "af5c37",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 4,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "87",
+      "abbreviation": "ND",
+      "shortDisplayName": null,
+      "color": "062340",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 5,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "2633",
+      "abbreviation": "TENN",
+      "shortDisplayName": null,
+      "color": "ff8200",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 6,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "2390",
+      "abbreviation": "MIA",
+      "shortDisplayName": null,
+      "color": "f47423",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 7,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "154",
+      "abbreviation": "WAKE",
+      "shortDisplayName": null,
+      "color": "ceb888",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 8,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "252",
+      "abbreviation": "BYU",
+      "shortDisplayName": null,
+      "color": "0047ba",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 9,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "2641",
+      "abbreviation": "TTU",
+      "shortDisplayName": null,
+      "color": "da291c",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 10,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "2294",
+      "abbreviation": "IOWA",
+      "shortDisplayName": null,
+      "color": "231f20",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 11,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "84",
+      "abbreviation": "IU",
+      "shortDisplayName": null,
+      "color": "970310",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 12,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "30",
+      "abbreviation": "USC",
+      "shortDisplayName": null,
+      "color": "9d2235",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 13,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "333",
+      "abbreviation": "ALA",
+      "shortDisplayName": null,
+      "color": "9e1b32",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 14,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "26",
+      "abbreviation": "UCLA",
+      "shortDisplayName": null,
+      "color": "2774ae",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 15,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "201",
+      "abbreviation": "OU",
+      "shortDisplayName": null,
+      "color": "990000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 16,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "12",
+      "abbreviation": "ARIZ",
+      "shortDisplayName": null,
+      "color": "cc0033",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 17,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "2483",
+      "abbreviation": "ORE",
+      "shortDisplayName": null,
+      "color": "00934b",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 18,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "248",
+      "abbreviation": "HOU",
+      "shortDisplayName": null,
+      "color": "c8102e",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 19,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "57",
+      "abbreviation": "FLA",
+      "shortDisplayName": null,
+      "color": "0021a5",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 20,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "194",
+      "abbreviation": "OSU",
+      "shortDisplayName": null,
+      "color": "ba0c2f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 21,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "145",
+      "abbreviation": "MISS",
+      "shortDisplayName": null,
+      "color": "13294b",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 22,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "264",
+      "abbreviation": "WASH",
+      "shortDisplayName": null,
+      "color": "33006f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 23,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "2",
+      "abbreviation": "AUB",
+      "shortDisplayName": null,
+      "color": "002b5c",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 24,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "96",
+      "abbreviation": "UK",
+      "shortDisplayName": null,
+      "color": "0033a0",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 25,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "275",
+      "abbreviation": "WIS",
+      "shortDisplayName": null,
+      "color": "a00000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "AP Top 25",
+   "type": "ap",
+   "date": "2026-11-29T08:00Z",
+   "season": {
+    "year": 2026,
+    "startDate": "2026-02-01T08:00Z",
+    "endDate": "2027-01-28T07:59Z"
+   },
+   "ranks": [
+    {
+     "current": 1,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "61",
+      "abbreviation": "UGA",
+      "shortDisplayName": null,
+      "color": "ba0c2f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 2,
+     "recordSummary": "12-0",
+     "team": {
+      "id": "254",
+      "abbreviation": "UTAH",
+      "shortDisplayName": null,
+      "color": "be0000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 3,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "87",
+      "abbreviation": "ND",
+      "shortDisplayName": null,
+      "color": "062340",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 4,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "2390",
+      "abbreviation": "MIA",
+      "shortDisplayName": null,
+      "color": "f47423",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 5,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "251",
+      "abbreviation": "TEX",
+      "shortDisplayName": null,
+      "color": "af5c37",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 6,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "2633",
+      "abbreviation": "TENN",
+      "shortDisplayName": null,
+      "color": "ff8200",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 7,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "154",
+      "abbreviation": "WAKE",
+      "shortDisplayName": null,
+      "color": "ceb888",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 8,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "2641",
+      "abbreviation": "TTU",
+      "shortDisplayName": null,
+      "color": "da291c",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 9,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "252",
+      "abbreviation": "BYU",
+      "shortDisplayName": null,
+      "color": "0047ba",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 10,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "84",
+      "abbreviation": "IU",
+      "shortDisplayName": null,
+      "color": "970310",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 11,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "2294",
+      "abbreviation": "IOWA",
+      "shortDisplayName": null,
+      "color": "231f20",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 12,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "30",
+      "abbreviation": "USC",
+      "shortDisplayName": null,
+      "color": "9d2235",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 13,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "333",
+      "abbreviation": "ALA",
+      "shortDisplayName": null,
+      "color": "9e1b32",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 14,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "12",
+      "abbreviation": "ARIZ",
+      "shortDisplayName": null,
+      "color": "cc0033",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 15,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "26",
+      "abbreviation": "UCLA",
+      "shortDisplayName": null,
+      "color": "2774ae",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 16,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "248",
+      "abbreviation": "HOU",
+      "shortDisplayName": null,
+      "color": "c8102e",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 17,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "201",
+      "abbreviation": "OU",
+      "shortDisplayName": null,
+      "color": "990000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 18,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "57",
+      "abbreviation": "FLA",
+      "shortDisplayName": null,
+      "color": "0021a5",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 19,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "264",
+      "abbreviation": "WASH",
+      "shortDisplayName": null,
+      "color": "33006f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 20,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "194",
+      "abbreviation": "OSU",
+      "shortDisplayName": null,
+      "color": "ba0c2f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 21,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "2483",
+      "abbreviation": "ORE",
+      "shortDisplayName": null,
+      "color": "00934b",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 22,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "2335",
+      "abbreviation": "LIB",
+      "shortDisplayName": null,
+      "color": "0a254e",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 23,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "68",
+      "abbreviation": "BOIS",
+      "shortDisplayName": null,
+      "color": "0033a0",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 24,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "145",
+      "abbreviation": "MISS",
+      "shortDisplayName": null,
+      "color": "13294b",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 25,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "2",
+      "abbreviation": "AUB",
+      "shortDisplayName": null,
+      "color": "002b5c",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "AFCA Coaches Poll",
+   "type": "usa",
+   "date": "2026-11-29T08:00Z",
+   "season": {
+    "year": 2026,
+    "startDate": "2026-02-01T08:00Z",
+    "endDate": "2027-01-28T07:59Z"
+   },
+   "ranks": [
+    {
+     "current": 1,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "61",
+      "abbreviation": "UGA",
+      "shortDisplayName": null,
+      "color": "ba0c2f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 2,
+     "recordSummary": "12-0",
+     "team": {
+      "id": "254",
+      "abbreviation": "UTAH",
+      "shortDisplayName": null,
+      "color": "be0000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 3,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "87",
+      "abbreviation": "ND",
+      "shortDisplayName": null,
+      "color": "062340",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 4,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "2390",
+      "abbreviation": "MIA",
+      "shortDisplayName": null,
+      "color": "f47423",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 5,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "251",
+      "abbreviation": "TEX",
+      "shortDisplayName": null,
+      "color": "af5c37",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 6,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "2633",
+      "abbreviation": "TENN",
+      "shortDisplayName": null,
+      "color": "ff8200",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 7,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "154",
+      "abbreviation": "WAKE",
+      "shortDisplayName": null,
+      "color": "ceb888",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 8,
+     "recordSummary": "11-1",
+     "team": {
+      "id": "2641",
+      "abbreviation": "TTU",
+      "shortDisplayName": null,
+      "color": "da291c",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 9,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "84",
+      "abbreviation": "IU",
+      "shortDisplayName": null,
+      "color": "970310",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 10,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "252",
+      "abbreviation": "BYU",
+      "shortDisplayName": null,
+      "color": "0047ba",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 11,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "2294",
+      "abbreviation": "IOWA",
+      "shortDisplayName": null,
+      "color": "231f20",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 12,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "30",
+      "abbreviation": "USC",
+      "shortDisplayName": null,
+      "color": "9d2235",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 13,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "333",
+      "abbreviation": "ALA",
+      "shortDisplayName": null,
+      "color": "9e1b32",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 14,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "26",
+      "abbreviation": "UCLA",
+      "shortDisplayName": null,
+      "color": "2774ae",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 15,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "12",
+      "abbreviation": "ARIZ",
+      "shortDisplayName": null,
+      "color": "cc0033",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 16,
+     "recordSummary": "9-3",
+     "team": {
+      "id": "248",
+      "abbreviation": "HOU",
+      "shortDisplayName": null,
+      "color": "c8102e",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 17,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "145",
+      "abbreviation": "MISS",
+      "shortDisplayName": null,
+      "color": "13294b",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 18,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "201",
+      "abbreviation": "OU",
+      "shortDisplayName": null,
+      "color": "990000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 19,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "57",
+      "abbreviation": "FLA",
+      "shortDisplayName": null,
+      "color": "0021a5",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 20,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "194",
+      "abbreviation": "OSU",
+      "shortDisplayName": null,
+      "color": "ba0c2f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 21,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "2483",
+      "abbreviation": "ORE",
+      "shortDisplayName": null,
+      "color": "00934b",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 22,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "264",
+      "abbreviation": "WASH",
+      "shortDisplayName": null,
+      "color": "33006f",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 23,
+     "recordSummary": "10-2",
+     "team": {
+      "id": "68",
+      "abbreviation": "BOIS",
+      "shortDisplayName": null,
+      "color": "0033a0",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 24,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "96",
+      "abbreviation": "UK",
+      "shortDisplayName": null,
+      "color": "0033a0",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png"
+       }
+      ]
+     }
+    },
+    {
+     "current": 25,
+     "recordSummary": "8-4",
+     "team": {
+      "id": "2",
+      "abbreviation": "AUB",
+      "shortDisplayName": null,
+      "color": "002b5c",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

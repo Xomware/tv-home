@@ -13,6 +13,7 @@ import { type AppKey, type ThemeSlug, tvFromQuery } from "./config";
 import { focusFirst, moveFocus } from "./focus";
 import { remoteKey } from "./keys";
 import { platform } from "./platform/platform";
+import { EXTRAS_MS, type Extras, loadExtras } from "./scores/extras";
 import { loadScores, type Ticker } from "./scores/feed";
 import { type Card, refreshMs } from "./scores/games";
 import { teamCards, ticker } from "./scores/view";
@@ -58,6 +59,7 @@ const state = {
   tickers: [] as Ticker[],
   loaded: false,
   weather: undefined as Weather | undefined,
+  extras: undefined as Extras | undefined,
   theme: savedTheme(localStorage, tv.id, tv.theme),
   shown: "" as ThemeSlug | "",
   dismissed: "",
@@ -129,7 +131,19 @@ function render() {
   if (slug !== state.shown) applyTheme(slug);
   const t = THEMES[slug];
 
-  showHero(live ? "" : heroHtml(panelAt(heroPanels({ cards: state.cards, weather: state.weather, now }, t.lead), now)));
+  showHero(
+    live
+      ? ""
+      : heroHtml(
+          panelAt(
+            heroPanels(
+              { cards: state.cards, weather: state.weather, extras: state.extras, logos: t.logos, now },
+              t.lead,
+            ),
+            now,
+          ),
+        ),
+  );
   const g = live?.game;
   const flash = g ? scored(state.score[g.id], g) : [];
   if (g) state.score[g.id] = `${g.away.score}-${g.home.score}`;
@@ -152,6 +166,12 @@ async function refreshScores() {
   render();
   const games = [...cards.flatMap((c) => (c.game ? [c.game] : [])), ...tickers.flatMap((t) => t.games)];
   setTimeout(refreshScores, refreshMs(games));
+}
+
+async function refreshExtras() {
+  state.extras = await loadExtras(Date.now());
+  render();
+  setTimeout(refreshExtras, EXTRAS_MS);
 }
 
 let labelTimer = 0;
@@ -249,6 +269,7 @@ setInterval(() => ambience(Date.now()), 60_000);
 setInterval(render, PANEL_MS);
 focusFirst(stage);
 refreshScores();
+refreshExtras();
 startClock(stage);
 startWeather(stage, (w) => {
   state.weather = w;

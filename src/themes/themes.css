@@ -115,6 +115,43 @@
   color: var(--muted);
 }
 
+/* Poll and standings rows: place, logo, abbreviation, record. Ten fit across the hero. */
+.ranks {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.ranks li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 86px;
+  padding: 10px 0;
+  border-radius: 16px;
+  background: var(--glass);
+  border: 2px solid var(--glass-line);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ranks b {
+  color: var(--accent);
+}
+
+.ranks i {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ranks .me {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero > * {
     animation: none;
