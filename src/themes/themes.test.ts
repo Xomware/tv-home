@@ -99,6 +99,13 @@ describe("heroes", () => {
     expect(panels.map((p) => p.title)).toEqual(["Texans 26, Ravens 23", "Rain Thu", "Arkansas at North Carolina"]);
   });
 
+  it("puts a pet quip after the lead team and ahead of the forecast", () => {
+    const quip = { pet: "kabuki" as const, line: "Kabuki is not impressed." };
+    const panels = heroPanels({ cards, weather: parseWeather(meteo), now: NOW, logos: "500-dark", quip }, ["nfl-bal"]);
+    expect(panels.slice(0, 3).map((p) => p.title)).toEqual(["Texans 26, Ravens 23", quip.line, "Rain Thu"]);
+    expect(panels[1]).toMatchObject({ eyebrow: "kabuki", long: true });
+  });
+
   it("steps to the next panel every PANEL_MS", () => {
     const panels = heroPanels({ cards, weather: parseWeather(meteo), now: NOW, logos: "500-dark" }, []);
     const at = PANEL_MS * 1000;

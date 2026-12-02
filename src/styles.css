@@ -1,14 +1,14 @@
+/* Spacing is 8/16/24/32/48/64. Radius is 12 for tiles, cards and buttons, 8 for the live chip.
+   A theme sets only --base, --accent, --muted, the --display face, its scene and --scrim. */
 :root {
-  --base: #08090d;
+  --base: #16130f;
   --ink: #f3f1ec;
   --muted: #b9b6ae;
   --accent: #e3c795;
-  --glass: rgba(16, 18, 28, 0.42);
-  --glass-line: rgba(255, 255, 255, 0.12);
-  --card: rgba(16, 18, 28, 0.5);
-  --chip: rgba(255, 255, 255, 0.12);
-  --av-bg: linear-gradient(160deg, #c9bfae, #6e6658);
-  --av-rim: #fff6e4;
+  --focus: #f3f1ec;
+  --surface: color-mix(in srgb, var(--ink) 7%, transparent);
+  --surface-hi: color-mix(in srgb, var(--ink) 14%, transparent);
+  --ring: 0 0 0 4px var(--base), 0 0 0 8px var(--focus), 0 24px 48px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -45,29 +45,8 @@ ul {
   transform-origin: 0 0;
 }
 
-.top {
-  position: absolute;
-  left: 96px;
-  right: 96px;
-  top: 44px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.hello {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-
-.room {
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--muted);
-  line-height: 1.3;
-  margin-top: 2px;
+[hidden] {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -251,137 +251,72 @@
   }
 }
 
-/* The greeting avatar breathes and tips its head. */
-.avatar svg {
-  transform-origin: 50% 90%;
-  animation: avatar-idle 7s ease-in-out infinite;
+/* Pet photos in Careena and The Crew breathe, just enough to read as alive. */
+.fx-photo {
+  position: absolute;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+  transform-origin: 50% 100%;
+  animation: breathe 4.6s ease-in-out infinite;
 }
 
-@keyframes avatar-idle {
-  0%,
-  100% {
-    transform: none;
-  }
+.fx-photo.slow {
+  animation-duration: 6.2s;
+}
+
+@keyframes breathe {
   50% {
-    transform: translateY(-2px) rotate(-3deg);
+    transform: scale(1.012, 1.018);
   }
 }
 
-/* Pet cameos along the bottom of the screen, one every minute or so on a shared three-minute
-   loop: Kaia sprints across, Melo chases his ball back the other way, Kabuki peeks in from the
-   right, judges, and leaves. Rare enough to stay funny. */
-.zoomies {
+/* Pet cameos: on a shared three-minute loop, one pet about every minute rises from the bottom edge,
+   looks around, and sinks back. Melo bottom-left, Kaia bottom-right, Kabuki from the right edge. */
+.popup {
   position: absolute;
-  left: -260px;
-  top: 952px;
-  width: 200px;
-  height: 167px;
+  top: 1080px;
+  height: 260px;
   pointer-events: none;
   z-index: 5;
-  animation: zoomies 180s linear -150s infinite;
+  filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.45));
+  animation: popup 180s ease-in-out infinite;
 }
 
-.zoomies svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.popup-melo {
+  left: 140px;
+  animation-delay: -150s;
 }
 
-.fetch-ball,
-.fetch-melo,
-.peek {
-  position: absolute;
-  pointer-events: none;
-  z-index: 5;
+.popup-kaia {
+  left: 1520px;
+  height: 230px;
+  animation-delay: -90s;
 }
 
-:is(.fetch-ball, .fetch-melo, .peek) svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.popup-kabuki {
+  left: 1720px;
+  height: 240px;
+  animation-delay: -30s;
 }
 
-.fetch-ball {
-  left: 1960px;
-  top: 1030px;
-  width: 44px;
-  height: 44px;
-  animation: fetch-ball 180s linear -90s infinite;
-}
-
-.fetch-melo {
-  left: 1960px;
-  top: 920px;
-  width: 170px;
-  height: 170px;
-  animation: fetch-melo 180s linear -90s infinite;
-}
-
-.peek {
-  left: 1920px;
-  top: 880px;
-  width: 190px;
-  height: 190px;
-  animation: peek 180s ease-in-out -30s infinite;
-}
-
-.theme-game-day :is(.zoomies, .fetch-ball, .fetch-melo, .peek) {
+.theme-game-day .popup {
   display: none;
 }
 
-/* 1% of the loop is 1.8s. The ball crosses in ~6.5s; Melo trots after it a second later, bobbing. */
-@keyframes fetch-ball {
+/* 1% of the loop is 1.8s: up in ~1s, a 4s look with a small tilt, down in ~1s. */
+@keyframes popup {
   0%,
-  95.8% {
+  95.5%,
+  100% {
     transform: none;
   }
-  99.4%,
-  100% {
-    transform: translateX(-2100px) rotate(-1440deg);
+  96.1%,
+  98.4% {
+    transform: translateY(-190px);
   }
-}
-
-@keyframes fetch-melo {
-  0%,
-  96.4% {
-    transform: none;
+  97.2% {
+    transform: translateY(-196px) rotate(-3deg);
   }
-  96.91% {
-    transform: translate(-314px, -12px);
-  }
-  97.43% {
-    transform: translate(-629px, 0px);
-  }
-  97.94% {
-    transform: translate(-943px, -12px);
-  }
-  98.46% {
-    transform: translate(-1257px, 0px);
-  }
-  98.97% {
-    transform: translate(-1571px, -12px);
-  }
-  99.49% {
-    transform: translate(-1886px, 0px);
-  }
-  100% {
-    transform: translateX(-2200px);
-  }
-}
-
-@keyframes peek {
-  0%,
-  95% {
-    transform: none;
-  }
-  96.5%,
-  98.5% {
-    transform: translateX(-150px);
-  }
-  97.5% {
-    transform: translateX(-150px) rotate(-6deg);
-  }
-  100% {
+  99% {
     transform: none;
   }
 }

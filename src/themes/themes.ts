@@ -4,99 +4,92 @@ import type { PetName } from "../top/pets";
 
 export interface Theme {
   name: string;
-  // Extra Google Fonts families for the display face, appended to Inter.
+  // Extra Google Fonts families for the display face, appended to Barlow.
   fonts: string;
+  // Only --base, --muted, --accent, the --display face, --scene-y and --scrim. Components never change shape.
   vars: string;
-  // Avatar rotation; empty when the pets are already in the scene.
+  // Whose quips take a turn in the headline, in order.
   pets: PetName[];
   logos: LogoVariant;
   // Pinned teams (league-team) whose game leads the headline rotation; empty means whichever is most current.
   lead: string[];
+  // A photo in public/scenes/<slug>.jpg replaces the drawn plate and its effects.
+  photo: boolean;
 }
 
-const DARK =
-  "--ink:#F3F1EC;--glass:rgba(16,18,28,.42);--glass-line:rgba(255,255,255,.12);--card:rgba(16,18,28,.5);--chip:rgba(255,255,255,.12);";
-
-// Ported from the approved mockups (xom-research/tv-launcher/mockups/gen.py).
+// Ported from the approved mockups (xom-research/tv-launcher/mockups/gen.py). The bottom half of the
+// screen is the base colour, so each base is saturated enough to tell the themes apart once the scene fades.
 export const THEMES: Record<ThemeSlug, Theme> = {
   "queen-city": {
     name: "Queen City",
     fonts: "&family=Big+Shoulders+Display:wght@800",
-    vars:
-      DARK +
-      "--scene-y:-40px;--base:#08090D;--muted:#B9B6AE;--accent:#E3C795;--display:'Big Shoulders Display',sans-serif;--display-w:800;--display-ls:0;--display-tt:uppercase;--av-bg:linear-gradient(160deg,#C9BFAE,#6E6658);--av-rim:#FFF6E4",
+    vars: "--scene-y:-40px;--base:#17140F;--muted:#C2B9A8;--accent:#E3C795;--display:'Big Shoulders Display',sans-serif;--display-w:800;--display-ls:0;--display-tt:uppercase",
     pets: ["kabuki", "melo", "kaia"],
     logos: "500-dark",
+    photo: true,
     lead: [],
   },
   "tobacco-road": {
     name: "Tobacco Road",
     fonts: "&family=Graduate",
-    vars:
-      DARK +
-      "--scene-y:-80px;--base:#0A1626;--muted:#AFC3D6;--accent:#8EC1E6;--display:Graduate,serif;--display-w:400;--display-ls:.01em;--display-tt:uppercase;--av-bg:linear-gradient(160deg,#BFD9EE,#6E9EC6);--av-rim:#FFFFFF",
+    vars: "--scene-y:-10px;--base:#0B1B33;--muted:#AFC3D6;--accent:#8EC1E6;--display:Graduate,serif;--display-w:400;--display-ls:.01em;--display-tt:uppercase",
     pets: ["melo", "kaia", "kabuki"],
     logos: "500-dark",
+    photo: true,
     lead: ["cbb-153", "cfb-153"],
   },
   "purple-reign": {
     name: "Purple Reign",
     fonts: "&family=Teko:wght@600",
-    vars:
-      DARK +
-      "--scene-y:-40px;--f1:50%;--f2:72%;--base:#0B0716;--muted:#B9AED6;--accent:#D4AF4F;--display:Teko,sans-serif;--display-w:600;--display-ls:.01em;--display-tt:uppercase;--av-bg:linear-gradient(160deg,#5D3FA0,#2A1A52);--av-rim:#F5D98C",
+    vars: "--scene-y:0px;--base:#1A0F33;--muted:#BCB1DA;--accent:#D4AF4F;--display:Teko,sans-serif;--display-w:600;--display-ls:.01em;--display-tt:uppercase",
     pets: ["kaia", "melo", "kabuki"],
     logos: "500-dark",
+    photo: true,
     lead: ["nfl-bal"],
   },
   "buzz-city": {
     name: "Buzz City",
     fonts: "&family=Chakra+Petch:ital,wght@1,700",
-    vars:
-      DARK +
-      "--scene-y:-40px;--base:#0A0818;--muted:#B5B3D6;--accent:#3FD3D0;--display:'Chakra Petch',sans-serif;--display-style:italic;--display-w:700;--display-ls:-.01em;--display-tt:uppercase;--av-bg:linear-gradient(160deg,#2CB9B8,#3C2A7A);--av-rim:#BFFFFA",
+    vars: "--scene-y:0px;--base:#05252B;--muted:#A9CDD0;--accent:#3FD3D0;--display:'Chakra Petch',sans-serif;--display-style:italic;--display-w:700;--display-ls:-.01em;--display-tt:uppercase",
     pets: ["kabuki", "kaia", "melo"],
     logos: "500-dark",
+    photo: false,
     lead: ["nba-cha"],
   },
   "camden-yards": {
     name: "Camden Yards",
-    fonts: "&family=Yellowtail&family=Barlow+Condensed:wght@700",
-    vars:
-      DARK +
-      "--scene-y:-90px;--base:#110B0A;--muted:#D9C2AE;--accent:#F2853A;--display:Yellowtail,cursive;--display-w:400;--display-ls:0;--display-tt:none;--av-bg:linear-gradient(160deg,#F6C07E,#C8623A);--av-rim:#FFF1D2",
+    fonts: "&family=Yellowtail",
+    vars: "--scene-y:-90px;--base:#0C1E15;--muted:#C9D6C4;--accent:#F2853A;--display:Yellowtail,cursive;--display-w:400;--display-ls:0;--display-tt:none",
     pets: ["melo", "kabuki", "kaia"],
     logos: "500-dark",
+    photo: true,
     lead: ["mlb-bal"],
   },
   careena: {
     name: "Careena",
     fonts: "&family=Shrikhand",
-    vars:
-      DARK +
-      "--f1:68%;--f2:86%;--base:#24111B;--muted:#E6C3CC;--accent:#F4A7B9;--display:Shrikhand,cursive;--display-w:400;--display-ls:0;--display-tt:none;--glass:rgba(48,20,34,.42);--card:rgba(48,20,34,.5)",
-    pets: [],
+    vars: "--base:#2B1222;--muted:#E6C3CC;--accent:#F4A7B9;--display:Shrikhand,cursive;--display-w:400;--display-ls:0;--display-tt:none",
+    pets: ["melo", "kaia", "kabuki"],
     logos: "500-dark",
+    photo: false,
     lead: [],
   },
   "the-crew": {
     name: "The Crew",
     fonts: "&family=Bricolage+Grotesque:opsz,wght@12..96,800",
-    vars:
-      DARK +
-      "--f1:70%;--f2:88%;--base:#140D08;--muted:#E2C6A6;--accent:#F6B65E;--display:'Bricolage Grotesque',sans-serif;--display-w:800;--display-ls:-.02em;--display-tt:none;--glass:rgba(32,20,12,.4);--card:rgba(32,20,12,.5)",
-    pets: [],
+    vars: "--base:#1F130A;--muted:#E2C6A6;--accent:#F6B65E;--display:'Bricolage Grotesque',sans-serif;--display-w:800;--display-ls:-.02em;--display-tt:none",
+    pets: ["kaia", "kabuki", "melo"],
     logos: "500-dark",
+    photo: false,
     lead: [],
   },
   "game-day": {
     name: "Game Day",
     fonts: "&family=Barlow+Condensed:wght@700",
-    vars:
-      DARK +
-      "--base:#060A14;--muted:#A9B6CC;--accent:#8EC1E6;--display:'Barlow Condensed',sans-serif;--display-w:700;--display-ls:0;--display-tt:uppercase;--scrim:0%;--av-bg:linear-gradient(160deg,#BFD9EE,#6E9EC6);--av-rim:#FFFFFF",
-    pets: ["kaia", "melo"],
+    vars: "--base:#060A14;--muted:#A9B6CC;--accent:#8EC1E6;--display:'Barlow Condensed',sans-serif;--display-w:700;--display-ls:0;--display-tt:uppercase",
+    pets: [],
     logos: "500-dark",
+    photo: false,
     lead: [],
   },
 };

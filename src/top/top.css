@@ -1,122 +1,51 @@
-.greet {
+/* Header band, y 60-108: a quiet greeting on the left, the clock on the right. No containers. */
+.top {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 60px;
   display: flex;
-  gap: 20px;
+  justify-content: space-between;
   align-items: flex-start;
 }
 
-.avatar {
-  flex: none;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--av-bg);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--ink) 22%, transparent),
-    0 8px 24px rgba(4, 4, 10, 0.35);
+.hello {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
 }
 
-.avatar svg {
-  display: block;
-  width: 88px;
-  height: 88px;
-}
-
-.say {
-  position: relative;
-  display: inline-block;
-  margin-top: 10px;
+.room {
   font-size: 24px;
   font-weight: 500;
-  line-height: 1;
-  padding: 9px 16px 10px;
-  border-radius: 14px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-}
-
-.say::before {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 14px;
-  width: 12px;
-  height: 12px;
-  background: inherit;
-  border-left: 1px solid var(--glass-line);
-  border-bottom: 1px solid var(--glass-line);
-  transform: rotate(45deg);
-  backdrop-filter: none;
-}
-
-.say:empty,
-.no-pet .avatar,
-.no-pet .say {
-  display: none;
-}
-
-.swap {
-  animation: pet-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.say.swap {
-  transform-origin: 0 50%;
-}
-
-@keyframes pet-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.96);
-  }
+  line-height: 30px;
+  color: var(--muted);
 }
 
 .status {
   display: flex;
-  align-items: center;
-  gap: 22px;
-  height: 64px;
-  padding: 0 28px;
-  border-radius: 32px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  font-size: 26px;
+  align-items: baseline;
+  font-size: 24px;
   font-weight: 500;
+  color: var(--muted);
   white-space: nowrap;
 }
 
-.status .wx {
-  width: 26px;
-  height: 26px;
-  color: var(--accent);
-}
-
-.status b {
-  font-weight: 600;
-}
-
 .status .clock {
-  font-size: 30px;
+  font-size: 36px;
   font-weight: 600;
+  line-height: 40px;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
 }
 
-.vr {
-  width: 1px;
-  height: 28px;
-  background: var(--glass-line);
+.when {
+  margin-left: 12px;
 }
 
-.cluster {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-[hidden] {
-  display: none !important;
+.status .wx {
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  vertical-align: -3px;
 }

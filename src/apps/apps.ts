@@ -14,7 +14,7 @@ const GRID =
   `</svg>`;
 
 export const APPS: Record<AppKey, { name: string; art: string }> = {
-  yttv: { name: "YouTube TV", art: `${YT_PLAY}<span class="wt dark">YouTube TV</span>` },
+  yttv: { name: "YouTube TV", art: `${YT_PLAY}<span class="wt">YouTube TV</span>` },
   appletv: { name: "Apple TV", art: mark("appletv", "#F5F5F7", "w-apple") },
   netflix: { name: "Netflix", art: mark("netflix", "#E50914", "w-netflix") },
   hulu: { name: "Hulu", art: mark("hulu", "#0B0C0F", "w-hulu") },

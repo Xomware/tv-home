@@ -1,25 +1,54 @@
+/* "My Teams" caption at y 772, with the teams that have no game on the same line. */
 .section {
   position: absolute;
   left: 96px;
-  top: 762px;
-  font-size: 26px;
+  right: 96px;
+  top: 772px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 24px;
+  line-height: 30px;
   font-weight: 600;
-  opacity: 0.92;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
+.section h2 {
+  font: inherit;
+}
+
+.quiet {
+  display: flex;
+  gap: 32px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Three columns until there are more games than that. */
 .cards {
   position: absolute;
   left: 96px;
   right: 96px;
-  top: 806px;
+  top: 816px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+}
+
+.cards:has(> :nth-child(4)) {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cards:has(> :nth-child(5)) {
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .cards-empty {
   grid-column: 1 / -1;
-  font-size: 26px;
+  font-size: 28px;
   color: var(--muted);
   padding-top: 24px;
 }
@@ -27,44 +56,24 @@
 .card {
   position: relative;
   display: block;
-  height: 150px;
-  padding: 16px 22px 0 28px;
-  border-radius: 18px;
-  overflow: hidden;
+  height: 144px;
+  padding: 18px 24px 0;
+  border: 0;
+  border-radius: 12px;
   text-align: left;
   font: inherit;
   color: var(--ink);
-  background: var(--card);
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  background: var(--surface);
   outline: none;
   cursor: pointer;
-  transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.25s;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 6px;
-  background: var(--ac);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .card:focus {
-  transform: translateY(-6px) scale(1.04);
-  box-shadow:
-    0 24px 48px rgba(3, 3, 8, 0.5),
-    0 0 0 3px var(--ink);
+  transform: scale(1.04);
+  background: var(--surface-hi);
+  box-shadow: var(--ring);
   z-index: 2;
-}
-
-.card:active {
-  transform: translateY(-2px) scale(1.02);
 }
 
 .card-head {
@@ -72,32 +81,32 @@
   justify-content: space-between;
   align-items: center;
   height: 32px;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 
 .lg {
   font-size: 24px;
   font-weight: 600;
   color: var(--muted);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
   font-size: 24px;
-  font-weight: 600;
-  background: var(--chip);
-  color: var(--ink);
+  font-weight: 500;
+  color: var(--muted);
   line-height: 1;
   white-space: nowrap;
 }
 
 .chip.live {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-weight: 600;
   background: #d7263d;
   color: #fff7f5;
 }
@@ -113,8 +122,8 @@
 .r {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 46px;
+  gap: 16px;
+  height: 40px;
 }
 
 .r .ab {
@@ -128,16 +137,9 @@
   color: var(--ink);
 }
 
-.r .ab.big {
-  font-size: 34px;
-  color: var(--ink);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
 .r .sc {
   margin-left: auto;
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -149,13 +151,6 @@
   font-weight: 500;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-
-.r.sub {
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--muted);
-  height: 38px;
 }
 
 .lo {
@@ -195,27 +190,23 @@
   object-fit: contain;
 }
 
+/* Ticker: a bare line of text at y 984-1020. */
 .rail {
   position: absolute;
   left: 96px;
   right: 96px;
-  top: 982px;
-  height: 60px;
+  top: 984px;
+  height: 36px;
   display: flex;
   align-items: center;
-  border-radius: 16px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
 }
 
 .ticker {
   flex: 1;
   overflow: hidden;
   height: 100%;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 90%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 3%, #000 90%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent);
 }
 
 .track {
@@ -230,8 +221,8 @@
   align-items: center;
   height: 100%;
   padding-left: 24px;
-  gap: 30px;
-  padding-right: 6px;
+  gap: 32px;
+  padding-right: 8px;
   white-space: nowrap;
 }
 
@@ -242,17 +233,16 @@
 }
 
 .ticker-empty {
-  padding-left: 24px;
-  line-height: 58px;
+  line-height: 36px;
   font-size: 24px;
   color: var(--muted);
 }
 
 .tl {
   font-size: 24px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.08em;
 }
 
 .tg {
@@ -269,7 +259,7 @@
 .tg .n {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  margin-right: 10px;
+  margin-right: 8px;
 }
 
 .tg .n:empty {
@@ -292,4 +282,17 @@
 .tg.in em .dot {
   width: 8px;
   height: 8px;
+}
+
+/* The 0 hint shows for a few seconds after boot and after a theme change, then gets out of the way. */
+.keys {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 32px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
 }

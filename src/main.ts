@@ -3,7 +3,6 @@ import "./apps/apps.css";
 import "./scores/scores.css";
 import "./top/top.css";
 import "./themes/themes.css";
-import "./themes/identity.css";
 import "./ambience/ambience.css";
 import "./ambience/motion.css";
 import pets from "./art/pets.svg?raw";
@@ -18,12 +17,12 @@ import { platform } from "./platform/platform";
 import { EXTRAS_MS, type Extras, loadExtras } from "./scores/extras";
 import { loadScores, type Ticker } from "./scores/feed";
 import { type Card, refreshMs } from "./scores/games";
-import { teamCards, ticker } from "./scores/view";
+import { quietTeams, teamCards, ticker } from "./scores/view";
 import { board, scored, takeoverCard } from "./themes/board";
 import { heroHtml, heroPanels, PANEL_MS, panelAt } from "./themes/hero";
 import { picker, savedTheme, saveTheme, step, themeForDigit, THEMES } from "./themes/themes";
-import type { PetContext } from "./top/pets";
-import { showPets, startClock, startWeather, topBar } from "./top/top";
+import { type PetContext, petAt } from "./top/pets";
+import { startClock, startWeather, topBar } from "./top/top";
 import type { Weather } from "./top/weather";
 
 const stage = document.querySelector("#stage") as HTMLElement;
@@ -41,21 +40,19 @@ fit();
 
 document.body.insertAdjacentHTML("afterbegin", pets);
 stage.innerHTML =
-  `<div class="scene" aria-hidden="true"><div class="art"></div><div class="fx"></div>${ambienceLayers()}</div>` +
-  ambienceTop() +
-  `<div class="grain" aria-hidden="true"></div>` +
+  `<div class="scene" aria-hidden="true"><div class="backdrop"><div class="art"></div><div class="fx"></div>` +
+  `${ambienceLayers()}</div>${ambienceTop()}</div>` +
   topBar(tv) +
   `<section class="hero" aria-label="Featured"></section><div class="takeover-slot"></div>` +
   appRow(tv.apps) +
-  `<h2 class="section">My Teams</h2>` +
+  `<div class="section"><h2>My Teams</h2><p class="quiet"></p></div>` +
   `<section class="cards" data-row aria-label="My teams"><p class="cards-empty">Loading scores</p></section>` +
   `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
-  `<div class="keys"><kbd>0</kbd><span class="keys-label">Themes</span></div></footer>` +
+  `<div class="keys" hidden><kbd>0</kbd><span class="keys-label">Themes</span></div></footer>` +
   `<div class="picker-slot"></div><div class="all-apps-slot"></div><p class="toast" role="status"></p>` +
-  `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>` +
-  `<i class="fetch-ball" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ball" width="40" height="40"/></svg></i>` +
-  `<i class="fetch-melo" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#melo-tilt" width="200" height="200"/></svg></i>` +
-  `<i class="peek" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#kabuki" width="200" height="200"/></svg></i>`;
+  `<img class="popup popup-melo pet-photo" src="pets/melo-happy.webp" alt="">` +
+  `<img class="popup popup-kaia pet-photo" src="pets/kaia-yell.webp" alt="">` +
+  `<img class="popup popup-kabuki pet-photo" src="pets/kabuki-chair.webp" alt="">`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
 
@@ -94,11 +91,11 @@ async function applyTheme(slug: ThemeSlug) {
   document.body.style.cssText = t.vars;
   document.body.className = `theme-${slug}${slug === "game-day" ? " takeover" : ""}`;
   fonts.href = `https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800${t.fonts}&display=swap`;
-  showPets(stage, t.pets, petContext);
   const [svg, moving] = await Promise.all([scenes[`./art/scenes/${slug}.svg`]?.(), fx[`./art/fx/${slug}.html`]?.()]);
   if (state.shown !== slug) return;
-  if (svg) $(".art").innerHTML = svg;
-  $(".fx").innerHTML = moving ?? "";
+  $(".scene").classList.toggle("photo", t.photo);
+  $(".art").innerHTML = t.photo ? `<img class="plate" src="scenes/${slug}.jpg" alt="">` : (svg ?? "");
+  $(".fx").innerHTML = t.photo ? "" : (moving ?? "");
 }
 
 function petContext(): PetContext {
@@ -143,7 +140,14 @@ function render() {
       : heroHtml(
           panelAt(
             heroPanels(
-              { cards: state.cards, weather: state.weather, extras: state.extras, logos: t.logos, now },
+              {
+                cards: state.cards,
+                weather: state.weather,
+                extras: state.extras,
+                logos: t.logos,
+                now,
+                quip: t.pets.length ? petAt(now, t.pets, petContext()) : undefined,
+              },
               t.lead,
             ),
             now,
@@ -156,6 +160,9 @@ function render() {
   swap($(".takeover-slot"), live ? board(live, flash) : "");
   if (state.loaded) {
     swap($(".cards"), teamCards(state.cards, now, t.logos));
+    $(".quiet").innerHTML = quietTeams(state.cards, now)
+      .map((q) => `<span>${q}</span>`)
+      .join("");
     swap($(".ticker"), ticker(state.tickers, now, t.logos));
   }
 
@@ -180,14 +187,20 @@ async function refreshExtras() {
   setTimeout(refreshExtras, EXTRAS_MS);
 }
 
-let labelTimer = 0;
+// A permanent key hint reads as a dev build, so "0 Themes" only shows for a moment.
+let hintTimer = 0;
+function hint(label: string, ms: number) {
+  const keys = $(".keys");
+  $(".keys-label").textContent = label;
+  keys.hidden = false;
+  clearTimeout(hintTimer);
+  hintTimer = window.setTimeout(() => (keys.hidden = true), ms);
+}
+
 function setTheme(slug: ThemeSlug) {
   state.theme = slug;
   saveTheme(localStorage, tv.id, slug);
-  const label = $(".keys-label");
-  label.textContent = THEMES[slug].name;
-  clearTimeout(labelTimer);
-  labelTimer = window.setTimeout(() => (label.textContent = "Themes"), 3000);
+  hint(THEMES[slug].name, 3000);
   render();
 }
 
@@ -199,6 +212,8 @@ stage.addEventListener(
     const box = e.target.parentElement;
     // An app icon that won't load leaves a name-only tile.
     if (box?.classList.contains("app-icon")) box.remove();
+    // Pet photos stay out of the public repo, so a build without them just drops the image.
+    else if (e.target.classList.contains("pet-photo")) e.target.remove();
     else if (box?.classList.contains("lo")) e.target.remove();
   },
   true,
@@ -312,6 +327,7 @@ addEventListener("keydown", (e) => {
 });
 
 render();
+hint("Themes", 8000);
 setInterval(() => ambience(Date.now()), 60_000);
 setInterval(render, PANEL_MS);
 focusFirst(stage);

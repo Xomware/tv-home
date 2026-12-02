@@ -1,7 +1,7 @@
 import { esc } from "../html";
 import type { Game, Side } from "./espn";
 import type { Ticker } from "./feed";
-import { type Card, daysUntil, statusText } from "./games";
+import { type Card, daysUntil, orderCards, statusText } from "./games";
 import { LEAGUES } from "./leagues";
 
 // ESPN serves light-ground logos under 500/ and dark-ground ones under 500-dark/.
@@ -29,59 +29,47 @@ function scoreRows(g: Game, v: LogoVariant): string {
     .map((s) => {
       if (g.state === "pre") {
         const rec = s.record ? `<span class="rec">${esc(s.record)}</span>` : "";
-        return `<span class="r">${sideLogo(s, 44, v)}<span class="ab">${esc(s.abbr)}</span>${rec}</span>`;
+        return `<span class="r">${sideLogo(s, 32, v)}<span class="ab">${esc(s.abbr)}</span>${rec}</span>`;
       }
       const lead = (s === g.away ? a > h : h > a) ? " lead" : "";
       return (
-        `<span class="r${lead}">${sideLogo(s, 44, v)}<span class="ab">${esc(s.abbr)}</span>` +
+        `<span class="r${lead}">${sideLogo(s, 32, v)}<span class="ab">${esc(s.abbr)}</span>` +
         `<span class="sc">${esc(s.score)}</span></span>`
       );
     })
     .join("");
 }
 
-function cardBody(c: Card, now: number, v: LogoVariant): { chip: string; body: string; label: string } {
-  const league = LEAGUES[c.team.league];
-  const own = logo(
-    `https://a.espncdn.com/i/teamlogos/${league.logos}/500/${c.team.team}.png`,
-    c.team.abbr,
-    c.team.accent,
-    44,
-    v,
-  );
-  if (c.game) {
-    const g = c.game;
-    const status = statusText(g, league, now);
-    const teams = [g.away, g.home].map((s) => `${s.name} ${g.state === "pre" ? "" : s.score}`.trim()).join(", ");
-    return { chip: chip(status, g.state === "in"), body: scoreRows(g, v), label: `${teams}, ${status}` };
-  }
-  if (c.unavailable) {
-    const body = `<span class="r">${own}<span class="ab">${c.team.abbr}</span></span><span class="r sub">Scores unavailable</span>`;
-    return { chip: "", body, label: "scores unavailable" };
-  }
-  if (c.opener) {
-    const days = daysUntil(c.opener, now);
-    const body =
-      `<span class="r">${own}<span class="ab big">${days}</span><span class="ab">${days === 1 ? "day" : "days"}</span></span>` +
-      `<span class="r sub">until ${league.opener}</span>`;
-    return { chip: chip("Offseason"), body, label: `${days} days until ${league.opener}` };
-  }
-  const body = `<span class="r">${own}<span class="ab">${c.team.abbr}</span></span><span class="r sub">No games scheduled</span>`;
-  return { chip: chip("Offseason"), body, label: "offseason, no games scheduled" };
-}
-
+// Only teams with a game get a card, live first.
 export function teamCards(cards: Card[], now: number, v: LogoVariant): string {
-  return cards
+  const playing = orderCards(cards.filter((c) => c.game));
+  if (!playing.length) return `<p class="cards-empty">No games this week</p>`;
+  return playing
     .map((c) => {
-      const { chip, body, label } = cardBody(c, now, v);
+      const g = c.game as Game;
       const name = LEAGUES[c.team.league].card;
+      const status = statusText(g, LEAGUES[c.team.league], now);
+      const teams = [g.away, g.home].map((s) => `${s.name} ${g.state === "pre" ? "" : s.score}`.trim()).join(", ");
       return (
         `<button type="button" class="card" data-focus data-key="${c.team.league}-${c.team.team}" data-app="${c.team.app}" ` +
-        `style="--ac:${c.team.accent}" aria-label="${esc(`${name} ${c.team.abbr}: ${label}`)}">` +
-        `<span class="card-head"><span class="lg">${name}</span>${chip}</span>${body}</button>`
+        `aria-label="${esc(`${name} ${c.team.abbr}: ${teams}, ${status}`)}">` +
+        `<span class="card-head"><span class="lg">${name}</span>${chip(status, g.state === "in")}</span>${scoreRows(g, v)}</button>`
       );
     })
     .join("");
+}
+
+// Teams with nothing to show share one muted line beside the section heading.
+export function quietTeams(cards: Card[], now: number): string[] {
+  return cards
+    .filter((c) => !c.game)
+    .map((c) => {
+      const league = LEAGUES[c.team.league];
+      if (c.unavailable) return `${league.card} · Scores unavailable`;
+      if (!c.opener) return `${league.card} · No games scheduled`;
+      const days = daysUntil(c.opener, now);
+      return `${league.card} · ${days} ${days === 1 ? "day" : "days"} to ${league.opener}`;
+    });
 }
 
 function tickerItems(tickers: Ticker[], now: number, v: LogoVariant): string {

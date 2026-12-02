@@ -5,6 +5,7 @@ import type { Entry, Extras } from "../scores/extras";
 import { type Card, daysUntil, orderCards, statusText } from "../scores/games";
 import { LEAGUES } from "../scores/leagues";
 import { logo, type LogoVariant } from "../scores/view";
+import type { PetName } from "../top/pets";
 import { describe, skyIcon, type Weather } from "../top/weather";
 
 export interface HeroContext {
@@ -13,6 +14,7 @@ export interface HeroContext {
   extras?: Extras;
   logos: LogoVariant;
   now: number;
+  quip?: { pet: PetName; line: string };
 }
 
 export interface HeroText {
@@ -21,6 +23,8 @@ export interface HeroText {
   meta: string[];
   // Pre-built markup under the title, such as the forecast row.
   strip?: string;
+  // Set the title at the smaller hero size regardless of length.
+  long?: boolean;
 }
 
 const fmt = (t: number, o: Intl.DateTimeFormatOptions) =>
@@ -68,6 +72,11 @@ export function forecastHero({ weather: w }: HeroContext): HeroText | undefined 
     (d) => `<li><b>${dayName(d.date)}</b>${skyIcon(d.code)}<span>${d.high}&deg;<i>${d.low}&deg;</i></span></li>`,
   );
   return { eyebrow: "Charlotte this week", title, meta: [], strip: `<ol class="week">${days.join("")}</ol>` };
+}
+
+export function quipHero({ quip }: HeroContext): HeroText | undefined {
+  if (!quip) return undefined;
+  return { eyebrow: quip.pet, title: quip.line, meta: [], long: true };
 }
 
 const keyOf = (c: Card) => `${c.team.league}-${c.team.team}`;
@@ -157,8 +166,8 @@ const interleave = <T>(a: T[], b: T[]): T[] =>
     .flat()
     .filter(defined);
 
-// The theme's own teams lead (all of them when it names none), then the forecast, then the other
-// teams alternating with news, polls and standings.
+// The theme's own teams lead (all of them when it names none), then a pet, then the forecast, then
+// the other teams alternating with news, polls and standings.
 export function heroPanels(ctx: HeroContext, lead: string[]): HeroText[] {
   const all = ctx.cards.map(keyOf);
   const first = teamHero(ctx, lead.length ? lead : all);
@@ -167,7 +176,7 @@ export function heroPanels(ctx: HeroContext, lead: string[]): HeroText[] {
     .map((c) => teamHero(ctx, [keyOf(c)]));
   const teams = [first, ...rest].filter(defined);
   const [head, ...others] = teams.filter((p, i) => teams.findIndex((q) => q.title === p.title) === i);
-  const base = [head, forecastHero(ctx)].filter(defined);
+  const base = [head, quipHero(ctx), forecastHero(ctx)].filter(defined);
   const extras = [...pollHeroes(ctx), ...standingHeroes(ctx)];
   // panelAt shows the story slot once per full turn, so the turn count picks the team.
   const turn = Math.floor(ctx.now / (PANEL_MS * (base.length + others.length + extras.length + 1)));
@@ -183,7 +192,7 @@ export function heroHtml(h: HeroText | undefined): string {
   const meta = h.meta.map(esc).join("<i></i>");
   // Long matchup titles ("Arkansas at North Carolina") drop a size so they stay clear of the scene art.
   // A strip leaves room for one title line only, so those drop sooner.
-  const long = h.title.length > (h.strip ? 16 : 22) ? " long" : "";
+  const long = h.long || h.title.length > (h.strip ? 16 : 22) ? " long" : "";
   return (
     `<p class="eyebrow">${esc(h.eyebrow)}</p><h1 class="title${long}">${esc(h.title)}</h1>` +
     (meta ? `<p class="meta">${meta}</p>` : "") +

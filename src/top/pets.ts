@@ -2,9 +2,6 @@ import type { Ambience } from "../ambience/ambience";
 
 export type PetName = "melo" | "kaia" | "kabuki";
 
-// Head-and-shoulders crop of each 200x200 pet symbol for the round avatar.
-export const CROP: Record<PetName, string> = { melo: "34 14 140 140", kaia: "38 22 120 120", kabuki: "38 22 120 120" };
-
 export const ROTATE_MS = 30_000;
 
 export interface PetContext {
