@@ -85,6 +85,11 @@ const fonts = document.createElement("link");
 fonts.rel = "stylesheet";
 document.head.append(fonts);
 
+const plates = (slug: ThemeSlug, photo: "one" | "pair") =>
+  photo === "one"
+    ? `<img class="plate" src="scenes/${slug}.jpg" alt="">`
+    : `<img class="plate" src="scenes/${slug}-day.jpg" alt=""><img class="plate night" src="scenes/${slug}-night.jpg" alt="">`;
+
 async function applyTheme(slug: ThemeSlug) {
   const t = THEMES[slug];
   state.shown = slug;
@@ -93,8 +98,8 @@ async function applyTheme(slug: ThemeSlug) {
   fonts.href = `https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800${t.fonts}&display=swap`;
   const [svg, moving] = await Promise.all([scenes[`./art/scenes/${slug}.svg`]?.(), fx[`./art/fx/${slug}.html`]?.()]);
   if (state.shown !== slug) return;
-  $(".scene").classList.toggle("photo", t.photo);
-  $(".art").innerHTML = t.photo ? `<img class="plate" src="scenes/${slug}.jpg" alt="">` : (svg ?? "");
+  $(".scene").classList.toggle("photo", Boolean(t.photo));
+  $(".art").innerHTML = t.photo ? plates(slug, t.photo) : (svg ?? "");
   $(".fx").innerHTML = t.photo ? "" : (moving ?? "");
 }
 
