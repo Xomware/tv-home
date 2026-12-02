@@ -1,6 +1,6 @@
 import { parseNextEvent, parseOpener, parseScoreboard, type Game } from "./espn";
-import { type Card, order, orderCards, pickGame } from "./games";
-import { LEAGUES, PINNED, TICKERS, type LeagueKey } from "./leagues";
+import { type Card, DAY, dayKey, daysUntil, involves, order, orderCards, pickGame } from "./games";
+import { DAILY, LEAGUES, PINNED, TICKERS, type LeagueKey } from "./leagues";
 
 const BASE = "https://site.api.espn.com/apis/site/v2/sports";
 
@@ -16,10 +16,45 @@ export interface Scores {
   tickers: Ticker[];
 }
 
+// Today plus the next six days.
+const WEEK = 7;
+const UPCOMING = 6;
+
+// YYYYMMDD for each day of the week ahead in the TV's time zone, for the scoreboard's dates=.
+export function weekDates(now: number): string[] {
+  const today = Date.parse(`${dayKey(now)}T00:00Z`);
+  return Array.from({ length: WEEK }, (_, i) =>
+    new Date(today + i * DAY).toISOString().slice(0, 10).replaceAll("-", ""),
+  );
+}
+
+// The week board can be 30 minutes stale, so it only adds games that haven't started yet.
+// Anything live or final comes from the live board.
+export function withWeek(live: Game[], week: Game[], now: number): Game[] {
+  const ids = new Set(live.map((g) => g.id));
+  return [...live, ...week.filter((g) => g.state === "pre" && g.start > now && !ids.has(g.id))];
+}
+
+const pinned = (league: LeagueKey, g: Game) => PINNED.some((p) => p.league === league && involves(g, p.team));
+const rankSum = (g: Game) => (g.away.rank ?? 26) + (g.home.rank ?? 26);
+
+// Every game today shows. The rest of the week is capped so one league doesn't own the loop:
+// pinned teams first, then the best-ranked matchups, then the soonest, shown in date order.
+// Anything a week or more out (MLB's February spring training in December) is dropped.
+export function tickerGames(league: LeagueKey, all: Game[], now: number): Game[] {
+  const games = order(LEAGUES[league].top25 ? all.filter((g) => g.home.rank || g.away.rank) : all, now);
+  const later = (g: Game) => g.state === "pre" && daysUntil(g.start, now) > 0;
+  const week = games
+    .filter((g) => later(g) && daysUntil(g.start, now) < WEEK)
+    .sort((a, b) => Number(pinned(league, b)) - Number(pinned(league, a)) || rankSum(a) - rankSum(b))
+    .slice(0, UPCOMING)
+    .sort((a, b) => a.start - b.start);
+  return [...games.filter((g) => !later(g)), ...week];
+}
+
 export function buildTickers(boards: Boards, now: number): Ticker[] {
   return TICKERS.flatMap((league) => {
-    const all = boards[league] ?? [];
-    const games = order(LEAGUES[league].top25 ? all.filter((g) => g.home.rank || g.away.rank) : all, now);
+    const games = tickerGames(league, boards[league] ?? [], now);
     return games.length ? [{ league, games }] : [];
   });
 }
@@ -61,8 +96,24 @@ async function opener(team: (typeof PINNED)[number], now: number): Promise<numbe
   return at;
 }
 
+// ESPN answers a dates= range with a 400, so the week is one request per day. Without groups=,
+// a dated college basketball board is exactly the Top 25 games, a tenth the size of groups=50.
+let week: { at: number; boards: Boards } = { at: 0, boards: {} };
+
+async function loadWeek(now: number): Promise<Boards> {
+  if (now - week.at < 30 * 60_000) return week.boards;
+  const dates = weekDates(now);
+  const lists = await Promise.all(
+    DAILY.map((l) =>
+      Promise.all(dates.map((d) => settled(get(`${LEAGUES[l].path}/scoreboard?dates=${d}`).then(parseScoreboard)))),
+    ),
+  );
+  week = { at: now, boards: Object.fromEntries(DAILY.map((l, i) => [l, lists[i]?.flatMap((g) => g ?? [])])) };
+  return week.boards;
+}
+
 export async function loadScores(now: number): Promise<Scores> {
-  const [boardList, nexts] = await Promise.all([
+  const [boardList, nexts, weekBoards] = await Promise.all([
     Promise.all(
       TICKERS.map((l) =>
         settled(
@@ -71,6 +122,7 @@ export async function loadScores(now: number): Promise<Scores> {
       ),
     ),
     Promise.all(PINNED.map((p) => settled(get(`${LEAGUES[p.league].path}/teams/${p.team}`).then(parseNextEvent)))),
+    loadWeek(now),
   ]);
   const boards: Boards = Object.fromEntries(TICKERS.map((l, i) => [l, boardList[i] ?? undefined]));
   const cards = await Promise.all(
@@ -82,5 +134,7 @@ export async function loadScores(now: number): Promise<Scores> {
       return { ...card, opener: await opener(team, now) };
     }),
   );
-  return { cards: orderCards(cards), tickers: buildTickers(boards, now) };
+  // Cards stay on the live boards: next week's game would otherwise bump last night's final.
+  const merged = Object.fromEntries(TICKERS.map((l) => [l, withWeek(boards[l] ?? [], weekBoards[l] ?? [], now)]));
+  return { cards: orderCards(cards), tickers: buildTickers(merged, now) };
 }

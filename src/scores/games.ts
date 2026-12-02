@@ -2,12 +2,12 @@ import { TIME_ZONE } from "../config";
 import type { Game } from "./espn";
 import type { League, Pinned } from "./leagues";
 
-const dayKey = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(t);
+export const dayKey = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(t);
 const fmt = (t: number, o: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, ...o }).format(t);
 
 const HOUR = 3_600_000;
-const DAY = 24 * HOUR;
+export const DAY = 24 * HOUR;
 
 // A final stays up until 6 AM the morning after: shift "now" back six hours and compare days.
 export const fresh = (g: Game, now: number) => g.state !== "post" || dayKey(g.start) >= dayKey(now - 6 * HOUR);

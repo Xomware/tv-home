@@ -3,6 +3,7 @@ import "./apps/apps.css";
 import "./scores/scores.css";
 import "./top/top.css";
 import "./themes/themes.css";
+import "./themes/identity.css";
 import "./ambience/ambience.css";
 import "./ambience/motion.css";
 import pets from "./art/pets.svg?raw";
@@ -50,7 +51,10 @@ stage.innerHTML =
   `<footer class="rail"><div class="ticker" aria-label="League scores"></div>` +
   `<div class="keys"><kbd>0</kbd><span class="keys-label">Themes</span></div></footer>` +
   `<div class="picker-slot"></div><div class="all-apps-slot"></div><p class="toast" role="status"></p>` +
-  `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>`;
+  `<i class="zoomies" aria-hidden="true" style="--rim:#FFD8B0"><svg viewBox="0 0 240 200"><use href="#kaia-zoom" width="240" height="200"/></svg></i>` +
+  `<i class="fetch-ball" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#ball" width="40" height="40"/></svg></i>` +
+  `<i class="fetch-melo" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#melo-tilt" width="200" height="200"/></svg></i>` +
+  `<i class="peek" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#kabuki" width="200" height="200"/></svg></i>`;
 
 const $ = (sel: string) => stage.querySelector(sel) as HTMLElement;
 
