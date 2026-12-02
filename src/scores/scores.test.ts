@@ -13,7 +13,8 @@ import nbaBoard from "./__fixtures__/nba-scoreboard.json";
 import nbaTeam from "./__fixtures__/nba-team-cha.json";
 import nflBoard from "./__fixtures__/nfl-scoreboard.json";
 import nflTeam from "./__fixtures__/nfl-team-bal.json";
-import { parseNextEvent, parseOpener, parseScoreboard } from "./espn";
+import nflWeek13 from "./__fixtures__/nfl-week-13.json";
+import { nextWeekQuery, parseNextEvent, parseOpener, parseScoreboard } from "./espn";
 import { buildCard, buildTickers, tickerGames, weekDates, withWeek } from "./feed";
 import { boardClock, daysUntil, order, orderCards, refreshMs, statusText } from "./games";
 import { LEAGUES, PINNED } from "./leagues";
@@ -93,6 +94,16 @@ describe("ordering", () => {
 });
 
 describe("tickers", () => {
+  it("asks for the week after the one a football board shows", () => {
+    expect(nextWeekQuery(nflBoard)).toBe("seasontype=2&week=13");
+    expect(nextWeekQuery({ events: [] })).toBeUndefined();
+  });
+
+  it("keeps the NFL in the ticker between Monday night and the board flipping", () => {
+    const games = tickerGames("nfl", withWeek(parseScoreboard(nflBoard), parseScoreboard(nflWeek13), NOW), NOW);
+    expect(games.map((g) => `${g.away.abbr}@${g.home.abbr}`)).toEqual(["KC@LAR", "DET@ATL", "JAX@CHI"]);
+  });
+
   it("lists only leagues with current games and keeps college tickers to the top 25", () => {
     const nba = parseScoreboard(nbaBoard);
     const tickers = buildTickers(

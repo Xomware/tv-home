@@ -1,6 +1,6 @@
-import { parseNextEvent, parseOpener, parseScoreboard, type Game } from "./espn";
+import { nextWeekQuery, parseNextEvent, parseOpener, parseScoreboard, type Game } from "./espn";
 import { type Card, DAY, dayKey, daysUntil, involves, order, orderCards, pickGame } from "./games";
-import { DAILY, LEAGUES, PINNED, TICKERS, type LeagueKey } from "./leagues";
+import { DAILY, LEAGUES, PINNED, TICKERS, WEEKLY, type LeagueKey } from "./leagues";
 
 export const SITE = "https://site.api.espn.com/apis/site/v2/sports";
 
@@ -100,6 +100,13 @@ async function opener(team: (typeof PINNED)[number], now: number): Promise<numbe
 // a dated college basketball board is exactly the Top 25 games, a tenth the size of groups=50.
 let week: { at: number; boards: Boards } = { at: 0, boards: {} };
 
+async function nextWeek(l: LeagueKey): Promise<Game[]> {
+  const board = (q: string) =>
+    get(`${SITE}/${LEAGUES[l].path}/scoreboard?${[q, LEAGUES[l].board].filter(Boolean).join("&")}`);
+  const next = nextWeekQuery(await board(""));
+  return next ? parseScoreboard(await board(next)) : [];
+}
+
 async function loadWeek(now: number): Promise<Boards> {
   if (now - week.at < 30 * 60_000) return week.boards;
   const dates = weekDates(now);
@@ -110,7 +117,14 @@ async function loadWeek(now: number): Promise<Boards> {
       ),
     ),
   );
-  week = { at: now, boards: Object.fromEntries(DAILY.map((l, i) => [l, lists[i]?.flatMap((g) => g ?? [])])) };
+  const football = await Promise.all(WEEKLY.map((l) => settled(nextWeek(l))));
+  week = {
+    at: now,
+    boards: {
+      ...Object.fromEntries(DAILY.map((l, i) => [l, lists[i]?.flatMap((g) => g ?? [])])),
+      ...Object.fromEntries(WEEKLY.map((l, i) => [l, football[i] ?? []])),
+    },
+  };
   return week.boards;
 }
 

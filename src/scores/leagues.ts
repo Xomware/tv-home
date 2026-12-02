@@ -68,8 +68,11 @@ export const LEAGUES: Record<LeagueKey, League> = {
 
 export const TICKERS: LeagueKey[] = ["nfl", "nba", "mlb", "cfb", "cbb"];
 
-// These default scoreboards hold only today; the football ones already hold the whole week.
+// These default scoreboards hold only today.
 export const DAILY: LeagueKey[] = ["nba", "mlb", "cbb"];
+
+// Football boards hold one week and only flip to the next one mid-week, so the ticker also reads next week's.
+export const WEEKLY: LeagueKey[] = ["nfl", "cfb"];
 
 export interface Pinned {
   league: LeagueKey;

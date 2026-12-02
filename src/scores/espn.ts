@@ -108,6 +108,12 @@ function game(e: EspnEvent): Game {
   };
 }
 
+// The week after the one a football scoreboard is showing, as the query that fetches it.
+export function nextWeekQuery(json: unknown): string | undefined {
+  const { week, season } = json as { week?: { number: number }; season?: { type: number } };
+  return week && season ? `seasontype=${season.type}&week=${week.number + 1}` : undefined;
+}
+
 export function parseScoreboard(json: unknown): Game[] {
   return ((json as { events?: EspnEvent[] }).events ?? []).map(game);
 }
