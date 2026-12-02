@@ -1,0 +1,221 @@
+/* What makes each theme more than a palette: its own cards, tiles, ticker and heading.
+   Buzz City's hexagon tiles live in themes.css. */
+
+/* Queen City: uptown at night. Square edges, gold hairlines, nothing frosted. */
+.theme-queen-city :is(.card, .rail) {
+  border-radius: 4px;
+  background: rgba(10, 11, 16, 0.82);
+  border: 1px solid rgba(227, 199, 149, 0.35);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.theme-queen-city .card::before {
+  width: auto;
+  right: 0;
+  bottom: auto;
+  height: 4px;
+}
+
+.theme-queen-city .tile-in {
+  border-radius: 6px;
+}
+
+.theme-queen-city .section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 1728px;
+  color: var(--accent);
+}
+
+.theme-queen-city .section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(227, 199, 149, 0.6), transparent);
+}
+
+/* Tobacco Road: Carolina blue rail, argyle down the side of every card. */
+.theme-tobacco-road .card {
+  background: rgba(19, 41, 75, 0.88);
+  border-color: rgba(123, 175, 212, 0.4);
+}
+
+.theme-tobacco-road .card::before {
+  width: 22px;
+  background:
+    linear-gradient(135deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%) 0 0 / 22px 22px,
+    linear-gradient(45deg, transparent 46%, #13294b 47%, #13294b 53%, transparent 54%) 0 0 / 22px 22px,
+    conic-gradient(from 45deg, #7bafd4 25%, #a9cde6 0 50%, #7bafd4 0 75%, #a9cde6 0) 0 0 / 22px 22px;
+}
+
+.theme-tobacco-road .card {
+  padding-left: 44px;
+}
+
+.theme-tobacco-road .rail {
+  background: #7bafd4;
+  border: 0;
+  color: #13294b;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.theme-tobacco-road .rail :is(.tl, .keys, .keys-label, .tg em) {
+  color: #13294b;
+}
+
+.theme-tobacco-road .rail .keys {
+  border-left-color: rgba(19, 41, 75, 0.3);
+}
+
+.theme-tobacco-road .tile:focus .tile-in {
+  box-shadow:
+    0 28px 56px rgba(3, 3, 8, 0.6),
+    0 0 0 5px #7bafd4;
+}
+
+/* Purple Reign: Sunday in Baltimore. Chamfered corners, gold edges, yard lines on the rail. */
+.theme-purple-reign .fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 75% 100%, rgba(106, 79, 201, 0.55), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+.theme-purple-reign :is(.card, .tile-in) {
+  border-radius: 0;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+
+.theme-purple-reign .card {
+  background: linear-gradient(160deg, rgba(41, 26, 97, 0.92), rgba(16, 10, 40, 0.92));
+  border: 0;
+  border-bottom: 4px solid #d4af4f;
+}
+
+.theme-purple-reign .card::before {
+  background: #d4af4f;
+}
+
+.theme-purple-reign .sc {
+  font-family: Teko, sans-serif;
+  font-size: 44px;
+  font-weight: 600;
+}
+
+.theme-purple-reign .rail {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(255, 255, 255, 0.14) 118px 120px), rgba(10, 6, 24, 0.9);
+  border: 0;
+  border-top: 3px solid #d4af4f;
+}
+
+/* Buzz City: the honeycomb carries into the cards and rail. */
+.theme-buzz-city .card::before {
+  width: 10px;
+  background: linear-gradient(180deg, #3fd3d0, #6a4fc9);
+}
+
+/* Camden Yards: the hand-turned scoreboard. Green panels, white block numbers in slots. */
+.theme-camden-yards :is(.card, .rail) {
+  border-radius: 6px;
+  background: #123323;
+  border: 2px solid #2a5a40;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.theme-camden-yards .card::before {
+  background: #f2853a;
+}
+
+.theme-camden-yards .sc {
+  min-width: 56px;
+  padding: 0 8px;
+  text-align: center;
+  background: #0a1f15;
+  border: 1px solid #2a5a40;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  color: #fff;
+}
+
+.theme-camden-yards .lg,
+.theme-camden-yards .tl {
+  color: #f2853a;
+}
+
+.theme-camden-yards .tile-in {
+  border-radius: 8px;
+}
+
+.theme-camden-yards .tile:focus .tile-in {
+  box-shadow:
+    0 28px 56px rgba(3, 3, 8, 0.6),
+    0 0 0 5px #f2853a;
+}
+
+/* Careena: soft and round. Pillowy pink cards, a pill-shaped rail, tiles with a pink glow. */
+.theme-careena :is(.card, .tile-in) {
+  border-radius: 32px;
+}
+
+.theme-careena .card {
+  background: rgba(244, 167, 185, 0.14);
+  border: 2px solid rgba(244, 167, 185, 0.4);
+}
+
+.theme-careena .card::before {
+  left: 18px;
+  top: 20px;
+  bottom: auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.theme-careena .card-head .lg {
+  margin-left: 20px;
+}
+
+.theme-careena .rail {
+  border-radius: 999px;
+  background: rgba(244, 167, 185, 0.16);
+  border: 2px solid rgba(244, 167, 185, 0.4);
+}
+
+.theme-careena .tile:focus .tile-in {
+  box-shadow:
+    0 0 0 4px #f4a7b9,
+    0 0 48px rgba(244, 167, 185, 0.7);
+}
+
+/* The Crew: out on the deck. Cards and rail are boards. */
+.theme-the-crew :is(.card, .rail) {
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 50px),
+    linear-gradient(180deg, #4a2f1d, #3a2415);
+  border: 1px solid #6b4529;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.theme-the-crew .card::before {
+  width: 8px;
+}
+
+.theme-the-crew .tile-in {
+  border-radius: 14px;
+}
+
+.theme-the-crew .tile:focus .tile-in {
+  box-shadow:
+    0 28px 56px rgba(3, 3, 8, 0.6),
+    0 0 0 4px #f6b65e,
+    0 0 40px rgba(246, 182, 94, 0.5);
+}

@@ -61,7 +61,7 @@ export const THEMES: Record<ThemeSlug, Theme> = {
   },
   "camden-yards": {
     name: "Camden Yards",
-    fonts: "&family=Yellowtail",
+    fonts: "&family=Yellowtail&family=Barlow+Condensed:wght@700",
     vars:
       DARK +
       "--scene-y:-90px;--base:#110B0A;--muted:#D9C2AE;--accent:#F2853A;--display:Yellowtail,cursive;--display-w:400;--display-ls:0;--display-tt:none;--av-bg:linear-gradient(160deg,#F6C07E,#C8623A);--av-rim:#FFF1D2",
