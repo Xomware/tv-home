@@ -28,9 +28,9 @@ import { CYCLE, savedTheme, saveTheme, step, themeForDigit } from "./themes";
 const NOW = Date.parse("2026-12-01T20:20:00Z");
 const [, uncHoops, hornets, ravens, orioles] = PINNED;
 const cards = [
-  buildCard(uncHoops!, {}, parseNextEvent(cbbTeam)),
-  buildCard(ravens!, {}, parseNextEvent(nflTeam)),
-  { ...buildCard(orioles!, {}, parseNextEvent(mlbTeam)), opener: Date.parse("2027-03-25T20:10Z") },
+  buildCard(uncHoops!, {}, [parseNextEvent(cbbTeam)], NOW),
+  buildCard(ravens!, {}, [parseNextEvent(nflTeam)], NOW),
+  { ...buildCard(orioles!, {}, [parseNextEvent(mlbTeam)], NOW), opener: Date.parse("2027-03-25T20:10Z") },
 ];
 
 describe("theme selection", () => {

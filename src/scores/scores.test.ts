@@ -14,7 +14,8 @@ import nbaTeam from "./__fixtures__/nba-team-cha.json";
 import nflBoard from "./__fixtures__/nfl-scoreboard.json";
 import nflTeam from "./__fixtures__/nfl-team-bal.json";
 import nflWeek13 from "./__fixtures__/nfl-week-13.json";
-import { nextWeekQuery, parseNextEvent, parseOpener, parseScoreboard } from "./espn";
+import cfbScheduleUnc from "./__fixtures__/cfb-schedule-153.json";
+import { nextWeekQuery, parseLastResult, parseNextEvent, parseOpener, parseScoreboard, type Game } from "./espn";
 import { buildCard, buildTickers, tickerGames, weekDates, withWeek } from "./feed";
 import { boardClock, daysUntil, order, orderCards, refreshMs, statusText } from "./games";
 import { LEAGUES, PINNED } from "./leagues";
@@ -169,38 +170,64 @@ describe("pinned cards", () => {
   const boards = { nfl: parseScoreboard(nflBoard), nba: parseScoreboard(nbaBoard), cfb: parseScoreboard(cfbBoard) };
 
   it("keeps a team's latest final when nothing newer is scheduled", () => {
-    expect(buildCard(ravens, boards, parseNextEvent(nflTeam)).game?.detail).toBe("Final/OT");
+    expect(buildCard(ravens, boards, [parseNextEvent(nflTeam)], NOW).game?.detail).toBe("Final/OT");
   });
 
   it("falls back to nextEvent when the scoreboard doesn't carry the team", () => {
-    expect(buildCard(uncHoops, boards, parseNextEvent(cbbTeam)).game).toMatchObject({
+    expect(buildCard(uncHoops, boards, [parseNextEvent(cbbTeam)], NOW).game).toMatchObject({
       state: "pre",
       away: { abbr: "ARK" },
       home: { abbr: "UNC" },
     });
-    expect(buildCard(hornets, boards, parseNextEvent(nbaTeam)).game?.away.abbr).toBe("CHA");
+    expect(buildCard(hornets, boards, [parseNextEvent(nbaTeam)], NOW).game?.away.abbr).toBe("CHA");
   });
 
   it("treats spring training and an empty schedule as the offseason", () => {
-    expect(buildCard(orioles, boards, parseNextEvent(mlbTeam)).game).toBeUndefined();
-    expect(buildCard(uncFootball, boards, parseNextEvent(cfbTeam)).game).toBeUndefined();
+    expect(buildCard(orioles, boards, [parseNextEvent(mlbTeam)], NOW).game).toBeUndefined();
+    expect(buildCard(uncFootball, boards, [parseNextEvent(cfbTeam)], NOW).game).toBeUndefined();
   });
 
   it("orders cards live, upcoming, final, then offseason", () => {
     const cards = [
-      buildCard(uncFootball, boards, undefined),
-      buildCard(ravens, boards, parseNextEvent(nflTeam)),
-      buildCard(uncHoops, boards, parseNextEvent(cbbTeam)),
+      buildCard(uncFootball, boards, [undefined], NOW),
+      buildCard(ravens, boards, [parseNextEvent(nflTeam)], NOW),
+      buildCard(uncHoops, boards, [parseNextEvent(cbbTeam)], NOW),
     ];
     expect(orderCards(cards).map((c) => c.team)).toEqual([uncHoops, ravens, uncFootball]);
   });
 
+  it("reads the last finished game off a schedule", () => {
+    expect(parseLastResult(cfbScheduleUnc)).toMatchObject({ state: "post", away: { abbr: "NCSU" } });
+  });
+
+  it("alternates last result and next game, leading with a result from tonight", () => {
+    const next = parseNextEvent(cbbTeam) as Game;
+    const tonight = { ...next, id: "final", state: "post" as const, detail: "Final" };
+    const sunday = { ...next, id: "next", start: next.start + 5 * 86_400_000 };
+    const late = Date.parse("2026-12-02T04:00:00Z");
+    expect(buildCard(uncHoops, {}, [tonight, sunday], late)).toMatchObject({
+      game: { id: "final" },
+      alt: { id: "next" },
+    });
+    const thursday = Date.parse("2026-12-03T20:00:00Z");
+    expect(buildCard(uncHoops, {}, [tonight, sunday], thursday)).toMatchObject({
+      game: { id: "next" },
+      alt: { id: "final" },
+    });
+  });
+
+  it("drops a result more than ten days old", () => {
+    expect(
+      buildCard(uncFootball, {}, [parseLastResult(cfbScheduleUnc)], Date.parse("2026-12-20T12:00Z")).game,
+    ).toBeUndefined();
+  });
+
   it("cards only the teams with a game and folds the rest into one line", () => {
     const cards = [
-      buildCard(uncFootball, boards, undefined),
-      buildCard(ravens, boards, parseNextEvent(nflTeam)),
-      { ...buildCard(orioles, boards, parseNextEvent(mlbTeam)), opener: Date.parse("2027-03-25T20:10Z") },
-      { ...buildCard(hornets, {}, undefined), unavailable: true },
+      buildCard(uncFootball, boards, [undefined], NOW),
+      buildCard(ravens, boards, [parseNextEvent(nflTeam)], NOW),
+      { ...buildCard(orioles, boards, [parseNextEvent(mlbTeam)], NOW), opener: Date.parse("2027-03-25T20:10Z") },
+      { ...buildCard(hornets, {}, [undefined], NOW), unavailable: true },
     ];
     expect(teamCards(cards, NOW, "500-dark").match(/class="card"/g)).toHaveLength(1);
     expect(quietTeams(cards, NOW)).toEqual([

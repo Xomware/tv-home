@@ -33,14 +33,27 @@ export function daysUntil(t: number, now: number): number {
 export interface Card {
   team: Pinned;
   game?: Game;
+  // Shown in turn with game: the next game behind a result, or the last result behind a next game.
+  alt?: Game;
   opener?: number;
   unavailable?: boolean;
 }
 
-// Live beats upcoming beats the latest final. The final sticks around past the morning cutoff
-// because a pinned card with last week's result is better than an empty one.
-export function pickGame(team: Pinned, candidates: Game[]): Game | undefined {
-  return candidates.filter((g) => inSeason(g) && involves(g, team.team)).sort(byPriority)[0];
+// A live game takes the card. Otherwise the card alternates between the latest result and the next
+// game, leading with the result while it's fresh (until 6 AM the morning after). A result older than
+// RECENT_DAYS is dropped, so an offseason card counts down to the opener instead of showing September.
+const RECENT_DAYS = 10;
+
+export function pickGames(team: Pinned, candidates: Game[], now: number): Pick<Card, "game" | "alt"> {
+  const mine = candidates.filter((g) => inSeason(g) && involves(g, team.team));
+  const live = mine.find((g) => g.state === "in");
+  if (live) return { game: live };
+  const last = mine
+    .filter((g) => g.state === "post" && daysUntil(g.start, now) >= -RECENT_DAYS)
+    .sort((a, b) => b.start - a.start)[0];
+  const next = mine.filter((g) => g.state === "pre").sort((a, b) => a.start - b.start)[0];
+  if (!last || !next) return { game: last ?? next };
+  return fresh(last, now) ? { game: last, alt: next } : { game: next, alt: last };
 }
 
 const CARD_RANK = (c: Card) => (c.game ? RANK[c.game.state] : 3);

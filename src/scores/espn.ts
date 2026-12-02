@@ -123,6 +123,14 @@ export function parseNextEvent(json: unknown): Game | undefined {
   return e && game(e);
 }
 
+// The team's most recent finished game, from teams/{id}/schedule.
+export function parseLastResult(json: unknown): Game | undefined {
+  const events = (json as { events?: EspnEvent[] }).events ?? [];
+  const done = events.filter((e) => (e.status ?? e.competitions[0]?.status)?.type.state === "post");
+  const last = done.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
+  return last && game(last);
+}
+
 // First regular-season game still ahead, from teams/{id}/schedule?seasontype=2.
 export function parseOpener(json: unknown, now: number): number | undefined {
   const events = (json as { events?: { date: string }[] }).events ?? [];

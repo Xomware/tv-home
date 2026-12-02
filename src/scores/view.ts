@@ -40,20 +40,31 @@ function scoreRows(g: Game, v: LogoVariant): string {
     .join("");
 }
 
-// Only teams with a game get a card, live first.
+function face(g: Game, league: (typeof LEAGUES)[keyof typeof LEAGUES], now: number, v: LogoVariant): string {
+  const status = statusText(g, league, now);
+  return `<span class="card-head"><span class="lg">${league.card}</span>${chip(status, g.state === "in")}</span>${scoreRows(g, v)}`;
+}
+
+function spoken(g: Game, league: (typeof LEAGUES)[keyof typeof LEAGUES], now: number): string {
+  const teams = [g.away, g.home].map((s) => `${s.name} ${g.state === "pre" ? "" : s.score}`.trim()).join(", ");
+  return `${teams}, ${statusText(g, league, now)}`;
+}
+
+// Only teams with a game get a card, live first. A card with an alt game crossfades between the two.
 export function teamCards(cards: Card[], now: number, v: LogoVariant): string {
   const playing = orderCards(cards.filter((c) => c.game));
   if (!playing.length) return `<p class="cards-empty">No games this week</p>`;
   return playing
     .map((c) => {
       const g = c.game as Game;
-      const name = LEAGUES[c.team.league].card;
-      const status = statusText(g, LEAGUES[c.team.league], now);
-      const teams = [g.away, g.home].map((s) => `${s.name} ${g.state === "pre" ? "" : s.score}`.trim()).join(", ");
+      const league = LEAGUES[c.team.league];
+      const label = [g, c.alt].flatMap((x) => (x ? [spoken(x, league, now)] : [])).join("; then ");
+      const body = c.alt
+        ? `<span class="faces" style="--t:-${now % 16_000}ms"><span class="face">${face(g, league, now, v)}</span><span class="face">${face(c.alt, league, now, v)}</span></span>`
+        : face(g, league, now, v);
       return (
         `<button type="button" class="card" data-focus data-key="${c.team.league}-${c.team.team}" data-app="${c.team.app}" ` +
-        `aria-label="${esc(`${name} ${c.team.abbr}: ${teams}, ${status}`)}">` +
-        `<span class="card-head"><span class="lg">${name}</span>${chip(status, g.state === "in")}</span>${scoreRows(g, v)}</button>`
+        `aria-label="${esc(`${league.card} ${c.team.abbr}: ${label}`)}">${body}</button>`
       );
     })
     .join("");
